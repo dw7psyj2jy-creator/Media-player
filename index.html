@@ -767,9 +767,9 @@
   <canvas id="artCanvas" width="512" height="512" style="display:none;"></canvas>
 
   <script>
-    const DB_NAME = 'MediaPlayerDB_v2';
+    const DB_NAME = 'MediaPlayerDB_v3';
     const STORE_NAME = 'tracks';
-    const SETTINGS_KEY = 'iphone_player_settings_v2';
+    const SETTINGS_KEY = 'iphone_player_settings_v3';
 
     const fileInput = document.getElementById('fileInput');
     const pickBtn = document.getElementById('pickBtn');
@@ -1008,21 +1008,16 @@
             { src: artUrl, sizes: '512x512', type: 'image/png' }
           ] : []
         });
-        navigator.mediaSession.setActionHandler('play', () => activeMedia.play());
+        navigator.mediaSession.setActionHandler('play', () => {
+          activeMedia.play();
+          applyPlaybackRate();
+        });
         navigator.mediaSession.setActionHandler('pause', () => activeMedia.pause());
         navigator.mediaSession.setActionHandler('previoustrack', playPrev);
         navigator.mediaSession.setActionHandler('nexttrack', () => playNext(false));
         try {
-          navigator.mediaSession.setActionHandler('seekbackward', (details) => {
-            const offset = details.seekOffset || 10;
-            activeMedia.currentTime = Math.max(0, activeMedia.currentTime - offset);
-          });
-          navigator.mediaSession.setActionHandler('seekforward', (details) => {
-            const offset = details.seekOffset || 10;
-            if (isFinite(activeMedia.duration)) {
-              activeMedia.currentTime = Math.min(activeMedia.duration, activeMedia.currentTime + offset);
-            }
-          });
+          navigator.mediaSession.setActionHandler('seekbackward', null);
+          navigator.mediaSession.setActionHandler('seekforward', null);
         } catch (e) {}
       }
     }
@@ -1030,11 +1025,14 @@
     async function togglePictureInPicture() {
       if (activeMedia !== videoPlayer || !videoPlayer.src) return;
       try {
+        if (videoPlayer.paused) {
+          await videoPlayer.play();
+        }
         if (typeof videoPlayer.webkitSetPresentationMode === 'function') {
-          const mode = videoPlayer.webkitPresentationMode === 'picture-in-picture'
+          const nextMode = videoPlayer.webkitPresentationMode === 'picture-in-picture'
             ? 'inline'
             : 'picture-in-picture';
-          videoPlayer.webkitSetPresentationMode(mode);
+          videoPlayer.webkitSetPresentationMode(nextMode);
         } else if (document.pictureInPictureEnabled) {
           if (document.pictureInPictureElement) {
             await document.exitPictureInPicture();
