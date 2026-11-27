@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0f1117" />
+  <link rel="manifest" href="manifest.json" />
+  <title>مشغل الوسائط - iPhone</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --card: #181b24;
+      --card-2: #202532;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #3b82f6;
+      --accent-2: #2563eb;
+      --border: #2b3142;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: env(safe-area-inset-top) 14px calc(env(safe-area-inset-bottom) + 20px);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .app {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      gap: 10px;
+    }
+
+    h1 {
+      font-size: 1.15rem;
+      margin: 0;
+      font-weight: 700;
+    }
+
+    .actions-top {
+      display: flex;
+      gap: 8px;
+    }
+
+    button, select {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    button.primary:active {
+      background: var(--accent-2);
+    }
+
+    button.danger {
+      background: transparent;
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    button.active-mode, select.active-mode {
+      background: rgba(59, 130, 246, 0.2);
+      border-color: var(--accent);
+      color: #93c5fd;
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    .player-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .media-box {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #08090d;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: none;
+    }
+
+    video.visible {
+      display: block;
+    }
+
+    .audio-placeholder {
+      text-align: center;
+      color: var(--muted);
+      padding: 16px;
+    }
+
+    .audio-placeholder.hidden {
+      display: none;
+    }
+
+    .track-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0 0 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .track-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .seek-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      direction: ltr;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+      height: 22px;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .controls button {
+      padding: 10px 6px;
+      font-size: 0.85rem;
+    }
+
+    .extra-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 10px;
+      gap: 6px;
+    }
+
+    .control-group.active-timer {
+      background: rgba(59, 130, 246, 0.16);
+      border-color: var(--accent);
+    }
+
+    .control-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .control-group select {
+      border: none;
+      background: transparent;
+      padding: 4px;
+      font-size: 0.85rem;
+      text-align: left;
+      direction: ltr;
+    }
+
+    .timer-status {
+      font-size: 0.78rem;
+      color: #93c5fd;
+      text-align: center;
+      margin-top: 8px;
+      display: none;
+    }
+
+    .timer-status.visible {
+      display: block;
+    }
+
+    .playlist-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+    }
+
+    .playlist-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .playlist-header h2 {
+      font-size: 0.95rem;
+      margin: 0;
+    }
+
+    .playlist {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      max-height: 340px;
+      overflow-y: auto;
+    }
+
+    .track-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      cursor: pointer;
+    }
+
+    .track-item:last-child {
+      border-bottom: none;
+    }
+
+    .track-item.playing {
+      background: rgba(59, 130, 246, 0.16);
+      border-color: rgba(59, 130, 246, 0.35);
+    }
+
+    .track-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .track-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .track-type {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .remove-btn {
+      padding: 6px 9px;
+      font-size: 0.75rem;
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 24px 10px;
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>مشغل الصوت والفيديو</h1>
+      <div class="actions-top">
+        <button type="button" class="primary" id="pickBtn">+ إضافة ملفات</button>
+        <input id="fileInput" type="file" accept="audio/*,video/*,.mp3,.wav,.m4a,.flac,.mp4,.mov" multiple />
+      </div>
+    </header>
+
+    <section class="player-card">
+      <div class="media-box">
+        <video id="videoPlayer" playsinline webkit-playsinline controls></video>
+        <audio id="audioPlayer" preload="metadata"></audio>
+        <div id="audioPlaceholder" class="audio-placeholder">
+          اختر ملفات صوت أو فيديو من جهازك للبدء
+        </div>
+      </div>
+
+      <div class="track-title" id="nowTitle">لا يوجد ملف قيد التشغيل</div>
+      <div class="track-meta" id="nowMeta">الوضع: متوقف</div>
+
+      <div class="seek-row">
+        <span id="currentTime">0:00</span>
+        <input id="seekBar" type="range" min="0" max="100" value="0" step="0.1" />
+        <span id="durationTime">0:00</span>
+      </div>
+
+      <div class="controls">
+        <button id="shuffleBtn" title="عشوائي">عشوائي</button>
+        <button id="prevBtn" title="السابق">السابق</button>
+        <button id="playPauseBtn" class="primary" title="تشغيل/إيقاف">تشغيل</button>
+        <button id="nextBtn" title="التالي">التالي</button>
+        <button id="repeatBtn" title="تكرار">تكرار: إيقاف</button>
+      </div>
+
+      <div class="extra-controls">
+        <div class="control-group" id="speedGroup">
+          <span class="control-label">السرعة</span>
+          <select id="speedSelect" aria-label="سرعة التشغيل">
+            <option value="0.5">0.5x</option>
+            <option value="0.75">0.75x</option>
+            <option value="1" selected>1.0x</option>
+            <option value="1.25">1.25x</option>
+            <option value="1.5">1.5x</option>
+            <option value="1.75">1.75x</option>
+            <option value="2">2.0x</option>
+          </select>
+        </div>
+
+        <div class="control-group" id="sleepGroup">
+          <span class="control-label">مؤقت النوم</span>
+          <select id="sleepSelect" aria-label="مؤقت النوم">
+            <option value="0" selected>إيقاف</option>
+            <option value="5">5 دقائق</option>
+            <option value="10">10 دقائق</option>
+            <option value="15">15 دقيقة</option>
+            <option value="30">30 دقيقة</option>
+            <option value="45">45 دقيقة</option>
+            <option value="60">60 دقيقة</option>
+          </select>
+        </div>
+      </div>
+      <div class="timer-status" id="timerStatus"></div>
+    </section>
+
+    <section class="playlist-card">
+      <div class="playlist-header">
+        <h2>قائمة التشغيل (<span id="countLabel">0</span>)</h2>
+        <button id="clearBtn" class="danger">مسح الكل</button>
+      </div>
+      <ul id="playlist" class="playlist">
+        <li class="empty">القائمة فارغة حالياً. اضغط "+ إضافة ملفات" لاختيار مقاطع من iPhone Files.</li>
+      </ul>
+    </section>
+  </div>
+
+  <script>
+    const DB_NAME = 'MediaPlayerDB_v1';
+    const STORE_NAME = 'tracks';
+
+    const fileInput = document.getElementById('fileInput');
+    const pickBtn = document.getElementById('pickBtn');
+    const videoPlayer = document.getElementById('videoPlayer');
+    const audioPlayer = document.getElementById('audioPlayer');
+    const audioPlaceholder = document.getElementById('audioPlaceholder');
+    const nowTitle = document.getElementById('nowTitle');
+    const nowMeta = document.getElementById('nowMeta');
+    const seekBar = document.getElementById('seekBar');
+    const currentTimeEl = document.getElementById('currentTime');
+    const durationTimeEl = document.getElementById('durationTime');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const shuffleBtn = document.getElementById('shuffleBtn');
+    const repeatBtn = document.getElementById('repeatBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const playlistEl = document.getElementById('playlist');
+    const countLabel = document.getElementById('countLabel');
+    const speedSelect = document.getElementById('speedSelect');
+    const speedGroup = document.getElementById('speedGroup');
+    const sleepSelect = document.getElementById('sleepSelect');
+    const sleepGroup = document.getElementById('sleepGroup');
+    const timerStatus = document.getElementById('timerStatus');
+
+    let db = null;
+    let tracks = [];
+    let currentIndex = -1;
+    let currentUrl = null;
+    let activeMedia = audioPlayer;
+    let isShuffle = false;
+    let repeatMode = 0;
+    let isSeeking = false;
+    let playbackRate = 1;
+    let sleepEndTime = null;
+    let sleepInterval = null;
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const database = e.target.result;
+          if (!database.objectStoreNames.contains(STORE_NAME)) {
+            database.createObjectStore(STORE_NAME, { keyPath: 'id', autoIncrement: true });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function getAllTracksFromDB() {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function addTrackToDB(track) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.add(track);
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function deleteTrackFromDB(id) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.delete(id);
+        req.onsuccess = () => resolve();
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function clearTracksInDB() {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.clear();
+        req.onsuccess = () => resolve();
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function formatTime(sec) {
+      if (!isFinite(sec) || sec < 0) return '0:00';
+      const mins = Math.floor(sec / 60);
+      const rem = Math.floor(sec % 60);
+      return `${mins}:${rem < 10 ? '0' : ''}${rem}`;
+    }
+
+    function isVideoFile(file) {
+      if (file.type && file.type.startsWith('video/')) return true;
+      return /\.(mp4|mov|m4v|webm)$/i.test(file.name);
+    }
+
+    function applyPlaybackRate() {
+      audioPlayer.playbackRate = playbackRate;
+      videoPlayer.playbackRate = playbackRate;
+      speedGroup.classList.toggle('active-timer', playbackRate !== 1);
+    }
+
+    function clearSleepTimer() {
+      if (sleepInterval) {
+        clearInterval(sleepInterval);
+        sleepInterval = null;
+      }
+      sleepEndTime = null;
+      sleepSelect.value = '0';
+      sleepGroup.classList.remove('active-timer');
+      timerStatus.classList.remove('visible');
+      timerStatus.textContent = '';
+    }
+
+    function startSleepTimer(minutes) {
+      if (sleepInterval) {
+        clearInterval(sleepInterval);
+        sleepInterval = null;
+      }
+      if (!minutes || minutes <= 0) {
+        clearSleepTimer();
+        return;
+      }
+
+      sleepEndTime = Date.now() + minutes * 60 * 1000;
+      sleepGroup.classList.add('active-timer');
+      timerStatus.classList.add('visible');
+
+      const updateCountdown = () => {
+        const remainingMs = sleepEndTime - Date.now();
+        if (remainingMs <= 0) {
+          audioPlayer.pause();
+          videoPlayer.pause();
+          syncPlayButton();
+          clearSleepTimer();
+          nowMeta.textContent = 'توقف التشغيل تلقائياً (انتهى مؤقت النوم)';
+          return;
+        }
+        const totalSec = Math.ceil(remainingMs / 1000);
+        const mins = Math.floor(totalSec / 60);
+        const secs = totalSec % 60;
+        timerStatus.textContent = `سيتوقف التشغيل تلقائياً خلال ${mins}:${secs < 10 ? '0' : ''}${secs}`;
+      };
+
+      updateCountdown();
+      sleepInterval = setInterval(updateCountdown, 1000);
+    }
+
+    function renderPlaylist() {
+      countLabel.textContent = tracks.length;
+      if (!tracks.length) {
+        playlistEl.innerHTML = '<li class="empty">القائمة فارغة حالياً. اضغط "+ إضافة ملفات" لاختيار مقاطع من iPhone Files.</li>';
+        return;
+      }
+
+      playlistEl.innerHTML = '';
+      tracks.forEach((item, idx) => {
+        const li = document.createElement('li');
+        li.className = `track-item ${idx === currentIndex ? 'playing' : ''}`;
+        li.addEventListener('click', () => playTrack(idx));
+
+        const info = document.createElement('div');
+        info.className = 'track-info';
+
+        const name = document.createElement('div');
+        name.className = 'track-name';
+        name.textContent = item.name;
+
+        const type = document.createElement('div');
+        type.className = 'track-type';
+        type.textContent = item.kind === 'video' ? 'فيديو' : 'صوت';
+
+        info.appendChild(name);
+        info.appendChild(type);
+
+        const delBtn = document.createElement('button');
+        delBtn.className = 'remove-btn danger';
+        delBtn.textContent = 'حذف';
+        delBtn.addEventListener('click', async (e) => {
+          e.stopPropagation();
+          await removeTrackAt(idx);
+        });
+
+        li.appendChild(info);
+        li.appendChild(delBtn);
+        playlistEl.appendChild(li);
+      });
+    }
+
+    function stopCurrentMedia() {
+      audioPlayer.pause();
+      videoPlayer.pause();
+      if (currentUrl) {
+        URL.revokeObjectURL(currentUrl);
+        currentUrl = null;
+      }
+    }
+
+    function updateMediaSession(track) {
+      if ('mediaSession' in navigator && track) {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: track.name,
+          artist: track.kind === 'video' ? 'Video Media' : 'Audio Media',
+          album: 'iPhone Web Player'
+        });
+        navigator.mediaSession.setActionHandler('play', () => activeMedia.play());
+        navigator.mediaSession.setActionHandler('pause', () => activeMedia.pause());
+        navigator.mediaSession.setActionHandler('previoustrack', playPrev);
+        navigator.mediaSession.setActionHandler('nexttrack', () => playNext(false));
+      }
+    }
+
+    async function playTrack(index, autoPlay = true) {
+      if (index < 0 || index >= tracks.length) return;
+      stopCurrentMedia();
+      currentIndex = index;
+      const track = tracks[currentIndex];
+      currentUrl = URL.createObjectURL(track.blob);
+
+      if (track.kind === 'video') {
+        activeMedia = videoPlayer;
+        videoPlayer.classList.add('visible');
+        audioPlaceholder.classList.add('hidden');
+        audioPlayer.removeAttribute('src');
+        videoPlayer.src = currentUrl;
+      } else {
+        activeMedia = audioPlayer;
+        videoPlayer.classList.remove('visible');
+        audioPlaceholder.classList.remove('hidden');
+        videoPlayer.removeAttribute('src');
+        audioPlayer.src = currentUrl;
+      }
+
+      applyPlaybackRate();
+      nowTitle.textContent = track.name;
+      nowMeta.textContent = `النوع: ${track.kind === 'video' ? 'فيديو' : 'صوت'} • ملف ${currentIndex + 1} من ${tracks.length}`;
+      updateMediaSession(track);
+      renderPlaylist();
+
+      if (autoPlay) {
+        try {
+          await activeMedia.play();
+          applyPlaybackRate();
+        } catch (err) {
+          console.warn('Autoplay blocked or interrupted:', err);
+        }
+      }
+      syncPlayButton();
+    }
+
+    function syncPlayButton() {
+      const playing = activeMedia && !activeMedia.paused;
+      playPauseBtn.textContent = playing ? 'إيقاف' : 'تشغيل';
+    }
+
+    function togglePlayPause() {
+      if (!tracks.length) return;
+      if (currentIndex === -1) {
+        playTrack(0, true);
+        return;
+      }
+      if (activeMedia.paused) {
+        activeMedia.play();
+        applyPlaybackRate();
+      } else {
+        activeMedia.pause();
+      }
+    }
+
+    function getNextIndex(automatic = false) {
+      if (!tracks.length) return -1;
+      if (automatic && repeatMode === 2) {
+        return currentIndex;
+      }
+      if (isShuffle && tracks.length > 1) {
+        let next = Math.floor(Math.random() * tracks.length);
+        if (next === currentIndex) next = (currentIndex + 1) % tracks.length;
+        return next;
+      }
+      if (currentIndex + 1 < tracks.length) {
+        return currentIndex + 1;
+      }
+      if (repeatMode === 1 || !automatic) {
+        return 0;
+      }
+      return -1;
+    }
+
+    function playNext(automatic = false) {
+      const nextIdx = getNextIndex(automatic);
+      if (nextIdx !== -1) {
+        playTrack(nextIdx, true);
+      } else {
+        syncPlayButton();
+      }
+    }
+
+    function playPrev() {
+      if (!tracks.length) return;
+      if (activeMedia && activeMedia.currentTime > 3) {
+        activeMedia.currentTime = 0;
+        return;
+      }
+      const prevIdx = currentIndex > 0 ? currentIndex - 1 : tracks.length - 1;
+      playTrack(prevIdx, true);
+    }
+
+    async function removeTrackAt(idx) {
+      const target = tracks[idx];
+      if (!target) return;
+      await deleteTrackFromDB(target.id);
+      tracks.splice(idx, 1);
+
+      if (idx === currentIndex) {
+        stopCurrentMedia();
+        currentIndex = -1;
+        nowTitle.textContent = 'لا يوجد ملف قيد التشغيل';
+        nowMeta.textContent = 'الوضع: متوقف';
+        seekBar.value = 0;
+        currentTimeEl.textContent = '0:00';
+        durationTimeEl.textContent = '0:00';
+        videoPlayer.classList.remove('visible');
+        audioPlaceholder.classList.remove('hidden');
+        if (tracks.length > 0) {
+          playTrack(0, false);
+        }
+      } else if (idx < currentIndex) {
+        currentIndex -= 1;
+      }
+
+      renderPlaylist();
+      syncPlayButton();
+    }
+
+    function attachMediaEvents(el) {
+      el.addEventListener('play', () => {
+        applyPlaybackRate();
+        syncPlayButton();
+      });
+      el.addEventListener('pause', syncPlayButton);
+      el.addEventListener('loadedmetadata', () => {
+        if (el === activeMedia) {
+          applyPlaybackRate();
+          seekBar.max = el.duration || 100;
+          durationTimeEl.textContent = formatTime(el.duration);
+        }
+      });
+      el.addEventListener('timeupdate', () => {
+        if (el === activeMedia && !isSeeking) {
+          seekBar.value = el.currentTime || 0;
+          currentTimeEl.textContent = formatTime(el.currentTime);
+        }
+      });
+      el.addEventListener('ended', () => {
+        if (el === activeMedia) {
+          playNext(true);
+        }
+      });
+    }
+
+    attachMediaEvents(audioPlayer);
+    attachMediaEvents(videoPlayer);
+
+    seekBar.addEventListener('input', () => {
+      isSeeking = true;
+      currentTimeEl.textContent = formatTime(Number(seekBar.value));
+    });
+
+    seekBar.addEventListener('change', () => {
+      if (activeMedia && isFinite(activeMedia.duration)) {
+        activeMedia.currentTime = Number(seekBar.value);
+      }
+      isSeeking = false;
+    });
+
+    speedSelect.addEventListener('change', () => {
+      playbackRate = parseFloat(speedSelect.value) || 1;
+      applyPlaybackRate();
+    });
+
+    sleepSelect.addEventListener('change', () => {
+      const mins = parseInt(sleepSelect.value, 10) || 0;
+      startSleepTimer(mins);
+    });
+
+    pickBtn.addEventListener('click', () => fileInput.click());
+
+    fileInput.addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+
+      const wasEmpty = tracks.length === 0;
+      for (const file of files) {
+        const record = {
+          name: file.name,
+          type: file.type,
+          kind: isVideoFile(file) ? 'video' : 'audio',
+          blob: file
+        };
+        const id = await addTrackToDB(record);
+        tracks.push({ ...record, id });
+      }
+
+      fileInput.value = '';
+      renderPlaylist();
+      if (wasEmpty && tracks.length > 0) {
+        playTrack(0, true);
+      }
+    });
+
+    playPauseBtn.addEventListener('click', togglePlayPause);
+    nextBtn.addEventListener('click', () => playNext(false));
+    prevBtn.addEventListener('click', playPrev);
+
+    shuffleBtn.addEventListener('click', () => {
+      isShuffle = !isShuffle;
+      shuffleBtn.classList.toggle('active-mode', isShuffle);
+    });
+
+    repeatBtn.addEventListener('click', () => {
+      repeatMode = (repeatMode + 1) % 3;
+      if (repeatMode === 0) {
+        repeatBtn.textContent = 'تكرار: إيقاف';
+        repeatBtn.classList.remove('active-mode');
+      } else if (repeatMode === 1) {
+        repeatBtn.textContent = 'تكرار: الكل';
+        repeatBtn.classList.add('active-mode');
+      } else {
+        repeatBtn.textContent = 'تكرار: واحد';
+        repeatBtn.classList.add('active-mode');
+      }
+    });
+
+    clearBtn.addEventListener('click', async () => {
+      await clearTracksInDB();
+      stopCurrentMedia();
+      tracks = [];
+      currentIndex = -1;
+      nowTitle.textContent = 'لا يوجد ملف قيد التشغيل';
+      nowMeta.textContent = 'الوضع: متوقف';
+      seekBar.value = 0;
+      currentTimeEl.textContent = '0:00';
+      durationTimeEl.textContent = '0:00';
+      videoPlayer.classList.remove('visible');
+      audioPlaceholder.classList.remove('hidden');
+      renderPlaylist();
+      syncPlayButton();
+    });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch((err) => {
+          console.warn('SW registration failed:', err);
+        });
+      });
+    }
+
+    (async function init() {
+      db = await openDB();
+      tracks = await getAllTracksFromDB();
+      renderPlaylist();
+      if (tracks.length > 0) {
+        playTrack(0, false);
+      }
+    })();
+  </script>
+</body>
+</html>

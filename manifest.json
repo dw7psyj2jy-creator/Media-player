@@ -1,0 +1,12 @@
+{
+  "name": "مشغل الصوت والفيديو",
+  "short_name": "مشغل الوسائط",
+  "description": "مشغل موسيقى وفيديو ويب للآيفون مع قائمة تشغيل ومؤقت نوم",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f1117",
+  "theme_color": "#0f1117",
+  "dir": "rtl",
+  "lang": "ar"
+}
