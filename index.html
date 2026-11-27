@@ -7,6 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#0f1117" id="metaThemeColor" />
   <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -243,26 +244,29 @@
       display: block;
     }
 
-    .pip-floating-btn {
+    .media-overlay-btns {
       position: absolute;
       top: 10px;
       left: 10px;
-      background: rgba(15, 17, 23, 0.78);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 9px;
-      padding: 6px 10px;
-      font-size: 0.78rem;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
       display: none;
+      gap: 6px;
       z-index: 5;
     }
 
-    .pip-floating-btn.visible {
+    .media-overlay-btns.visible {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+    }
+
+    .overlay-btn {
+      background: rgba(15, 17, 23, 0.8);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 0.76rem;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
     }
 
     .track-title {
@@ -310,14 +314,14 @@
 
     .skip-controls {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-columns: repeat(4, 1fr);
       gap: 7px;
       margin-bottom: 10px;
     }
 
     .skip-controls button {
       padding: 7px 6px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
     }
 
     .extra-controls {
@@ -626,8 +630,11 @@
     </header>
 
     <section class="player-card">
-      <div class="media-box">
-        <button type="button" id="pipBtn" class="pip-floating-btn">صورة داخل صورة PiP</button>
+      <div class="media-box" id="mediaBox">
+        <div id="mediaOverlayBtns" class="media-overlay-btns">
+          <button type="button" id="pipBtn" class="overlay-btn">PiP</button>
+          <button type="button" id="fsBtn" class="overlay-btn">ملء الشاشة</button>
+        </div>
         <video id="videoPlayer" playsinline webkit-playsinline controls crossorigin="anonymous"></video>
         <audio id="audioPlayer" preload="metadata"></audio>
         <div id="audioVisual" class="audio-visual">
@@ -656,6 +663,7 @@
       <div class="skip-controls">
         <button type="button" id="rewind10Btn">-10 ثوانٍ</button>
         <button type="button" id="pipSecondaryBtn">نافذة PiP</button>
+        <button type="button" id="fsSecondaryBtn">ملء الشاشة</button>
         <button type="button" id="forward10Btn">+10 ثوانٍ</button>
       </div>
 
@@ -767,19 +775,23 @@
   <canvas id="artCanvas" width="512" height="512" style="display:none;"></canvas>
 
   <script>
-    const DB_NAME = 'MediaPlayerDB_v3';
+    const DB_NAME = 'MediaPlayerDB_v4';
     const STORE_NAME = 'tracks';
-    const SETTINGS_KEY = 'iphone_player_settings_v3';
+    const SETTINGS_KEY = 'iphone_player_settings_v4';
 
     const fileInput = document.getElementById('fileInput');
     const pickBtn = document.getElementById('pickBtn');
+    const mediaBox = document.getElementById('mediaBox');
     const videoPlayer = document.getElementById('videoPlayer');
     const audioPlayer = document.getElementById('audioPlayer');
     const audioVisual = document.getElementById('audioVisual');
     const artPreview = document.getElementById('artPreview');
     const placeholderText = document.getElementById('placeholderText');
+    const mediaOverlayBtns = document.getElementById('mediaOverlayBtns');
     const pipBtn = document.getElementById('pipBtn');
     const pipSecondaryBtn = document.getElementById('pipSecondaryBtn');
+    const fsBtn = document.getElementById('fsBtn');
+    const fsSecondaryBtn = document.getElementById('fsSecondaryBtn');
     const nowTitle = document.getElementById('nowTitle');
     const nowMeta = document.getElementById('nowMeta');
     const seekBar = document.getElementById('seekBar');
@@ -1045,6 +1057,31 @@
       }
     }
 
+    async function toggleFullScreen() {
+      if (activeMedia !== videoPlayer || !videoPlayer.src) return;
+      try {
+        if (videoPlayer.paused) {
+          await videoPlayer.play();
+        }
+        if (typeof videoPlayer.webkitEnterFullscreen === 'function') {
+          videoPlayer.webkitEnterFullscreen();
+          return;
+        }
+        if (document.fullscreenElement || document.webkitFullscreenElement) {
+          if (document.exitFullscreen) await document.exitFullscreen();
+          else if (document.webkitExitFullscreen) await document.webkitExitFullscreen();
+        } else if (videoPlayer.requestFullscreen) {
+          await videoPlayer.requestFullscreen();
+        } else if (videoPlayer.webkitRequestFullscreen) {
+          await videoPlayer.webkitRequestFullscreen();
+        } else if (mediaBox.requestFullscreen) {
+          await mediaBox.requestFullscreen();
+        }
+      } catch (err) {
+        console.warn('Fullscreen error:', err);
+      }
+    }
+
     function applyPlaybackRate() {
       audioPlayer.playbackRate = playbackRate;
       videoPlayer.playbackRate = playbackRate;
@@ -1179,14 +1216,14 @@
         activeMedia = videoPlayer;
         videoPlayer.classList.add('visible');
         audioVisual.classList.add('hidden');
-        pipBtn.classList.add('visible');
+        mediaOverlayBtns.classList.add('visible');
         audioPlayer.removeAttribute('src');
         videoPlayer.src = currentUrl;
       } else {
         activeMedia = audioPlayer;
         videoPlayer.classList.remove('visible');
         audioVisual.classList.remove('hidden');
-        pipBtn.classList.remove('visible');
+        mediaOverlayBtns.classList.remove('visible');
         videoPlayer.removeAttribute('src');
         audioPlayer.src = currentUrl;
         artPreview.src = initialArt;
@@ -1285,7 +1322,7 @@
         currentTimeEl.textContent = '0:00';
         durationTimeEl.textContent = '0:00';
         videoPlayer.classList.remove('visible');
-        pipBtn.classList.remove('visible');
+        mediaOverlayBtns.classList.remove('visible');
         audioVisual.classList.remove('hidden');
         artPreview.classList.remove('visible');
         placeholderText.textContent = 'اختر ملفات صوت أو فيديو من جهازك للبدء';
@@ -1364,6 +1401,8 @@
 
     pipBtn.addEventListener('click', togglePictureInPicture);
     pipSecondaryBtn.addEventListener('click', togglePictureInPicture);
+    fsBtn.addEventListener('click', toggleFullScreen);
+    fsSecondaryBtn.addEventListener('click', toggleFullScreen);
 
     speedSelect.addEventListener('change', () => {
       playbackRate = parseFloat(speedSelect.value) || 1;
@@ -1445,7 +1484,7 @@
       currentTimeEl.textContent = '0:00';
       durationTimeEl.textContent = '0:00';
       videoPlayer.classList.remove('visible');
-      pipBtn.classList.remove('visible');
+      mediaOverlayBtns.classList.remove('visible');
       audioVisual.classList.remove('hidden');
       artPreview.classList.remove('visible');
       placeholderText.textContent = 'اختر ملفات صوت أو فيديو من جهازك للبدء';

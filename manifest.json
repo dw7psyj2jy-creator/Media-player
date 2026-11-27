@@ -1,12 +1,24 @@
 {
   "name": "مشغل الصوت والفيديو المتطور",
   "short_name": "مشغل الوسائط",
-  "description": "مشغل موسيقى وفيديو ويب للآيفون مع PiP وثيمات ومؤقت نوم",
+  "description": "مشغل موسيقى وفيديو ويب للآيفون مع PiP وملء الشاشة وثيمات ومؤقت نوم",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#0f1117",
   "theme_color": "#0f1117",
   "dir": "rtl",
-  "lang": "ar"
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }

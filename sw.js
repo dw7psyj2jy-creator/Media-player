@@ -1,8 +1,10 @@
-const CACHE_NAME = 'iphone-media-player-v3';
+const CACHE_NAME = 'iphone-media-player-v6';
 const ASSETS = [
   './',
   './index.html',
-  './manifest.json'
+  './manifest.json',
+  './apple-touch-icon.png',
+  './icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {
