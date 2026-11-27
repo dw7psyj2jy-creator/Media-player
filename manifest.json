@@ -1,4 +1,5 @@
 {
+  "id": "./index.html",
   "name": "مشغل الصوت والفيديو المتطور",
   "short_name": "مشغل الوسائط",
   "description": "مشغل موسيقى وفيديو ويب للآيفون مع PiP وملء الشاشة وثيمات ومؤقت نوم",
@@ -11,14 +12,15 @@
   "lang": "ar",
   "icons": [
     {
-      "src": "apple-touch-icon.png",
+      "src": "./apple-touch-icon.png",
       "sizes": "180x180",
       "type": "image/png"
     },
     {
-      "src": "icon-512.png",
+      "src": "./icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
