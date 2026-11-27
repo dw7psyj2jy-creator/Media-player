@@ -1,4 +1,4 @@
-const CACHE_NAME = 'iphone-media-player-v1';
+const CACHE_NAME = 'iphone-media-player-v2';
 const ASSETS = [
   './',
   './index.html',
