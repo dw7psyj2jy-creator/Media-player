@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
-  <title>مشغل الوسائط المتطور - قوائم متعددة</title>
+  <title>مشغل الوسائط المتطور</title>
   <style>
     :root {
       --bg: #0f1117;
@@ -119,6 +119,7 @@
     .brand {
       display: flex;
       flex-direction: column;
+      min-width: 0;
     }
 
     h1 {
@@ -134,8 +135,9 @@
 
     .actions-top {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       align-items: center;
+      flex-shrink: 0;
     }
 
     button, select, input[type="search"], input[type="text"] {
@@ -144,8 +146,8 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 11px;
-      padding: 9px 12px;
-      font-size: 0.88rem;
+      padding: 9px 11px;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -309,7 +311,7 @@
 
     .controls button {
       padding: 10px 4px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
     }
 
     .skip-controls {
@@ -457,7 +459,7 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 190px;
+      max-width: 180px;
     }
 
     .pl-actions-mini {
@@ -712,7 +714,6 @@
       border-radius: 12px;
       background: var(--card-2);
       border: 1px solid var(--border);
-      text-align: right;
     }
   </style>
 </head>
@@ -720,12 +721,13 @@
   <div class="app">
     <header>
       <div class="brand">
-        <h1>مشغل الوسائط</h1>
+        <h1 id="appTitle">مشغل الوسائط</h1>
         <span class="mode-badge" id="storageModeBadge">الوضع: تشغيل مباشر (بدون استهلاك ذاكرة)</span>
       </div>
       <div class="actions-top">
+        <button type="button" id="quickLangBtn" title="Language / Langue / اللغة">AR</button>
         <button type="button" id="settingsBtn" title="الإعدادات والثيمات">الإعدادات</button>
-        <button type="button" class="primary" id="pickBtn">+ إضافة ملفات</button>
+        <button type="button" class="primary" id="pickBtn">+ إضافة</button>
         <input id="fileInput" type="file" accept="audio/*,video/*,.mp3,.wav,.m4a,.flac,.mp4,.mov,.m4v" multiple />
       </div>
     </header>
@@ -739,7 +741,7 @@
         <video id="videoPlayer" playsinline webkit-playsinline controls crossorigin="anonymous"></video>
         <audio id="audioPlayer" preload="metadata"></audio>
         <div id="audioVisual" class="audio-visual">
-          <img id="artPreview" class="art-preview" alt="صورة المقطع" />
+          <img id="artPreview" class="art-preview" alt="Artwork" />
           <div id="placeholderText">اختر ملفات صوت أو فيديو من جهازك للبدء</div>
         </div>
       </div>
@@ -753,11 +755,12 @@
         <span id="durationTime">0:00</span>
       </div>
 
+      <!-- Swapped Next and Previous button positions visually while keeping original commands -->
       <div class="controls">
         <button id="shuffleBtn" title="عشوائي">عشوائي</button>
-        <button id="prevBtn" title="السابق">السابق</button>
-        <button id="playPauseBtn" class="primary" title="تشغيل/إيقاف">تشغيل</button>
         <button id="nextBtn" title="التالي">التالي</button>
+        <button id="playPauseBtn" class="primary" title="تشغيل/إيقاف">تشغيل</button>
+        <button id="prevBtn" title="السابق">السابق</button>
         <button id="repeatBtn" title="تكرار">تكرار: إيقاف</button>
       </div>
 
@@ -770,8 +773,8 @@
 
       <div class="extra-controls">
         <div class="control-group" id="speedGroup">
-          <span class="control-label">السرعة</span>
-          <select id="speedSelect" aria-label="سرعة التشغيل">
+          <span class="control-label" id="speedLabel">السرعة</span>
+          <select id="speedSelect" aria-label="Playback Speed">
             <option value="0.5">0.5x</option>
             <option value="0.75">0.75x</option>
             <option value="1" selected>1.0x</option>
@@ -783,15 +786,15 @@
         </div>
 
         <div class="control-group" id="sleepGroup">
-          <span class="control-label">مؤقت النوم</span>
-          <select id="sleepSelect" aria-label="مؤقت النوم">
-            <option value="0" selected>إيقاف</option>
-            <option value="5">5 دقائق</option>
-            <option value="10">10 دقائق</option>
-            <option value="15">15 دقيقة</option>
-            <option value="30">30 دقيقة</option>
-            <option value="45">45 دقيقة</option>
-            <option value="60">60 دقيقة</option>
+          <span class="control-label" id="sleepLabel">مؤقت النوم</span>
+          <select id="sleepSelect" aria-label="Sleep Timer">
+            <option value="0" selected id="sleepOptOff">إيقاف</option>
+            <option value="5" id="sleepOpt5">5 دقائق</option>
+            <option value="10" id="sleepOpt10">10 دقائق</option>
+            <option value="15" id="sleepOpt15">15 دقيقة</option>
+            <option value="30" id="sleepOpt30">30 دقيقة</option>
+            <option value="45" id="sleepOpt45">45 دقيقة</option>
+            <option value="60" id="sleepOpt60">60 دقيقة</option>
           </select>
         </div>
       </div>
@@ -799,7 +802,6 @@
     </section>
 
     <section class="playlist-card">
-      <!-- Multi-Playlist Tabs -->
       <div class="playlists-tabs-row" id="playlistsTabsRow"></div>
 
       <div class="playlist-header">
@@ -809,15 +811,15 @@
           <span class="storage-pill" id="sizeLabel">0 MB</span>
         </div>
         <div class="pl-actions-mini">
-          <button type="button" id="renamePlBtn" class="mini-btn" title="تغيير اسم القائمة">تسمية</button>
-          <button type="button" id="deletePlBtn" class="mini-btn danger" title="حذف هذه القائمة">حذف القائمة</button>
-          <button type="button" id="clearBtn" class="mini-btn danger" title="تفريغ القائمة">تفريغ</button>
+          <button type="button" id="renamePlBtn" class="mini-btn">تسمية</button>
+          <button type="button" id="deletePlBtn" class="mini-btn danger">حذف القائمة</button>
+          <button type="button" id="clearBtn" class="mini-btn danger">تفريغ</button>
         </div>
       </div>
 
       <input type="search" id="searchInput" class="search-box" placeholder="ابحث في هذه القائمة..." />
       <ul id="playlist" class="playlist">
-        <li class="empty">هذه القائمة فارغة. اضغط "+ إضافة ملفات" لإضافة مقاطع إليها.</li>
+        <li class="empty">هذه القائمة فارغة. اضغط "+ إضافة" لإضافة مقاطع إليها.</li>
       </ul>
     </section>
   </div>
@@ -826,16 +828,25 @@
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal-sheet">
       <div class="modal-header">
-        <h3>الإعدادات والمظهر</h3>
+        <h3 id="settingsModalTitle">الإعدادات والمظهر</h3>
         <button type="button" id="closeSettingsBtn">إغلاق</button>
       </div>
 
       <div class="setting-section">
-        <div class="setting-title">إدارة التخزين والذاكرة</div>
+        <div class="setting-title" id="langSectionTitle">اللغة / Language / Langue</div>
+        <div class="font-grid">
+          <button type="button" data-lang-choice="ar">العربية</button>
+          <button type="button" data-lang-choice="en">English</button>
+          <button type="button" data-lang-choice="fr">Français</button>
+        </div>
+      </div>
+
+      <div class="setting-section">
+        <div class="setting-title" id="storageSectionTitle">إدارة التخزين والذاكرة</div>
         <div class="toggle-row">
           <div>
-            <div style="font-size:0.88rem; font-weight:700;">حفظ القوائم والملفات في المتصفح</div>
-            <div class="setting-desc" style="margin:0;">إيقاف = تشغيل مباشر بدون دوبلة المساحة (مُوصى به للفيديو)</div>
+            <div style="font-size:0.88rem; font-weight:700;" id="persistToggleTitle">حفظ القوائم والملفات في المتصفح</div>
+            <div class="setting-desc" style="margin:0;" id="persistToggleDesc">إيقاف = تشغيل مباشر بدون دوبلة المساحة (مُوصى به للفيديو)</div>
           </div>
           <label class="switch">
             <input type="checkbox" id="persistStorageToggle" />
@@ -845,51 +856,51 @@
       </div>
 
       <div class="setting-section">
-        <div class="setting-title">الثيم (المظهر اللوني)</div>
+        <div class="setting-title" id="themeSectionTitle">الثيم (المظهر اللوني)</div>
         <div class="theme-grid">
           <button type="button" class="theme-btn" data-theme-choice="midnight">
-            <span class="swatch" style="background:#3b82f6;"></span> ليلي أزرق
+            <span class="swatch" style="background:#3b82f6;"></span> <span id="themeMidnightLabel">ليلي أزرق</span>
           </button>
           <button type="button" class="theme-btn" data-theme-choice="oled">
-            <span class="swatch" style="background:#10b981;"></span> أسود OLED
+            <span class="swatch" style="background:#10b981;"></span> <span id="themeOledLabel">أسود OLED</span>
           </button>
           <button type="button" class="theme-btn" data-theme-choice="royal">
-            <span class="swatch" style="background:#d97706;"></span> ذهبي داكن
+            <span class="swatch" style="background:#d97706;"></span> <span id="themeRoyalLabel">ذهبي داكن</span>
           </button>
           <button type="button" class="theme-btn" data-theme-choice="light">
-            <span class="swatch" style="background:#f3f4f8;"></span> نهاري فاتح
+            <span class="swatch" style="background:#f3f4f8;"></span> <span id="themeLightLabel">نهاري فاتح</span>
           </button>
         </div>
       </div>
 
       <div class="setting-section">
-        <div class="setting-title">نوع الخط</div>
+        <div class="setting-title" id="fontSectionTitle">نوع الخط</div>
         <div class="font-grid">
-          <button type="button" data-font-choice="system">خط النظام</button>
-          <button type="button" data-font-choice="cairo">خط Cairo</button>
-          <button type="button" data-font-choice="tajawal">خط Tajawal</button>
+          <button type="button" data-font-choice="system" id="fontSystemLabel">خط النظام</button>
+          <button type="button" data-font-choice="cairo" id="fontCairoLabel">خط Cairo</button>
+          <button type="button" data-font-choice="tajawal" id="fontTajawalLabel">خط Tajawal</button>
         </div>
       </div>
 
       <div class="setting-section" style="margin-bottom:4px;">
-        <div class="setting-title">حجم خط القائمة</div>
+        <div class="setting-title" id="sizeSectionTitle">حجم خط القائمة</div>
         <div class="font-grid">
-          <button type="button" data-size-choice="0.82rem">صغير</button>
-          <button type="button" data-size-choice="0.92rem">متوسط</button>
-          <button type="button" data-size-choice="1.05rem">كبير</button>
+          <button type="button" data-size-choice="0.82rem" id="sizeSmallLabel">صغير</button>
+          <button type="button" data-size-choice="0.92rem" id="sizeMediumLabel">متوسط</button>
+          <button type="button" data-size-choice="1.05rem" id="sizeLargeLabel">كبير</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Move/Copy Track to Another Playlist Modal -->
+  <!-- Move/Copy Track Modal -->
   <div class="modal-backdrop" id="moveTrackModal">
     <div class="modal-sheet">
       <div class="modal-header">
         <h3 id="moveModalTitle">نقل أو نسخ المقطع إلى قائمة</h3>
         <button type="button" id="closeMoveModalBtn">إغلاق</button>
       </div>
-      <div class="setting-desc" style="margin-bottom:10px;">اختر القائمة المستهدفة لهذا المقطع:</div>
+      <div class="setting-desc" style="margin-bottom:10px;" id="moveModalDesc">اختر القائمة المستهدفة لهذا المقطع:</div>
       <div class="target-pl-list" id="targetPlList"></div>
     </div>
   </div>
@@ -898,13 +909,229 @@
 
   <script>
     const DB_NAME = 'MediaPlayerMultiPL_DB_v1';
-    const STORE_PLAYLISTS = 'playlists';
     const STORE_TRACKS = 'tracks';
-    const SETTINGS_KEY = 'iphone_player_settings_multi_v1';
-    const META_PL_KEY = 'iphone_player_playlists_meta_v1';
+    const SETTINGS_KEY = 'iphone_player_settings_multi_v2';
+    const META_PL_KEY = 'iphone_player_playlists_meta_v2';
+
+    const I18N = {
+      ar: {
+        dir: 'rtl',
+        code: 'AR',
+        appTitle: 'مشغل الوسائط',
+        modePersist: 'الوضع: حفظ في ذاكرة المتصفح',
+        modeDirect: 'الوضع: تشغيل مباشر (بدون استهلاك ذاكرة)',
+        settingsBtn: 'الإعدادات',
+        pickBtn: '+ إضافة',
+        fullscreenBtn: 'ملء الشاشة',
+        placeholderEmpty: 'اختر ملفات صوت أو فيديو من جهازك للبدء',
+        noTrackTitle: 'لا يوجد ملف قيد التشغيل',
+        statusStopped: 'الوضع: متوقف',
+        shuffleBtn: 'عشوائي',
+        nextBtn: 'التالي',
+        prevBtn: 'السابق',
+        playBtn: 'تشغيل',
+        pauseBtn: 'إيقاف',
+        repeatOff: 'تكرار: إيقاف',
+        repeatAll: 'تكرار: الكل',
+        repeatOne: 'تكرار: واحد',
+        rewind10: '-10 ثوانٍ',
+        pipSecondary: 'نافذة PiP',
+        forward10: '+10 ثوانٍ',
+        speedLabel: 'السرعة',
+        sleepLabel: 'مؤقت النوم',
+        sleepOff: 'إيقاف',
+        sleepMin: (m) => `${m} دقيقة`,
+        sleepStoppedMeta: 'توقف التشغيل تلقائياً (انتهى مؤقت النوم)',
+        sleepCountdown: (t) => `سيتوقف التشغيل تلقائياً خلال ${t}`,
+        defaultPlaylistName: 'القائمة الرئيسية',
+        newPlaylistBtn: '+ قائمة جديدة',
+        newPlaylistPrompt: 'اكتب اسم قائمة التشغيل الجديدة:',
+        newPlaylistDefault: (n) => `قائمة ${n}`,
+        renamePlaylistPrompt: 'تعديل اسم القائمة:',
+        cannotDeleteLastPl: 'لا يمكن حذف القائمة الوحيدة. يمكنك تفريغها بدلاً من ذلك.',
+        confirmDeletePl: (name, count) => `هل تريد حذف "${name}" (${count} ملف)؟`,
+        renameBtn: 'تسمية',
+        deletePlBtn: 'حذف القائمة',
+        clearBtn: 'تفريغ',
+        searchPlaceholder: 'ابحث في هذه القائمة...',
+        playlistEmpty: 'هذه القائمة فارغة حالياً. اضغط "+ إضافة" لإضافة صوت أو فيديو.',
+        noSearchResults: 'لا توجد نتائج مطابقة للبحث في هذه القائمة.',
+        fileCount: (n) => `${n} ملف`,
+        kindVideo: 'فيديو',
+        kindAudio: 'صوت',
+        moveBtn: 'نقل',
+        copyBtn: 'نسخ',
+        deleteBtn: 'حذف',
+        settingsTitle: 'الإعدادات والمظهر',
+        closeBtn: 'إغلاق',
+        storageSection: 'إدارة التخزين والذاكرة',
+        persistTitle: 'حفظ القوائم والملفات في المتصفح',
+        persistDesc: 'إيقاف = تشغيل مباشر بدون دوبلة المساحة (مُوصى به للفيديو)',
+        themeSection: 'الثيم (المظهر اللوني)',
+        themeMidnight: 'ليلي أزرق',
+        themeOled: 'أسود OLED',
+        themeRoyal: 'ذهبي داكن',
+        themeLight: 'نهاري فاتح',
+        fontSection: 'نوع الخط',
+        fontSystem: 'خط النظام',
+        fontCairo: 'خط Cairo',
+        fontTajawal: 'خط Tajawal',
+        sizeSection: 'حجم خط القائمة',
+        sizeSmall: 'صغير',
+        sizeMedium: 'متوسط',
+        sizeLarge: 'كبير',
+        moveModalTitle: 'نقل أو نسخ المقطع إلى قائمة',
+        moveModalDesc: 'اختر القائمة المستهدفة لهذا المقطع:',
+        createPlFirstHint: 'أنشئ قائمة جديدة أولاً لتتمكن من نقل أو نسخ المقاطع إليها.',
+        ofWord: 'من'
+      },
+      en: {
+        dir: 'ltr',
+        code: 'EN',
+        appTitle: 'Media Player',
+        modePersist: 'Mode: Saved in browser storage',
+        modeDirect: 'Mode: Direct Play (no extra storage)',
+        settingsBtn: 'Settings',
+        pickBtn: '+ Add',
+        fullscreenBtn: 'Full Screen',
+        placeholderEmpty: 'Select audio or video files from your device to start',
+        noTrackTitle: 'No file playing',
+        statusStopped: 'Status: Stopped',
+        shuffleBtn: 'Shuffle',
+        nextBtn: 'Next',
+        prevBtn: 'Previous',
+        playBtn: 'Play',
+        pauseBtn: 'Pause',
+        repeatOff: 'Repeat: Off',
+        repeatAll: 'Repeat: All',
+        repeatOne: 'Repeat: One',
+        rewind10: '-10s',
+        pipSecondary: 'PiP Window',
+        forward10: '+10s',
+        speedLabel: 'Speed',
+        sleepLabel: 'Sleep Timer',
+        sleepOff: 'Off',
+        sleepMin: (m) => `${m} min`,
+        sleepStoppedMeta: 'Playback stopped automatically (Sleep timer ended)',
+        sleepCountdown: (t) => `Playback will stop in ${t}`,
+        defaultPlaylistName: 'Main Playlist',
+        newPlaylistBtn: '+ New List',
+        newPlaylistPrompt: 'Enter new playlist name:',
+        newPlaylistDefault: (n) => `Playlist ${n}`,
+        renamePlaylistPrompt: 'Rename playlist:',
+        cannotDeleteLastPl: 'Cannot delete the only playlist. You can clear it instead.',
+        confirmDeletePl: (name, count) => `Delete "${name}" (${count} files)?`,
+        renameBtn: 'Rename',
+        deletePlBtn: 'Delete List',
+        clearBtn: 'Clear',
+        searchPlaceholder: 'Search in this playlist...',
+        playlistEmpty: 'This playlist is empty. Tap "+ Add" to add audio or video.',
+        noSearchResults: 'No matching results in this playlist.',
+        fileCount: (n) => `${n} files`,
+        kindVideo: 'Video',
+        kindAudio: 'Audio',
+        moveBtn: 'Move',
+        copyBtn: 'Copy',
+        deleteBtn: 'Delete',
+        settingsTitle: 'Settings & Appearance',
+        closeBtn: 'Close',
+        storageSection: 'Storage & Memory Management',
+        persistTitle: 'Save playlists & files in browser',
+        persistDesc: 'Off = Direct play without duplicating disk space (recommended for video)',
+        themeSection: 'Theme',
+        themeMidnight: 'Midnight Blue',
+        themeOled: 'OLED Black',
+        themeRoyal: 'Royal Gold',
+        themeLight: 'Daylight',
+        fontSection: 'Font Family',
+        fontSystem: 'System Font',
+        fontCairo: 'Cairo Font',
+        fontTajawal: 'Tajawal Font',
+        sizeSection: 'Playlist Font Size',
+        sizeSmall: 'Small',
+        sizeMedium: 'Medium',
+        sizeLarge: 'Large',
+        moveModalTitle: 'Move or Copy Track to Playlist',
+        moveModalDesc: 'Choose target playlist for this track:',
+        createPlFirstHint: 'Create a new playlist first to move or copy tracks.',
+        ofWord: 'of'
+      },
+      fr: {
+        dir: 'ltr',
+        code: 'FR',
+        appTitle: 'Lecteur Média',
+        modePersist: 'Mode : Enregistré dans le navigateur',
+        modeDirect: 'Mode : Lecture directe (sans stockage)',
+        settingsBtn: 'Paramètres',
+        pickBtn: '+ Ajouter',
+        fullscreenBtn: 'Plein écran',
+        placeholderEmpty: 'Sélectionnez des fichiers audio ou vidéo pour commencer',
+        noTrackTitle: 'Aucun fichier en lecture',
+        statusStopped: 'État : Arrêté',
+        shuffleBtn: 'Aléatoire',
+        nextBtn: 'Suivant',
+        prevBtn: 'Précédent',
+        playBtn: 'Lecture',
+        pauseBtn: 'Pause',
+        repeatOff: 'Répéter : Non',
+        repeatAll: 'Répéter : Tout',
+        repeatOne: 'Répéter : Un',
+        rewind10: '-10s',
+        pipSecondary: 'Fenêtre PiP',
+        forward10: '+10s',
+        speedLabel: 'Vitesse',
+        sleepLabel: 'Minuterie',
+        sleepOff: 'Arrêt',
+        sleepMin: (m) => `${m} min`,
+        sleepStoppedMeta: 'Lecture arrêtée automatiquement (Minuterie terminée)',
+        sleepCountdown: (t) => `Arrêt automatique dans ${t}`,
+        defaultPlaylistName: 'Liste principale',
+        newPlaylistBtn: '+ Nouvelle liste',
+        newPlaylistPrompt: 'Nom de la nouvelle liste de lecture :',
+        newPlaylistDefault: (n) => `Liste ${n}`,
+        renamePlaylistPrompt: 'Renommer la liste :',
+        cannotDeleteLastPl: 'Impossible de supprimer la seule liste. Vous pouvez la vider.',
+        confirmDeletePl: (name, count) => `Supprimer "${name}" (${count} fichiers) ?`,
+        renameBtn: 'Renommer',
+        deletePlBtn: 'Supprimer',
+        clearBtn: 'Vider',
+        searchPlaceholder: 'Rechercher dans cette liste...',
+        playlistEmpty: 'Cette liste est vide. Appuyez sur "+ Ajouter" pour importer.',
+        noSearchResults: 'Aucun résultat correspondant dans cette liste.',
+        fileCount: (n) => `${n} fichiers`,
+        kindVideo: 'Vidéo',
+        kindAudio: 'Audio',
+        moveBtn: 'Déplacer',
+        copyBtn: 'Copier',
+        deleteBtn: 'Supprimer',
+        settingsTitle: 'Paramètres et Apparence',
+        closeBtn: 'Fermer',
+        storageSection: 'Gestion du stockage',
+        persistTitle: 'Enregistrer les listes dans le navigateur',
+        persistDesc: 'Désactivé = Lecture directe sans doubler l’espace (recommandé pour la vidéo)',
+        themeSection: 'Thème',
+        themeMidnight: 'Bleu Nuit',
+        themeOled: 'Noir OLED',
+        themeRoyal: 'Or Sombre',
+        themeLight: 'Clair',
+        fontSection: 'Police',
+        fontSystem: 'Système',
+        fontCairo: 'Police Cairo',
+        fontTajawal: 'Police Tajawal',
+        sizeSection: 'Taille du texte de la liste',
+        sizeSmall: 'Petit',
+        sizeMedium: 'Moyen',
+        sizeLarge: 'Grand',
+        moveModalTitle: 'Déplacer ou copier vers une liste',
+        moveModalDesc: 'Choisissez la liste de destination :',
+        createPlFirstHint: 'Créez d’abord une nouvelle liste pour déplacer ou copier des pistes.',
+        ofWord: 'sur'
+      }
+    };
 
     const fileInput = document.getElementById('fileInput');
     const pickBtn = document.getElementById('pickBtn');
+    const quickLangBtn = document.getElementById('quickLangBtn');
     const mediaBox = document.getElementById('mediaBox');
     const videoPlayer = document.getElementById('videoPlayer');
     const audioPlayer = document.getElementById('audioPlayer');
@@ -953,13 +1180,11 @@
     const artCanvas = document.getElementById('artCanvas');
 
     let db = null;
-    // playlists: [{ id: string, name: string }]
     let playlists = [];
     let activePlaylistId = 'default';
     let playingPlaylistId = null;
     let playingTrackUid = null;
 
-    // allTracks: [{ uid, dbId?, playlistId, name, type, size, kind, blob, savedInDB }]
     let allTracks = [];
     let currentUrl = null;
     let activeMedia = audioPlayer;
@@ -970,14 +1195,18 @@
     let sleepEndTime = null;
     let sleepInterval = null;
     let searchQuery = '';
-    let trackUidToMove = null;
 
     let settings = {
+      lang: 'ar',
       persistStorage: false,
       theme: 'midnight',
       font: 'system',
       listFontSize: '0.92rem'
     };
+
+    function t() {
+      return I18N[settings.lang] || I18N.ar;
+    }
 
     function genId(prefix = 'id') {
       return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
@@ -990,6 +1219,7 @@
           settings = { ...settings, ...saved };
         }
       } catch (e) {}
+      if (!I18N[settings.lang]) settings.lang = 'ar';
       applySettingsUI();
     }
 
@@ -1017,12 +1247,90 @@
           return;
         }
       } catch (e) {}
-      playlists = [{ id: 'default', name: 'القائمة الرئيسية' }];
+      playlists = [{ id: 'default', name: t().defaultPlaylistName, isDefaultName: true }];
       activePlaylistId = 'default';
       savePlaylistsMeta();
     }
 
+    function applyLanguageTexts() {
+      const L = t();
+      document.documentElement.lang = settings.lang;
+      document.documentElement.dir = L.dir;
+      document.title = L.appTitle;
+
+      document.getElementById('appTitle').textContent = L.appTitle;
+      quickLangBtn.textContent = L.code;
+      settingsBtn.textContent = L.settingsBtn;
+      pickBtn.textContent = L.pickBtn;
+      fsBtn.textContent = L.fullscreenBtn;
+      fsSecondaryBtn.textContent = L.fullscreenBtn;
+      pipSecondaryBtn.textContent = L.pipSecondary;
+      rewind10Btn.textContent = L.rewind10;
+      forward10Btn.textContent = L.forward10;
+      shuffleBtn.textContent = L.shuffleBtn;
+      nextBtn.textContent = L.nextBtn;
+      prevBtn.textContent = L.prevBtn;
+
+      if (repeatMode === 0) repeatBtn.textContent = L.repeatOff;
+      else if (repeatMode === 1) repeatBtn.textContent = L.repeatAll;
+      else repeatBtn.textContent = L.repeatOne;
+
+      document.getElementById('speedLabel').textContent = L.speedLabel;
+      document.getElementById('sleepLabel').textContent = L.sleepLabel;
+      document.getElementById('sleepOptOff').textContent = L.sleepOff;
+      [5, 10, 15, 30, 45, 60].forEach(m => {
+        const el = document.getElementById(`sleepOpt${m}`);
+        if (el) el.textContent = L.sleepMin(m);
+      });
+
+      renamePlBtn.textContent = L.renameBtn;
+      deletePlBtn.textContent = L.deletePlBtn;
+      clearBtn.textContent = L.clearBtn;
+      searchInput.placeholder = L.searchPlaceholder;
+
+      document.getElementById('settingsModalTitle').textContent = L.settingsTitle;
+      closeSettingsBtn.textContent = L.closeBtn;
+      document.getElementById('storageSectionTitle').textContent = L.storageSection;
+      document.getElementById('persistToggleTitle').textContent = L.persistTitle;
+      document.getElementById('persistToggleDesc').textContent = L.persistDesc;
+      document.getElementById('themeSectionTitle').textContent = L.themeSection;
+      document.getElementById('themeMidnightLabel').textContent = L.themeMidnight;
+      document.getElementById('themeOledLabel').textContent = L.themeOled;
+      document.getElementById('themeRoyalLabel').textContent = L.themeRoyal;
+      document.getElementById('themeLightLabel').textContent = L.themeLight;
+      document.getElementById('fontSectionTitle').textContent = L.fontSection;
+      document.getElementById('fontSystemLabel').textContent = L.fontSystem;
+      document.getElementById('fontCairoLabel').textContent = L.fontCairo;
+      document.getElementById('fontTajawalLabel').textContent = L.fontTajawal;
+      document.getElementById('sizeSectionTitle').textContent = L.sizeSection;
+      document.getElementById('sizeSmallLabel').textContent = L.sizeSmall;
+      document.getElementById('sizeMediumLabel').textContent = L.sizeMedium;
+      document.getElementById('sizeLargeLabel').textContent = L.sizeLarge;
+
+      document.getElementById('moveModalTitle').textContent = L.moveModalTitle;
+      closeMoveModalBtn.textContent = L.closeBtn;
+      document.getElementById('moveModalDesc').textContent = L.moveModalDesc;
+
+      if (!playingTrackUid) {
+        nowTitle.textContent = L.noTrackTitle;
+        nowMeta.textContent = L.statusStopped;
+        placeholderText.textContent = L.placeholderEmpty;
+      } else {
+        const track = allTracks.find(item => item.uid === playingTrackUid);
+        if (track) {
+          const plList = getTracksForPlaylist(track.playlistId);
+          const idxInPl = plList.findIndex(item => item.uid === track.uid);
+          const plObj = playlists.find(p => p.id === track.playlistId);
+          const plDisplayName = plObj && plObj.isDefaultName ? L.defaultPlaylistName : (plObj ? plObj.name : '');
+          nowMeta.textContent = `${plDisplayName} • ${idxInPl + 1} ${L.ofWord} ${plList.length}`;
+        }
+      }
+
+      syncPlayButton();
+    }
+
     function applySettingsUI() {
+      const L = t();
       document.documentElement.setAttribute('data-theme', settings.theme);
       document.documentElement.setAttribute('data-font', settings.font);
       document.documentElement.style.setProperty('--list-font-size', settings.listFontSize);
@@ -1037,10 +1345,11 @@
       const metaTheme = document.getElementById('metaThemeColor');
       if (metaTheme) metaTheme.setAttribute('content', themeColors[settings.theme] || '#0f1117');
 
-      storageModeBadge.textContent = settings.persistStorage
-        ? 'الوضع: حفظ في ذاكرة المتصفح'
-        : 'الوضع: تشغيل مباشر (بدون استهلاك ذاكرة)';
+      storageModeBadge.textContent = settings.persistStorage ? L.modePersist : L.modeDirect;
 
+      document.querySelectorAll('[data-lang-choice]').forEach(btn => {
+        btn.classList.toggle('active-mode', btn.dataset.langChoice === settings.lang);
+      });
       document.querySelectorAll('[data-theme-choice]').forEach(btn => {
         btn.classList.toggle('active-mode', btn.dataset.themeChoice === settings.theme);
       });
@@ -1050,6 +1359,9 @@
       document.querySelectorAll('[data-size-choice]').forEach(btn => {
         btn.classList.toggle('active-mode', btn.dataset.sizeChoice === settings.listFontSize);
       });
+
+      applyLanguageTexts();
+      renderAllPlaylistsUI();
     }
 
     function openDB() {
@@ -1137,11 +1449,16 @@
     }
 
     function getTracksForPlaylist(plId) {
-      return allTracks.filter(t => t.playlistId === plId);
+      return allTracks.filter(item => item.playlistId === plId);
     }
 
     function getActivePlaylistObj() {
       return playlists.find(p => p.id === activePlaylistId) || playlists[0];
+    }
+
+    function getPlaylistDisplayName(pl) {
+      if (!pl) return t().defaultPlaylistName;
+      return pl.isDefaultName ? t().defaultPlaylistName : pl.name;
     }
 
     function formatTime(sec) {
@@ -1216,11 +1533,12 @@
 
     function updateMediaSession(track, artUrl) {
       if ('mediaSession' in navigator && track) {
+        const L = t();
         const plObj = playlists.find(p => p.id === track.playlistId);
-        const plName = plObj ? plObj.name : 'مشغل الوسائط';
+        const plName = getPlaylistDisplayName(plObj);
         navigator.mediaSession.metadata = new MediaMetadata({
           title: track.name,
-          artist: `${track.kind === 'video' ? 'فيديو' : 'صوت'} • ${plName}`,
+          artist: `${track.kind === 'video' ? L.kindVideo : L.kindAudio} • ${plName}`,
           album: plName,
           artwork: artUrl ? [
             { src: artUrl, sizes: '512x512', type: 'image/png' }
@@ -1321,19 +1639,21 @@
       timerStatus.classList.add('visible');
 
       const updateCountdown = () => {
+        const L = t();
         const remainingMs = sleepEndTime - Date.now();
         if (remainingMs <= 0) {
           audioPlayer.pause();
           videoPlayer.pause();
           syncPlayButton();
           clearSleepTimer();
-          nowMeta.textContent = 'توقف التشغيل تلقائياً (انتهى مؤقت النوم)';
+          nowMeta.textContent = L.sleepStoppedMeta;
           return;
         }
         const totalSec = Math.ceil(remainingMs / 1000);
         const mins = Math.floor(totalSec / 60);
         const secs = totalSec % 60;
-        timerStatus.textContent = `سيتوقف التشغيل تلقائياً خلال ${mins}:${secs < 10 ? '0' : ''}${secs}`;
+        const formatted = `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+        timerStatus.textContent = L.sleepCountdown(formatted);
       };
 
       updateCountdown();
@@ -1341,6 +1661,7 @@
     }
 
     function renderPlaylistTabs() {
+      const L = t();
       playlistsTabsRow.innerHTML = '';
       playlists.forEach(pl => {
         const count = getTracksForPlaylist(pl.id).length;
@@ -1348,7 +1669,8 @@
         btn.type = 'button';
         btn.className = `pl-tab ${pl.id === activePlaylistId ? 'active' : ''}`;
         const isPlayingThisPl = playingPlaylistId === pl.id && playingTrackUid !== null;
-        btn.innerHTML = `${isPlayingThisPl ? '▶ ' : ''}${escapeHtml(pl.name)} <span class="tab-count">${count}</span>`;
+        const label = getPlaylistDisplayName(pl);
+        btn.innerHTML = `${isPlayingThisPl ? '▶ ' : ''}${escapeHtml(label)} <span class="tab-count">${count}</span>`;
         btn.addEventListener('click', () => {
           activePlaylistId = pl.id;
           savePlaylistsMeta();
@@ -1360,7 +1682,7 @@
       const addPlBtn = document.createElement('button');
       addPlBtn.type = 'button';
       addPlBtn.className = 'new-pl-btn';
-      addPlBtn.textContent = '+ قائمة جديدة';
+      addPlBtn.textContent = L.newPlaylistBtn;
       addPlBtn.addEventListener('click', createNewPlaylist);
       playlistsTabsRow.appendChild(addPlBtn);
     }
@@ -1374,9 +1696,10 @@
     }
 
     function createNewPlaylist() {
-      const name = prompt('اكتب اسم قائمة التشغيل الجديدة:', `قائمة ${playlists.length + 1}`);
+      const L = t();
+      const name = prompt(L.newPlaylistPrompt, L.newPlaylistDefault(playlists.length + 1));
       if (!name || !name.trim()) return;
-      const newPl = { id: genId('pl'), name: name.trim() };
+      const newPl = { id: genId('pl'), name: name.trim(), isDefaultName: false };
       playlists.push(newPl);
       activePlaylistId = newPl.id;
       savePlaylistsMeta();
@@ -1384,33 +1707,36 @@
     }
 
     function renameActivePlaylist() {
+      const L = t();
       const currentPl = getActivePlaylistObj();
       if (!currentPl) return;
-      const newName = prompt('تعديل اسم القائمة:', currentPl.name);
+      const newName = prompt(L.renamePlaylistPrompt, getPlaylistDisplayName(currentPl));
       if (!newName || !newName.trim()) return;
       currentPl.name = newName.trim();
+      currentPl.isDefaultName = false;
       savePlaylistsMeta();
       renderAllPlaylistsUI();
     }
 
     async function deleteActivePlaylist() {
+      const L = t();
       if (playlists.length <= 1) {
-        alert('لا يمكن حذف القائمة الوحيدة. يمكنك تفريغها بدلاً من ذلك.');
+        alert(L.cannotDeleteLastPl);
         return;
       }
       const currentPl = getActivePlaylistObj();
       const plTracks = getTracksForPlaylist(currentPl.id);
-      if (!confirm(`هل تريد حذف "${currentPl.name}" (${plTracks.length} ملف)؟`)) return;
+      if (!confirm(L.confirmDeletePl(getPlaylistDisplayName(currentPl), plTracks.length))) return;
 
-      for (const t of plTracks) {
-        if (t.savedInDB && t.dbId != null) {
-          await deleteTrackFromDB(t.dbId);
+      for (const item of plTracks) {
+        if (item.savedInDB && item.dbId != null) {
+          await deleteTrackFromDB(item.dbId);
         }
-        if (t.uid === playingTrackUid) {
+        if (item.uid === playingTrackUid) {
           resetPlayerUI();
         }
       }
-      allTracks = allTracks.filter(t => t.playlistId !== currentPl.id);
+      allTracks = allTracks.filter(item => item.playlistId !== currentPl.id);
       playlists = playlists.filter(p => p.id !== currentPl.id);
       activePlaylistId = playlists[0].id;
       savePlaylistsMeta();
@@ -1418,9 +1744,9 @@
     }
 
     function openMoveTrackModal(uid) {
-      const track = allTracks.find(t => t.uid === uid);
+      const L = t();
+      const track = allTracks.find(item => item.uid === uid);
       if (!track) return;
-      trackUidToMove = uid;
       targetPlList.innerHTML = '';
 
       playlists.forEach(pl => {
@@ -1431,7 +1757,7 @@
         const titleSpan = document.createElement('span');
         titleSpan.style.fontWeight = '700';
         titleSpan.style.fontSize = '0.9rem';
-        titleSpan.textContent = pl.name;
+        titleSpan.textContent = getPlaylistDisplayName(pl);
 
         const btns = document.createElement('div');
         btns.style.display = 'flex';
@@ -1440,7 +1766,7 @@
         const moveBtn = document.createElement('button');
         moveBtn.type = 'button';
         moveBtn.className = 'mini-btn primary';
-        moveBtn.textContent = 'نقل';
+        moveBtn.textContent = L.moveBtn;
         moveBtn.addEventListener('click', async () => {
           track.playlistId = pl.id;
           if (track.uid === playingTrackUid) {
@@ -1454,7 +1780,7 @@
         const copyBtn = document.createElement('button');
         copyBtn.type = 'button';
         copyBtn.className = 'mini-btn';
-        copyBtn.textContent = 'نسخ';
+        copyBtn.textContent = L.copyBtn;
         copyBtn.addEventListener('click', async () => {
           const cloned = {
             uid: genId('trk'),
@@ -1485,7 +1811,7 @@
       if (!targetPlList.children.length) {
         const hint = document.createElement('div');
         hint.className = 'empty';
-        hint.textContent = 'أنشئ قائمة جديدة أولاً لتتمكن من نقل أو نسخ المقاطع إليها.';
+        hint.textContent = L.createPlFirstHint;
         targetPlList.appendChild(hint);
       }
 
@@ -1493,18 +1819,19 @@
     }
 
     function renderAllPlaylistsUI() {
+      const L = t();
       renderPlaylistTabs();
       const currentPl = getActivePlaylistObj();
-      activePlaylistTitle.textContent = currentPl ? currentPl.name : 'القائمة';
+      activePlaylistTitle.textContent = getPlaylistDisplayName(currentPl);
       deletePlBtn.style.display = playlists.length > 1 ? 'inline-block' : 'none';
 
       const currentList = getTracksForPlaylist(activePlaylistId);
-      countLabel.textContent = `${currentList.length} ملف`;
+      countLabel.textContent = L.fileCount(currentList.length);
       const totalBytes = currentList.reduce((sum, item) => sum + (item.size || (item.blob ? item.blob.size : 0)), 0);
       sizeLabel.textContent = formatBytes(totalBytes);
 
       if (!currentList.length) {
-        playlistEl.innerHTML = '<li class="empty">هذه القائمة فارغة حالياً. اضغط "+ إضافة ملفات" لإضافة صوت أو فيديو.</li>';
+        playlistEl.innerHTML = `<li class="empty">${escapeHtml(L.playlistEmpty)}</li>`;
         return;
       }
 
@@ -1512,7 +1839,7 @@
       playlistEl.innerHTML = '';
       let shownCount = 0;
 
-      currentList.forEach((item, idx) => {
+      currentList.forEach((item) => {
         if (q && !item.name.toLowerCase().includes(q)) return;
         shownCount++;
 
@@ -1530,7 +1857,7 @@
         const type = document.createElement('div');
         type.className = 'track-type';
         const itemSize = formatBytes(item.size || (item.blob ? item.blob.size : 0));
-        type.textContent = `${item.kind === 'video' ? 'فيديو' : 'صوت'} • ${itemSize}`;
+        type.textContent = `${item.kind === 'video' ? L.kindVideo : L.kindAudio} • ${itemSize}`;
 
         info.appendChild(name);
         info.appendChild(type);
@@ -1542,7 +1869,7 @@
           const moveBtn = document.createElement('button');
           moveBtn.type = 'button';
           moveBtn.className = 'remove-btn';
-          moveBtn.textContent = 'نقل';
+          moveBtn.textContent = L.moveBtn;
           moveBtn.addEventListener('click', (e) => {
             e.stopPropagation();
             openMoveTrackModal(item.uid);
@@ -1553,7 +1880,7 @@
         const delBtn = document.createElement('button');
         delBtn.type = 'button';
         delBtn.className = 'remove-btn danger';
-        delBtn.textContent = 'حذف';
+        delBtn.textContent = L.deleteBtn;
         delBtn.addEventListener('click', async (e) => {
           e.stopPropagation();
           await removeTrackByUid(item.uid);
@@ -1566,7 +1893,7 @@
       });
 
       if (shownCount === 0) {
-        playlistEl.innerHTML = '<li class="empty">لا توجد نتائج مطابقة للبحث في هذه القائمة.</li>';
+        playlistEl.innerHTML = `<li class="empty">${escapeHtml(L.noSearchResults)}</li>`;
       }
     }
 
@@ -1580,11 +1907,12 @@
     }
 
     function resetPlayerUI() {
+      const L = t();
       stopCurrentMedia();
       playingTrackUid = null;
       playingPlaylistId = null;
-      nowTitle.textContent = 'لا يوجد ملف قيد التشغيل';
-      nowMeta.textContent = 'الوضع: متوقف';
+      nowTitle.textContent = L.noTrackTitle;
+      nowMeta.textContent = L.statusStopped;
       seekBar.value = 0;
       currentTimeEl.textContent = '0:00';
       durationTimeEl.textContent = '0:00';
@@ -1592,12 +1920,13 @@
       mediaOverlayBtns.classList.remove('visible');
       audioVisual.classList.remove('hidden');
       artPreview.classList.remove('visible');
-      placeholderText.textContent = 'اختر ملفات صوت أو فيديو من جهازك للبدء';
+      placeholderText.textContent = L.placeholderEmpty;
       syncPlayButton();
     }
 
     async function playTrackByUid(uid, autoPlay = true) {
-      const track = allTracks.find(t => t.uid === uid);
+      const L = t();
+      const track = allTracks.find(item => item.uid === uid);
       if (!track) return;
 
       stopCurrentMedia();
@@ -1627,12 +1956,12 @@
       }
 
       const plList = getTracksForPlaylist(track.playlistId);
-      const idxInPl = plList.findIndex(t => t.uid === track.uid);
+      const idxInPl = plList.findIndex(item => item.uid === track.uid);
       const plObj = playlists.find(p => p.id === track.playlistId);
 
       applyPlaybackRate();
       nowTitle.textContent = track.name;
-      nowMeta.textContent = `${plObj ? plObj.name : ''} • ${idxInPl + 1} من ${plList.length}`;
+      nowMeta.textContent = `${getPlaylistDisplayName(plObj)} • ${idxInPl + 1} ${L.ofWord} ${plList.length}`;
       updateMediaSession(track, initialArt);
       renderAllPlaylistsUI();
 
@@ -1648,8 +1977,9 @@
     }
 
     function syncPlayButton() {
+      const L = t();
       const playing = activeMedia && !activeMedia.paused;
-      playPauseBtn.textContent = playing ? 'إيقاف' : 'تشغيل';
+      playPauseBtn.textContent = playing ? L.pauseBtn : L.playBtn;
     }
 
     function togglePlayPause() {
@@ -1673,7 +2003,7 @@
       const list = getTracksForPlaylist(targetPlId);
       if (!list.length) return;
 
-      const curIdx = list.findIndex(t => t.uid === playingTrackUid);
+      const curIdx = list.findIndex(item => item.uid === playingTrackUid);
       if (automatic && repeatMode === 2 && curIdx !== -1) {
         playTrackByUid(list[curIdx].uid, true);
         return;
@@ -1704,13 +2034,13 @@
         activeMedia.currentTime = 0;
         return;
       }
-      const curIdx = list.findIndex(t => t.uid === playingTrackUid);
+      const curIdx = list.findIndex(item => item.uid === playingTrackUid);
       const prevIdx = curIdx > 0 ? curIdx - 1 : list.length - 1;
       playTrackByUid(list[prevIdx].uid, true);
     }
 
     async function removeTrackByUid(uid) {
-      const idx = allTracks.findIndex(t => t.uid === uid);
+      const idx = allTracks.findIndex(item => item.uid === uid);
       if (idx === -1) return;
       const target = allTracks[idx];
       const plId = target.playlistId;
@@ -1746,7 +2076,7 @@
       });
       if (el === videoPlayer) {
         el.addEventListener('loadeddata', () => {
-          const track = allTracks.find(t => t.uid === playingTrackUid);
+          const track = allTracks.find(item => item.uid === playingTrackUid);
           if (track && track.kind === 'video') {
             const frameArt = generateArtworkDataUrl(track.name, 'video', videoPlayer);
             updateMediaSession(track, frameArt);
@@ -1852,6 +2182,7 @@
     });
 
     playPauseBtn.addEventListener('click', togglePlayPause);
+    // Original commands kept intact: nextBtn -> playNext, prevBtn -> playPrev
     nextBtn.addEventListener('click', () => playNext(false));
     prevBtn.addEventListener('click', playPrev);
 
@@ -1861,15 +2192,16 @@
     });
 
     repeatBtn.addEventListener('click', () => {
+      const L = t();
       repeatMode = (repeatMode + 1) % 3;
       if (repeatMode === 0) {
-        repeatBtn.textContent = 'تكرار: إيقاف';
+        repeatBtn.textContent = L.repeatOff;
         repeatBtn.classList.remove('active-mode');
       } else if (repeatMode === 1) {
-        repeatBtn.textContent = 'تكرار: الكل';
+        repeatBtn.textContent = L.repeatAll;
         repeatBtn.classList.add('active-mode');
       } else {
-        repeatBtn.textContent = 'تكرار: واحد';
+        repeatBtn.textContent = L.repeatOne;
         repeatBtn.classList.add('active-mode');
       }
     });
@@ -1879,16 +2211,24 @@
 
     clearBtn.addEventListener('click', async () => {
       const targetTracks = getTracksForPlaylist(activePlaylistId);
-      for (const t of targetTracks) {
-        if (t.savedInDB && t.dbId != null) {
-          await deleteTrackFromDB(t.dbId);
+      for (const item of targetTracks) {
+        if (item.savedInDB && item.dbId != null) {
+          await deleteTrackFromDB(item.dbId);
         }
       }
       if (playingPlaylistId === activePlaylistId) {
         resetPlayerUI();
       }
-      allTracks = allTracks.filter(t => t.playlistId !== activePlaylistId);
+      allTracks = allTracks.filter(item => item.playlistId !== activePlaylistId);
       renderAllPlaylistsUI();
+    });
+
+    // Quick language cycle AR -> EN -> FR -> AR
+    quickLangBtn.addEventListener('click', () => {
+      const order = ['ar', 'en', 'fr'];
+      const nextIdx = (order.indexOf(settings.lang) + 1) % order.length;
+      settings.lang = order[nextIdx];
+      saveSettings();
     });
 
     // Settings modal interactions
@@ -1908,16 +2248,23 @@
       saveSettings();
       if (!settings.persistStorage && db) {
         await clearTracksInDB();
-        allTracks.forEach(t => { t.savedInDB = false; delete t.dbId; });
+        allTracks.forEach(item => { item.savedInDB = false; delete item.dbId; });
       } else if (settings.persistStorage && db) {
-        for (const t of allTracks) {
-          if (!t.savedInDB) {
-            t.dbId = await addTrackToDB(t);
-            t.savedInDB = true;
+        for (const item of allTracks) {
+          if (!item.savedInDB) {
+            item.dbId = await addTrackToDB(item);
+            item.savedInDB = true;
           }
         }
       }
       renderAllPlaylistsUI();
+    });
+
+    document.querySelectorAll('[data-lang-choice]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        settings.lang = btn.dataset.langChoice;
+        saveSettings();
+      });
     });
 
     document.querySelectorAll('[data-theme-choice]').forEach(btn => {
@@ -1955,17 +2302,17 @@
       db = await openDB();
       if (settings.persistStorage) {
         const savedTracks = await getAllTracksFromDB();
-        allTracks = savedTracks.map(t => ({
-          ...t,
-          uid: t.uid || genId('trk'),
-          playlistId: playlists.some(p => p.id === t.playlistId) ? t.playlistId : playlists[0].id,
+        allTracks = savedTracks.map(item => ({
+          ...item,
+          uid: item.uid || genId('trk'),
+          playlistId: playlists.some(p => p.id === item.playlistId) ? item.playlistId : playlists[0].id,
           savedInDB: true
         }));
       } else {
         await clearTracksInDB();
         allTracks = [];
       }
-      renderAllPlaylistsUI();
+      applySettingsUI();
       const initialList = getTracksForPlaylist(activePlaylistId);
       if (initialList.length > 0) {
         playTrackByUid(initialList[0].uid, false);

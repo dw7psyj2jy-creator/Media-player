@@ -2,7 +2,7 @@
   "id": "./index.html",
   "name": "مشغل الصوت والفيديو المتطور",
   "short_name": "مشغل الوسائط",
-  "description": "مشغل موسيقى وفيديو ويب للآيفون والأندرويد مع قوائم تشغيل متعددة وPiP",
+  "description": "Multi-playlist audio & video player with PiP, Fullscreen, AR/EN/FR support",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
