@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
-  <title>مشغل الوسائط المتطور - iPhone</title>
+  <title>مشغل الوسائط المتطور - قوائم متعددة</title>
   <style>
     :root {
       --bg: #0f1117;
@@ -138,7 +138,7 @@
       align-items: center;
     }
 
-    button, select, input[type="search"] {
+    button, select, input[type="search"], input[type="text"] {
       font-family: var(--font-family);
       background: var(--card-2);
       color: var(--text);
@@ -376,6 +376,7 @@
       display: block;
     }
 
+    /* Multi-Playlist Bar & Card */
     .playlist-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -383,26 +384,102 @@
       padding: 12px;
     }
 
+    .playlists-tabs-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      scrollbar-width: none;
+    }
+
+    .playlists-tabs-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pl-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      white-space: nowrap;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .pl-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .pl-tab .tab-count {
+      font-size: 0.72rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.22);
+    }
+
+    .new-pl-btn {
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border-style: dashed;
+    }
+
     .playlist-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 10px;
-      gap: 8px;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .playlist-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
     }
 
     .playlist-header h2 {
       font-size: 0.95rem;
       margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 190px;
+    }
+
+    .pl-actions-mini {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .mini-btn {
+      padding: 5px 9px;
+      font-size: 0.75rem;
+      border-radius: 8px;
     }
 
     .storage-pill {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       color: var(--muted);
       background: var(--card-2);
       padding: 3px 8px;
       border-radius: 999px;
       border: 1px solid var(--border);
+      white-space: nowrap;
     }
 
     .search-box {
@@ -425,7 +502,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       padding: 10px;
       border-radius: 11px;
       border-bottom: 1px solid var(--border);
@@ -459,9 +536,16 @@
       color: var(--muted);
     }
 
+    .track-row-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
     .remove-btn {
-      padding: 6px 9px;
-      font-size: 0.75rem;
+      padding: 6px 8px;
+      font-size: 0.74rem;
     }
 
     .empty {
@@ -471,7 +555,7 @@
       font-size: 0.86rem;
     }
 
-    /* Settings Modal */
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -613,6 +697,23 @@
     input:checked + .slider:before {
       transform: translateX(20px);
     }
+
+    .target-pl-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .target-pl-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      text-align: right;
+    }
   </style>
 </head>
 <body>
@@ -624,7 +725,7 @@
       </div>
       <div class="actions-top">
         <button type="button" id="settingsBtn" title="الإعدادات والثيمات">الإعدادات</button>
-        <button type="button" class="primary" id="pickBtn">+ إضافة</button>
+        <button type="button" class="primary" id="pickBtn">+ إضافة ملفات</button>
         <input id="fileInput" type="file" accept="audio/*,video/*,.mp3,.wav,.m4a,.flac,.mp4,.mov,.m4v" multiple />
       </div>
     </header>
@@ -698,16 +799,25 @@
     </section>
 
     <section class="playlist-card">
+      <!-- Multi-Playlist Tabs -->
+      <div class="playlists-tabs-row" id="playlistsTabsRow"></div>
+
       <div class="playlist-header">
-        <div style="display:flex; align-items:center; gap:8px;">
-          <h2>القائمة (<span id="countLabel">0</span>)</h2>
+        <div class="playlist-title-wrap">
+          <h2 id="activePlaylistTitle">القائمة الرئيسية</h2>
+          <span class="storage-pill" id="countLabel">0</span>
           <span class="storage-pill" id="sizeLabel">0 MB</span>
         </div>
-        <button id="clearBtn" class="danger">مسح الكل</button>
+        <div class="pl-actions-mini">
+          <button type="button" id="renamePlBtn" class="mini-btn" title="تغيير اسم القائمة">تسمية</button>
+          <button type="button" id="deletePlBtn" class="mini-btn danger" title="حذف هذه القائمة">حذف القائمة</button>
+          <button type="button" id="clearBtn" class="mini-btn danger" title="تفريغ القائمة">تفريغ</button>
+        </div>
       </div>
-      <input type="search" id="searchInput" class="search-box" placeholder="ابحث في قائمة التشغيل..." />
+
+      <input type="search" id="searchInput" class="search-box" placeholder="ابحث في هذه القائمة..." />
       <ul id="playlist" class="playlist">
-        <li class="empty">القائمة فارغة حالياً. اضغط "+ إضافة" لاختيار ملفات من Files أو Photos.</li>
+        <li class="empty">هذه القائمة فارغة. اضغط "+ إضافة ملفات" لإضافة مقاطع إليها.</li>
       </ul>
     </section>
   </div>
@@ -724,7 +834,7 @@
         <div class="setting-title">إدارة التخزين والذاكرة</div>
         <div class="toggle-row">
           <div>
-            <div style="font-size:0.88rem; font-weight:700;">حفظ الملفات في ذاكرة المتصفح</div>
+            <div style="font-size:0.88rem; font-weight:700;">حفظ القوائم والملفات في المتصفح</div>
             <div class="setting-desc" style="margin:0;">إيقاف = تشغيل مباشر بدون دوبلة المساحة (مُوصى به للفيديو)</div>
           </div>
           <label class="switch">
@@ -772,12 +882,26 @@
     </div>
   </div>
 
+  <!-- Move/Copy Track to Another Playlist Modal -->
+  <div class="modal-backdrop" id="moveTrackModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="moveModalTitle">نقل أو نسخ المقطع إلى قائمة</h3>
+        <button type="button" id="closeMoveModalBtn">إغلاق</button>
+      </div>
+      <div class="setting-desc" style="margin-bottom:10px;">اختر القائمة المستهدفة لهذا المقطع:</div>
+      <div class="target-pl-list" id="targetPlList"></div>
+    </div>
+  </div>
+
   <canvas id="artCanvas" width="512" height="512" style="display:none;"></canvas>
 
   <script>
-    const DB_NAME = 'MediaPlayerDB_v4';
-    const STORE_NAME = 'tracks';
-    const SETTINGS_KEY = 'iphone_player_settings_v4';
+    const DB_NAME = 'MediaPlayerMultiPL_DB_v1';
+    const STORE_PLAYLISTS = 'playlists';
+    const STORE_TRACKS = 'tracks';
+    const SETTINGS_KEY = 'iphone_player_settings_multi_v1';
+    const META_PL_KEY = 'iphone_player_playlists_meta_v1';
 
     const fileInput = document.getElementById('fileInput');
     const pickBtn = document.getElementById('pickBtn');
@@ -806,6 +930,10 @@
     const repeatBtn = document.getElementById('repeatBtn');
     const clearBtn = document.getElementById('clearBtn');
     const playlistEl = document.getElementById('playlist');
+    const playlistsTabsRow = document.getElementById('playlistsTabsRow');
+    const activePlaylistTitle = document.getElementById('activePlaylistTitle');
+    const renamePlBtn = document.getElementById('renamePlBtn');
+    const deletePlBtn = document.getElementById('deletePlBtn');
     const countLabel = document.getElementById('countLabel');
     const sizeLabel = document.getElementById('sizeLabel');
     const searchInput = document.getElementById('searchInput');
@@ -819,11 +947,20 @@
     const settingsModal = document.getElementById('settingsModal');
     const closeSettingsBtn = document.getElementById('closeSettingsBtn');
     const persistStorageToggle = document.getElementById('persistStorageToggle');
+    const moveTrackModal = document.getElementById('moveTrackModal');
+    const closeMoveModalBtn = document.getElementById('closeMoveModalBtn');
+    const targetPlList = document.getElementById('targetPlList');
     const artCanvas = document.getElementById('artCanvas');
 
     let db = null;
-    let tracks = [];
-    let currentIndex = -1;
+    // playlists: [{ id: string, name: string }]
+    let playlists = [];
+    let activePlaylistId = 'default';
+    let playingPlaylistId = null;
+    let playingTrackUid = null;
+
+    // allTracks: [{ uid, dbId?, playlistId, name, type, size, kind, blob, savedInDB }]
+    let allTracks = [];
     let currentUrl = null;
     let activeMedia = audioPlayer;
     let isShuffle = false;
@@ -833,6 +970,7 @@
     let sleepEndTime = null;
     let sleepInterval = null;
     let searchQuery = '';
+    let trackUidToMove = null;
 
     let settings = {
       persistStorage: false,
@@ -840,6 +978,10 @@
       font: 'system',
       listFontSize: '0.92rem'
     };
+
+    function genId(prefix = 'id') {
+      return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+    }
 
     function loadSettings() {
       try {
@@ -854,6 +996,30 @@
     function saveSettings() {
       localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
       applySettingsUI();
+    }
+
+    function savePlaylistsMeta() {
+      localStorage.setItem(META_PL_KEY, JSON.stringify({
+        playlists,
+        activePlaylistId
+      }));
+    }
+
+    function loadPlaylistsMeta() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(META_PL_KEY));
+        if (saved && Array.isArray(saved.playlists) && saved.playlists.length > 0) {
+          playlists = saved.playlists;
+          activePlaylistId = saved.activePlaylistId || playlists[0].id;
+          if (!playlists.some(p => p.id === activePlaylistId)) {
+            activePlaylistId = playlists[0].id;
+          }
+          return;
+        }
+      } catch (e) {}
+      playlists = [{ id: 'default', name: 'القائمة الرئيسية' }];
+      activePlaylistId = 'default';
+      savePlaylistsMeta();
     }
 
     function applySettingsUI() {
@@ -891,8 +1057,8 @@
         const req = indexedDB.open(DB_NAME, 1);
         req.onupgradeneeded = (e) => {
           const database = e.target.result;
-          if (!database.objectStoreNames.contains(STORE_NAME)) {
-            database.createObjectStore(STORE_NAME, { keyPath: 'id', autoIncrement: true });
+          if (!database.objectStoreNames.contains(STORE_TRACKS)) {
+            database.createObjectStore(STORE_TRACKS, { keyPath: 'dbId', autoIncrement: true });
           }
         };
         req.onsuccess = () => resolve(req.result);
@@ -902,8 +1068,8 @@
 
     function getAllTracksFromDB() {
       return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, 'readonly');
-        const store = tx.objectStore(STORE_NAME);
+        const tx = db.transaction(STORE_TRACKS, 'readonly');
+        const store = tx.objectStore(STORE_TRACKS);
         const req = store.getAll();
         req.onsuccess = () => resolve(req.result || []);
         req.onerror = () => reject(req.error);
@@ -912,19 +1078,49 @@
 
     function addTrackToDB(track) {
       return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, 'readwrite');
-        const store = tx.objectStore(STORE_NAME);
-        const req = store.add(track);
+        const tx = db.transaction(STORE_TRACKS, 'readwrite');
+        const store = tx.objectStore(STORE_TRACKS);
+        const payload = {
+          uid: track.uid,
+          playlistId: track.playlistId,
+          name: track.name,
+          type: track.type,
+          size: track.size,
+          kind: track.kind,
+          blob: track.blob
+        };
+        const req = store.add(payload);
         req.onsuccess = () => resolve(req.result);
         req.onerror = () => reject(req.error);
       });
     }
 
-    function deleteTrackFromDB(id) {
+    function updateTrackPlaylistInDB(track) {
       return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, 'readwrite');
-        const store = tx.objectStore(STORE_NAME);
-        const req = store.delete(id);
+        if (!track.savedInDB || track.dbId == null) return resolve();
+        const tx = db.transaction(STORE_TRACKS, 'readwrite');
+        const store = tx.objectStore(STORE_TRACKS);
+        const payload = {
+          dbId: track.dbId,
+          uid: track.uid,
+          playlistId: track.playlistId,
+          name: track.name,
+          type: track.type,
+          size: track.size,
+          kind: track.kind,
+          blob: track.blob
+        };
+        const req = store.put(payload);
+        req.onsuccess = () => resolve();
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function deleteTrackFromDB(dbId) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_TRACKS, 'readwrite');
+        const store = tx.objectStore(STORE_TRACKS);
+        const req = store.delete(dbId);
         req.onsuccess = () => resolve();
         req.onerror = () => reject(req.error);
       });
@@ -932,12 +1128,20 @@
 
     function clearTracksInDB() {
       return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, 'readwrite');
-        const store = tx.objectStore(STORE_NAME);
+        const tx = db.transaction(STORE_TRACKS, 'readwrite');
+        const store = tx.objectStore(STORE_TRACKS);
         const req = store.clear();
         req.onsuccess = () => resolve();
         req.onerror = () => reject(req.error);
       });
+    }
+
+    function getTracksForPlaylist(plId) {
+      return allTracks.filter(t => t.playlistId === plId);
+    }
+
+    function getActivePlaylistObj() {
+      return playlists.find(p => p.id === activePlaylistId) || playlists[0];
     }
 
     function formatTime(sec) {
@@ -1012,10 +1216,12 @@
 
     function updateMediaSession(track, artUrl) {
       if ('mediaSession' in navigator && track) {
+        const plObj = playlists.find(p => p.id === track.playlistId);
+        const plName = plObj ? plObj.name : 'مشغل الوسائط';
         navigator.mediaSession.metadata = new MediaMetadata({
           title: track.name,
-          artist: track.kind === 'video' ? 'فيديو • مشغل iPhone' : 'صوت • مشغل iPhone',
-          album: 'مشغل الوسائط',
+          artist: `${track.kind === 'video' ? 'فيديو' : 'صوت'} • ${plName}`,
+          album: plName,
           artwork: artUrl ? [
             { src: artUrl, sizes: '512x512', type: 'image/png' }
           ] : []
@@ -1134,18 +1340,171 @@
       sleepInterval = setInterval(updateCountdown, 1000);
     }
 
-    function updateStorageStats() {
-      countLabel.textContent = tracks.length;
-      const totalBytes = tracks.reduce((sum, item) => sum + (item.size || (item.blob ? item.blob.size : 0)), 0);
-      sizeLabel.textContent = settings.persistStorage
-        ? `مخزن: ${formatBytes(totalBytes)}`
-        : `مباشر: ${formatBytes(totalBytes)}`;
+    function renderPlaylistTabs() {
+      playlistsTabsRow.innerHTML = '';
+      playlists.forEach(pl => {
+        const count = getTracksForPlaylist(pl.id).length;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `pl-tab ${pl.id === activePlaylistId ? 'active' : ''}`;
+        const isPlayingThisPl = playingPlaylistId === pl.id && playingTrackUid !== null;
+        btn.innerHTML = `${isPlayingThisPl ? '▶ ' : ''}${escapeHtml(pl.name)} <span class="tab-count">${count}</span>`;
+        btn.addEventListener('click', () => {
+          activePlaylistId = pl.id;
+          savePlaylistsMeta();
+          renderAllPlaylistsUI();
+        });
+        playlistsTabsRow.appendChild(btn);
+      });
+
+      const addPlBtn = document.createElement('button');
+      addPlBtn.type = 'button';
+      addPlBtn.className = 'new-pl-btn';
+      addPlBtn.textContent = '+ قائمة جديدة';
+      addPlBtn.addEventListener('click', createNewPlaylist);
+      playlistsTabsRow.appendChild(addPlBtn);
     }
 
-    function renderPlaylist() {
-      updateStorageStats();
-      if (!tracks.length) {
-        playlistEl.innerHTML = '<li class="empty">القائمة فارغة حالياً. اضغط "+ إضافة" لاختيار ملفات من Files أو Photos.</li>';
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function createNewPlaylist() {
+      const name = prompt('اكتب اسم قائمة التشغيل الجديدة:', `قائمة ${playlists.length + 1}`);
+      if (!name || !name.trim()) return;
+      const newPl = { id: genId('pl'), name: name.trim() };
+      playlists.push(newPl);
+      activePlaylistId = newPl.id;
+      savePlaylistsMeta();
+      renderAllPlaylistsUI();
+    }
+
+    function renameActivePlaylist() {
+      const currentPl = getActivePlaylistObj();
+      if (!currentPl) return;
+      const newName = prompt('تعديل اسم القائمة:', currentPl.name);
+      if (!newName || !newName.trim()) return;
+      currentPl.name = newName.trim();
+      savePlaylistsMeta();
+      renderAllPlaylistsUI();
+    }
+
+    async function deleteActivePlaylist() {
+      if (playlists.length <= 1) {
+        alert('لا يمكن حذف القائمة الوحيدة. يمكنك تفريغها بدلاً من ذلك.');
+        return;
+      }
+      const currentPl = getActivePlaylistObj();
+      const plTracks = getTracksForPlaylist(currentPl.id);
+      if (!confirm(`هل تريد حذف "${currentPl.name}" (${plTracks.length} ملف)؟`)) return;
+
+      for (const t of plTracks) {
+        if (t.savedInDB && t.dbId != null) {
+          await deleteTrackFromDB(t.dbId);
+        }
+        if (t.uid === playingTrackUid) {
+          resetPlayerUI();
+        }
+      }
+      allTracks = allTracks.filter(t => t.playlistId !== currentPl.id);
+      playlists = playlists.filter(p => p.id !== currentPl.id);
+      activePlaylistId = playlists[0].id;
+      savePlaylistsMeta();
+      renderAllPlaylistsUI();
+    }
+
+    function openMoveTrackModal(uid) {
+      const track = allTracks.find(t => t.uid === uid);
+      if (!track) return;
+      trackUidToMove = uid;
+      targetPlList.innerHTML = '';
+
+      playlists.forEach(pl => {
+        if (pl.id === track.playlistId) return;
+        const row = document.createElement('div');
+        row.className = 'target-pl-item';
+
+        const titleSpan = document.createElement('span');
+        titleSpan.style.fontWeight = '700';
+        titleSpan.style.fontSize = '0.9rem';
+        titleSpan.textContent = pl.name;
+
+        const btns = document.createElement('div');
+        btns.style.display = 'flex';
+        btns.style.gap = '6px';
+
+        const moveBtn = document.createElement('button');
+        moveBtn.type = 'button';
+        moveBtn.className = 'mini-btn primary';
+        moveBtn.textContent = 'نقل';
+        moveBtn.addEventListener('click', async () => {
+          track.playlistId = pl.id;
+          if (track.uid === playingTrackUid) {
+            playingPlaylistId = pl.id;
+          }
+          await updateTrackPlaylistInDB(track);
+          moveTrackModal.classList.remove('open');
+          renderAllPlaylistsUI();
+        });
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'mini-btn';
+        copyBtn.textContent = 'نسخ';
+        copyBtn.addEventListener('click', async () => {
+          const cloned = {
+            uid: genId('trk'),
+            playlistId: pl.id,
+            name: track.name,
+            type: track.type,
+            size: track.size,
+            kind: track.kind,
+            blob: track.blob,
+            savedInDB: false
+          };
+          if (settings.persistStorage && db) {
+            cloned.dbId = await addTrackToDB(cloned);
+            cloned.savedInDB = true;
+          }
+          allTracks.push(cloned);
+          moveTrackModal.classList.remove('open');
+          renderAllPlaylistsUI();
+        });
+
+        btns.appendChild(moveBtn);
+        btns.appendChild(copyBtn);
+        row.appendChild(titleSpan);
+        row.appendChild(btns);
+        targetPlList.appendChild(row);
+      });
+
+      if (!targetPlList.children.length) {
+        const hint = document.createElement('div');
+        hint.className = 'empty';
+        hint.textContent = 'أنشئ قائمة جديدة أولاً لتتمكن من نقل أو نسخ المقاطع إليها.';
+        targetPlList.appendChild(hint);
+      }
+
+      moveTrackModal.classList.add('open');
+    }
+
+    function renderAllPlaylistsUI() {
+      renderPlaylistTabs();
+      const currentPl = getActivePlaylistObj();
+      activePlaylistTitle.textContent = currentPl ? currentPl.name : 'القائمة';
+      deletePlBtn.style.display = playlists.length > 1 ? 'inline-block' : 'none';
+
+      const currentList = getTracksForPlaylist(activePlaylistId);
+      countLabel.textContent = `${currentList.length} ملف`;
+      const totalBytes = currentList.reduce((sum, item) => sum + (item.size || (item.blob ? item.blob.size : 0)), 0);
+      sizeLabel.textContent = formatBytes(totalBytes);
+
+      if (!currentList.length) {
+        playlistEl.innerHTML = '<li class="empty">هذه القائمة فارغة حالياً. اضغط "+ إضافة ملفات" لإضافة صوت أو فيديو.</li>';
         return;
       }
 
@@ -1153,13 +1512,13 @@
       playlistEl.innerHTML = '';
       let shownCount = 0;
 
-      tracks.forEach((item, idx) => {
+      currentList.forEach((item, idx) => {
         if (q && !item.name.toLowerCase().includes(q)) return;
         shownCount++;
 
         const li = document.createElement('li');
-        li.className = `track-item ${idx === currentIndex ? 'playing' : ''}`;
-        li.addEventListener('click', () => playTrack(idx));
+        li.className = `track-item ${item.uid === playingTrackUid ? 'playing' : ''}`;
+        li.addEventListener('click', () => playTrackByUid(item.uid, true));
 
         const info = document.createElement('div');
         info.className = 'track-info';
@@ -1176,21 +1535,38 @@
         info.appendChild(name);
         info.appendChild(type);
 
+        const rowActions = document.createElement('div');
+        rowActions.className = 'track-row-actions';
+
+        if (playlists.length > 1) {
+          const moveBtn = document.createElement('button');
+          moveBtn.type = 'button';
+          moveBtn.className = 'remove-btn';
+          moveBtn.textContent = 'نقل';
+          moveBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openMoveTrackModal(item.uid);
+          });
+          rowActions.appendChild(moveBtn);
+        }
+
         const delBtn = document.createElement('button');
+        delBtn.type = 'button';
         delBtn.className = 'remove-btn danger';
         delBtn.textContent = 'حذف';
         delBtn.addEventListener('click', async (e) => {
           e.stopPropagation();
-          await removeTrackAt(idx);
+          await removeTrackByUid(item.uid);
         });
 
+        rowActions.appendChild(delBtn);
         li.appendChild(info);
-        li.appendChild(delBtn);
+        li.appendChild(rowActions);
         playlistEl.appendChild(li);
       });
 
       if (shownCount === 0) {
-        playlistEl.innerHTML = '<li class="empty">لا توجد نتائج مطابقة للبحث.</li>';
+        playlistEl.innerHTML = '<li class="empty">لا توجد نتائج مطابقة للبحث في هذه القائمة.</li>';
       }
     }
 
@@ -1203,11 +1579,30 @@
       }
     }
 
-    async function playTrack(index, autoPlay = true) {
-      if (index < 0 || index >= tracks.length) return;
+    function resetPlayerUI() {
       stopCurrentMedia();
-      currentIndex = index;
-      const track = tracks[currentIndex];
+      playingTrackUid = null;
+      playingPlaylistId = null;
+      nowTitle.textContent = 'لا يوجد ملف قيد التشغيل';
+      nowMeta.textContent = 'الوضع: متوقف';
+      seekBar.value = 0;
+      currentTimeEl.textContent = '0:00';
+      durationTimeEl.textContent = '0:00';
+      videoPlayer.classList.remove('visible');
+      mediaOverlayBtns.classList.remove('visible');
+      audioVisual.classList.remove('hidden');
+      artPreview.classList.remove('visible');
+      placeholderText.textContent = 'اختر ملفات صوت أو فيديو من جهازك للبدء';
+      syncPlayButton();
+    }
+
+    async function playTrackByUid(uid, autoPlay = true) {
+      const track = allTracks.find(t => t.uid === uid);
+      if (!track) return;
+
+      stopCurrentMedia();
+      playingTrackUid = track.uid;
+      playingPlaylistId = track.playlistId;
       currentUrl = URL.createObjectURL(track.blob);
 
       const initialArt = generateArtworkDataUrl(track.name, track.kind, null);
@@ -1231,11 +1626,15 @@
         placeholderText.textContent = track.name;
       }
 
+      const plList = getTracksForPlaylist(track.playlistId);
+      const idxInPl = plList.findIndex(t => t.uid === track.uid);
+      const plObj = playlists.find(p => p.id === track.playlistId);
+
       applyPlaybackRate();
       nowTitle.textContent = track.name;
-      nowMeta.textContent = `${track.kind === 'video' ? 'فيديو' : 'صوت'} • ملف ${currentIndex + 1} من ${tracks.length}`;
+      nowMeta.textContent = `${plObj ? plObj.name : ''} • ${idxInPl + 1} من ${plList.length}`;
       updateMediaSession(track, initialArt);
-      renderPlaylist();
+      renderAllPlaylistsUI();
 
       if (autoPlay) {
         try {
@@ -1254,9 +1653,11 @@
     }
 
     function togglePlayPause() {
-      if (!tracks.length) return;
-      if (currentIndex === -1) {
-        playTrack(0, true);
+      if (!playingTrackUid) {
+        const currentList = getTracksForPlaylist(activePlaylistId);
+        if (currentList.length > 0) {
+          playTrackByUid(currentList[0].uid, true);
+        }
         return;
       }
       if (activeMedia.paused) {
@@ -1267,74 +1668,67 @@
       }
     }
 
-    function getNextIndex(automatic = false) {
-      if (!tracks.length) return -1;
-      if (automatic && repeatMode === 2) {
-        return currentIndex;
+    function playNext(automatic = false) {
+      const targetPlId = playingPlaylistId || activePlaylistId;
+      const list = getTracksForPlaylist(targetPlId);
+      if (!list.length) return;
+
+      const curIdx = list.findIndex(t => t.uid === playingTrackUid);
+      if (automatic && repeatMode === 2 && curIdx !== -1) {
+        playTrackByUid(list[curIdx].uid, true);
+        return;
       }
-      if (isShuffle && tracks.length > 1) {
-        let next = Math.floor(Math.random() * tracks.length);
-        if (next === currentIndex) next = (currentIndex + 1) % tracks.length;
-        return next;
+      if (isShuffle && list.length > 1) {
+        let next = Math.floor(Math.random() * list.length);
+        if (next === curIdx) next = (curIdx + 1) % list.length;
+        playTrackByUid(list[next].uid, true);
+        return;
       }
-      if (currentIndex + 1 < tracks.length) {
-        return currentIndex + 1;
+      if (curIdx + 1 < list.length) {
+        playTrackByUid(list[curIdx + 1].uid, true);
+        return;
       }
       if (repeatMode === 1 || !automatic) {
-        return 0;
+        playTrackByUid(list[0].uid, true);
+        return;
       }
-      return -1;
-    }
-
-    function playNext(automatic = false) {
-      const nextIdx = getNextIndex(automatic);
-      if (nextIdx !== -1) {
-        playTrack(nextIdx, true);
-      } else {
-        syncPlayButton();
-      }
+      syncPlayButton();
     }
 
     function playPrev() {
-      if (!tracks.length) return;
+      const targetPlId = playingPlaylistId || activePlaylistId;
+      const list = getTracksForPlaylist(targetPlId);
+      if (!list.length) return;
+
       if (activeMedia && activeMedia.currentTime > 3) {
         activeMedia.currentTime = 0;
         return;
       }
-      const prevIdx = currentIndex > 0 ? currentIndex - 1 : tracks.length - 1;
-      playTrack(prevIdx, true);
+      const curIdx = list.findIndex(t => t.uid === playingTrackUid);
+      const prevIdx = curIdx > 0 ? curIdx - 1 : list.length - 1;
+      playTrackByUid(list[prevIdx].uid, true);
     }
 
-    async function removeTrackAt(idx) {
-      const target = tracks[idx];
-      if (!target) return;
-      if (target.savedInDB && target.id != null) {
-        await deleteTrackFromDB(target.id);
-      }
-      tracks.splice(idx, 1);
+    async function removeTrackByUid(uid) {
+      const idx = allTracks.findIndex(t => t.uid === uid);
+      if (idx === -1) return;
+      const target = allTracks[idx];
+      const plId = target.playlistId;
 
-      if (idx === currentIndex) {
-        stopCurrentMedia();
-        currentIndex = -1;
-        nowTitle.textContent = 'لا يوجد ملف قيد التشغيل';
-        nowMeta.textContent = 'الوضع: متوقف';
-        seekBar.value = 0;
-        currentTimeEl.textContent = '0:00';
-        durationTimeEl.textContent = '0:00';
-        videoPlayer.classList.remove('visible');
-        mediaOverlayBtns.classList.remove('visible');
-        audioVisual.classList.remove('hidden');
-        artPreview.classList.remove('visible');
-        placeholderText.textContent = 'اختر ملفات صوت أو فيديو من جهازك للبدء';
-        if (tracks.length > 0) {
-          playTrack(0, false);
+      if (target.savedInDB && target.dbId != null) {
+        await deleteTrackFromDB(target.dbId);
+      }
+      allTracks.splice(idx, 1);
+
+      if (uid === playingTrackUid) {
+        resetPlayerUI();
+        const remainingInPl = getTracksForPlaylist(plId);
+        if (remainingInPl.length > 0) {
+          playTrackByUid(remainingInPl[0].uid, false);
         }
-      } else if (idx < currentIndex) {
-        currentIndex -= 1;
       }
 
-      renderPlaylist();
-      syncPlayButton();
+      renderAllPlaylistsUI();
     }
 
     function attachMediaEvents(el) {
@@ -1352,7 +1746,7 @@
       });
       if (el === videoPlayer) {
         el.addEventListener('loadeddata', () => {
-          const track = tracks[currentIndex];
+          const track = allTracks.find(t => t.uid === playingTrackUid);
           if (track && track.kind === 'video') {
             const frameArt = generateArtworkDataUrl(track.name, 'video', videoPlayer);
             updateMediaSession(track, frameArt);
@@ -1416,7 +1810,7 @@
 
     searchInput.addEventListener('input', (e) => {
       searchQuery = e.target.value;
-      renderPlaylist();
+      renderAllPlaylistsUI();
     });
 
     pickBtn.addEventListener('click', () => fileInput.click());
@@ -1425,9 +1819,14 @@
       const files = Array.from(e.target.files || []);
       if (!files.length) return;
 
-      const wasEmpty = tracks.length === 0;
+      const currentPlTracksBefore = getTracksForPlaylist(activePlaylistId);
+      const wasActivePlEmpty = currentPlTracksBefore.length === 0;
+      let firstNewUid = null;
+
       for (const file of files) {
         const record = {
+          uid: genId('trk'),
+          playlistId: activePlaylistId,
           name: file.name,
           type: file.type,
           size: file.size,
@@ -1436,17 +1835,19 @@
           savedInDB: false
         };
         if (settings.persistStorage && db) {
-          const id = await addTrackToDB(record);
-          record.id = id;
+          record.dbId = await addTrackToDB(record);
           record.savedInDB = true;
         }
-        tracks.push(record);
+        if (!firstNewUid) firstNewUid = record.uid;
+        allTracks.push(record);
       }
 
       fileInput.value = '';
-      renderPlaylist();
-      if (wasEmpty && tracks.length > 0) {
-        playTrack(0, true);
+      renderAllPlaylistsUI();
+      if (!playingTrackUid && firstNewUid) {
+        playTrackByUid(firstNewUid, true);
+      } else if (wasActivePlEmpty && firstNewUid && (!activeMedia || activeMedia.paused)) {
+        playTrackByUid(firstNewUid, true);
       }
     });
 
@@ -1473,23 +1874,21 @@
       }
     });
 
+    renamePlBtn.addEventListener('click', renameActivePlaylist);
+    deletePlBtn.addEventListener('click', deleteActivePlaylist);
+
     clearBtn.addEventListener('click', async () => {
-      if (db) await clearTracksInDB();
-      stopCurrentMedia();
-      tracks = [];
-      currentIndex = -1;
-      nowTitle.textContent = 'لا يوجد ملف قيد التشغيل';
-      nowMeta.textContent = 'الوضع: متوقف';
-      seekBar.value = 0;
-      currentTimeEl.textContent = '0:00';
-      durationTimeEl.textContent = '0:00';
-      videoPlayer.classList.remove('visible');
-      mediaOverlayBtns.classList.remove('visible');
-      audioVisual.classList.remove('hidden');
-      artPreview.classList.remove('visible');
-      placeholderText.textContent = 'اختر ملفات صوت أو فيديو من جهازك للبدء';
-      renderPlaylist();
-      syncPlayButton();
+      const targetTracks = getTracksForPlaylist(activePlaylistId);
+      for (const t of targetTracks) {
+        if (t.savedInDB && t.dbId != null) {
+          await deleteTrackFromDB(t.dbId);
+        }
+      }
+      if (playingPlaylistId === activePlaylistId) {
+        resetPlayerUI();
+      }
+      allTracks = allTracks.filter(t => t.playlistId !== activePlaylistId);
+      renderAllPlaylistsUI();
     });
 
     // Settings modal interactions
@@ -1499,21 +1898,26 @@
       if (e.target === settingsModal) settingsModal.classList.remove('open');
     });
 
+    closeMoveModalBtn.addEventListener('click', () => moveTrackModal.classList.remove('open'));
+    moveTrackModal.addEventListener('click', (e) => {
+      if (e.target === moveTrackModal) moveTrackModal.classList.remove('open');
+    });
+
     persistStorageToggle.addEventListener('change', async () => {
       settings.persistStorage = persistStorageToggle.checked;
       saveSettings();
       if (!settings.persistStorage && db) {
         await clearTracksInDB();
-        tracks.forEach(t => { t.savedInDB = false; });
+        allTracks.forEach(t => { t.savedInDB = false; delete t.dbId; });
       } else if (settings.persistStorage && db) {
-        for (const t of tracks) {
+        for (const t of allTracks) {
           if (!t.savedInDB) {
-            t.id = await addTrackToDB(t);
+            t.dbId = await addTrackToDB(t);
             t.savedInDB = true;
           }
         }
       }
-      renderPlaylist();
+      renderAllPlaylistsUI();
     });
 
     document.querySelectorAll('[data-theme-choice]').forEach(btn => {
@@ -1547,17 +1951,24 @@
 
     (async function init() {
       loadSettings();
+      loadPlaylistsMeta();
       db = await openDB();
       if (settings.persistStorage) {
         const savedTracks = await getAllTracksFromDB();
-        tracks = savedTracks.map(t => ({ ...t, savedInDB: true }));
+        allTracks = savedTracks.map(t => ({
+          ...t,
+          uid: t.uid || genId('trk'),
+          playlistId: playlists.some(p => p.id === t.playlistId) ? t.playlistId : playlists[0].id,
+          savedInDB: true
+        }));
       } else {
         await clearTracksInDB();
-        tracks = [];
+        allTracks = [];
       }
-      renderPlaylist();
-      if (tracks.length > 0) {
-        playTrack(0, false);
+      renderAllPlaylistsUI();
+      const initialList = getTracksForPlaylist(activePlaylistId);
+      if (initialList.length > 0) {
+        playTrackByUid(initialList[0].uid, false);
       }
     })();
   </script>
