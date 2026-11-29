@@ -1,23 +1,23 @@
 {
   "id": "./index.html",
-  "name": "مشغل الصوت والفيديو المتطور",
+  "name": "Spotify Style Media Player",
   "short_name": "مشغل الوسائط",
-  "description": "Multi-playlist audio & video player with PiP, Fullscreen, AR/EN/FR support",
+  "description": "Spotify-inspired multi-playlist audio & video player with cover art, metadata, PiP, Fullscreen, AR/EN/FR",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0f1117",
-  "theme_color": "#0f1117",
+  "background_color": "#121212",
+  "theme_color": "#121212",
   "dir": "rtl",
   "lang": "ar",
   "icons": [
     {
-      "src": "./apple-touch-icon.png?v=9",
+      "src": "./apple-touch-icon.png?v=10",
       "sizes": "180x180",
       "type": "image/png"
     },
     {
-      "src": "./icon-512.png?v=9",
+      "src": "./icon-512.png?v=10",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"

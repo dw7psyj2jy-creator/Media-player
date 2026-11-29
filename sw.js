@@ -1,4 +1,4 @@
-const CACHE_NAME = 'iphone-media-player-v9-bgfix';
+const CACHE_NAME = 'iphone-media-player-v10-spotify';
 const ASSETS = [
   './',
   './index.html',
