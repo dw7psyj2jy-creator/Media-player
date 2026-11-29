@@ -235,7 +235,7 @@
       display: none;
     }
 
-    /* Advanced Global Smart Search */
+    /* Global Smart Search Bar */
     .global-search-wrap {
       position: relative;
       margin-bottom: 12px;
@@ -249,16 +249,12 @@
 
     .global-search-input {
       width: 100%;
-      padding: 10px 38px 10px 58px;
+      padding: 10px 38px 10px 36px;
       font-size: 0.86rem;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
-    }
-
-    [dir="ltr"] .global-search-input {
-      padding: 10px 58px 10px 36px;
     }
 
     .global-search-input:focus {
@@ -270,7 +266,7 @@
       position: absolute;
       right: 12px;
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       pointer-events: none;
     }
 
@@ -305,7 +301,7 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 10px;
-      max-height: 350px;
+      max-height: 290px;
       overflow-y: auto;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
     }
@@ -322,43 +318,7 @@
       color: var(--muted);
       padding: 0 4px 6px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 8px;
-    }
-
-    .global-filter-row {
-      display: flex;
-      gap: 5px;
-      flex-wrap: wrap;
-      margin-bottom: 8px;
-    }
-
-    .g-filter-btn {
-      padding: 4px 9px;
-      font-size: 0.71rem;
-      border-radius: 999px;
-    }
-
-    .recent-searches-row {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-wrap: wrap;
-      margin-bottom: 8px;
-    }
-
-    .recent-chip {
-      padding: 2px 8px;
-      font-size: 0.69rem;
-      border-radius: 999px;
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      cursor: pointer;
-    }
-
-    .recent-chip:hover {
-      color: var(--text);
-      border-color: var(--accent);
+      margin-bottom: 6px;
     }
 
     .global-result-item {
@@ -377,14 +337,6 @@
 
     .global-result-item.playing {
       background: var(--accent-soft);
-    }
-
-    .search-hl {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border-radius: 3px;
-      padding: 0 2px;
-      font-weight: 800;
     }
 
     .pl-badge-pill {
@@ -502,6 +454,7 @@
       max-width: 220px;
     }
 
+    /* Interactive Visualizer Overlay Canvas */
     .viz-canvas {
       position: absolute;
       inset: 0;
@@ -1041,7 +994,7 @@
     .empty {
       text-align: center;
       color: var(--muted);
-      padding: 18px 10px;
+      padding: 20px 10px;
       font-size: 0.85rem;
     }
 
@@ -1320,7 +1273,7 @@
       </div>
     </header>
 
-    <!-- Advanced Global Smart Search Bar -->
+    <!-- Global Smart Search Bar -->
     <div class="global-search-wrap" id="globalSearchWrap">
       <div class="global-search-input-row">
         <span class="global-search-icon">⌕</span>
@@ -1332,13 +1285,6 @@
           <span id="globalResultsCount">0 نتيجة</span>
           <button type="button" id="closeGlobalResultsBtn" class="mini-btn">إغلاق</button>
         </div>
-        <div class="global-filter-row" id="globalFilterRow">
-          <button type="button" class="g-filter-btn active-mode" data-gfilter="all" id="gFilterAll">الكل</button>
-          <button type="button" class="g-filter-btn" data-gfilter="audio" id="gFilterAudio">صوت</button>
-          <button type="button" class="g-filter-btn" data-gfilter="video" id="gFilterVideo">فيديو</button>
-          <button type="button" class="g-filter-btn" data-gfilter="liked" id="gFilterLiked">المفضلة ♥</button>
-        </div>
-        <div class="recent-searches-row" id="recentSearchesRow"></div>
         <div id="globalResultsList"></div>
       </div>
     </div>
@@ -1504,7 +1450,7 @@
             <span id="crossfadeValueLabel" style="color:var(--accent); direction:ltr;">0s (Off)</span>
           </div>
           <input type="range" id="crossfadeRange" min="0" max="12" step="1" value="0" style="width:100%;" />
-          <div class="setting-desc" id="crossfadeHint">يمزج صوت نهاية الأغنية الحالية مع بداية الأغنية التالية تدريجياً في المقدمة (يتوقف تلقائياً في الخلفية لحماية استمرارية الصوت).</div>
+          <div class="setting-desc" id="crossfadeHint">يمزج صوت نهاية الأغنية الحالية مع بداية الأغنية التالية تدريجياً (يعمل للمقاطع الصوتية).</div>
         </div>
       </div>
 
@@ -1634,7 +1580,6 @@
     const SETTINGS_KEY = 'iphone_player_settings_multi_v3';
     const META_PL_KEY = 'iphone_player_playlists_meta_v2';
     const AUTO_BACKUP_KEY = 'iphone_player_auto_backup_snapshot_v1';
-    const RECENT_SEARCHES_KEY = 'iphone_player_recent_searches_v1';
     const LIKED_PL_ID = 'liked_favorites';
 
     const I18N = {
@@ -1649,11 +1594,7 @@
         globalSearchPlaceholder: 'بحث عام ذكي في جميع القوائم والفنانين والألبومات...',
         globalClearBtn: 'مسح',
         globalResultsCount: (n) => `${n} نتيجة في كل القوائم`,
-        globalNoResults: 'لا توجد نتائج مطابقة للبحث أو الفلتر المحدد.',
-        gFilterAll: 'الكل',
-        gFilterAudio: 'صوت',
-        gFilterVideo: 'فيديو',
-        gFilterLiked: 'المفضلة ♥',
+        globalNoResults: 'لا توجد نتائج مطابقة في أي قائمة تشغيل.',
         fullscreenBtn: 'ملء الشاشة',
         placeholderEmpty: 'اختر ملفات صوت أو فيديو من جهازك للبدء',
         noTrackTitle: 'لا يوجد ملف قيد التشغيل',
@@ -1708,7 +1649,7 @@
         crossfadeDesc: 'مدة التداخل بين الأغنية والتالية',
         crossfadeOff: '0 ثانية (إيقاف)',
         crossfadeSec: (s) => `${s} ثوانٍ`,
-        crossfadeHint: 'يمزج صوت نهاية الأغنية الحالية مع بداية الأغنية التالية في المقدمة ويتوقف تلقائياً في الخلفية.',
+        crossfadeHint: 'يمزج صوت نهاية الأغنية الحالية مع بداية الأغنية التالية تدريجياً (للمقاطع الصوتية).',
         vizSection: 'الإيكولايزر البصري التفاعلي',
         vizModeLabel: 'النمط البصري',
         vizModeBars: 'أعمدة',
@@ -1779,11 +1720,7 @@
         globalSearchPlaceholder: 'Smart global search across all playlists, artists, albums...',
         globalClearBtn: 'Clear',
         globalResultsCount: (n) => `${n} results across all playlists`,
-        globalNoResults: 'No matching tracks found for the query or filter.',
-        gFilterAll: 'All',
-        gFilterAudio: 'Audio',
-        gFilterVideo: 'Video',
-        gFilterLiked: 'Liked ♥',
+        globalNoResults: 'No matching tracks found in any playlist.',
         fullscreenBtn: 'Full Screen',
         placeholderEmpty: 'Select audio or video files from your device to start',
         noTrackTitle: 'No file playing',
@@ -1838,7 +1775,7 @@
         crossfadeDesc: 'Overlap duration between current and next track',
         crossfadeOff: '0s (Off)',
         crossfadeSec: (s) => `${s}s`,
-        crossfadeHint: 'Fades between audio tracks in foreground and pauses automatically in background for uninterrupted playback.',
+        crossfadeHint: 'Smoothly fades out current audio while fading in the next audio track.',
         vizSection: 'Interactive Frequency Visualizer',
         vizModeLabel: 'Visualizer Style',
         vizModeBars: 'Bars',
@@ -1909,11 +1846,7 @@
         globalSearchPlaceholder: 'Recherche globale intelligente dans toutes les listes...',
         globalClearBtn: 'Effacer',
         globalResultsCount: (n) => `${n} résultats dans toutes les listes`,
-        globalNoResults: 'Aucun résultat correspondant pour cette requête ou ce filtre.',
-        gFilterAll: 'Tout',
-        gFilterAudio: 'Audio',
-        gFilterVideo: 'Vidéo',
-        gFilterLiked: 'Favoris ♥',
+        globalNoResults: 'Aucun résultat correspondant dans aucune liste.',
         fullscreenBtn: 'Plein écran',
         placeholderEmpty: 'Sélectionnez des fichiers audio ou vidéo pour commencer',
         noTrackTitle: 'Aucun fichier en lecture',
@@ -1968,7 +1901,7 @@
         crossfadeDesc: 'Durée de transition entre deux pistes',
         crossfadeOff: '0s (Désactivé)',
         crossfadeSec: (s) => `${s}s`,
-        crossfadeHint: 'Enchaîne les pistes audio au premier plan et s’arrête en arrière-plan pour préserver la lecture.',
+        crossfadeHint: 'Enchaîne progressivement la fin de la piste audio avec la suivante.',
         vizSection: 'Égaliseur Visuel Interactif',
         vizModeLabel: 'Style visuel',
         vizModeBars: 'Barres',
@@ -2039,7 +1972,6 @@
     const globalSearchClearBtn = document.getElementById('globalSearchClearBtn');
     const globalResultsPanel = document.getElementById('globalResultsPanel');
     const globalResultsCount = document.getElementById('globalResultsCount');
-    const recentSearchesRow = document.getElementById('recentSearchesRow');
     const globalResultsList = document.getElementById('globalResultsList');
     const closeGlobalResultsBtn = document.getElementById('closeGlobalResultsBtn');
     const mediaBox = document.getElementById('mediaBox');
@@ -2129,8 +2061,6 @@
     let sleepInterval = null;
     let searchQuery = '';
     let globalSearchQuery = '';
-    let globalFilterType = 'all';
-    let recentSearches = [];
     let isAdvancingTrack = false;
     let bgAdvancementWatchdog = null;
     let lastPosStateUpdate = 0;
@@ -2140,7 +2070,7 @@
     let crossfadeTimer = null;
     let crossfadeTargetUid = null;
 
-    // Web Audio Visualizer State (foreground-only isolated)
+    // Web Audio Visualizer State
     let audioCtx = null;
     let analyserNode = null;
     let mediaSourceConnected = false;
@@ -2170,55 +2100,9 @@
       return `${track.name}__${track.size || 0}__${track.kind || ''}`;
     }
 
-    function normalizeSearchText(str) {
-      return String(str || '')
-        .toLowerCase()
-        .replace(/[ً-ٰٟ]/g, '')
-        .replace(/[إأآا]/g, 'ا')
-        .replace(/ى/g, 'ي')
-        .replace(/ة/g, 'ه')
-        .replace(/ؤ/g, 'و')
-        .replace(/ئ/g, 'ي')
-        .replace(/[_.\-]+/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
-    }
-
-    function highlightMatches(text, tokens) {
-      const raw = String(text || '');
-      if (!raw || !tokens.length) return escapeHtml(raw);
-      const normRaw = normalizeSearchText(raw);
-      const hasAny = tokens.some(tok => normRaw.includes(tok));
-      if (!hasAny) return escapeHtml(raw);
-
-      const escapedTokens = tokens
-        .filter(tok => tok.length >= 2)
-        .map(tok => tok.replace(/[.*+?^${}()|[\]\]/g, '\$&'));
-      if (!escapedTokens.length) return escapeHtml(raw);
-
-      const re = new RegExp(`(${escapedTokens.join('|')})`, 'gi');
-      return escapeHtml(raw).replace(re, '<span class="search-hl">$1</span>');
-    }
-
-    function loadRecentSearches() {
-      try {
-        const list = JSON.parse(localStorage.getItem(RECENT_SEARCHES_KEY));
-        if (Array.isArray(list)) recentSearches = list.slice(0, 6);
-      } catch (e) {}
-    }
-
-    function recordRecentSearch(term) {
-      const clean = String(term || '').trim();
-      if (clean.length < 2) return;
-      recentSearches = [clean, ...recentSearches.filter(x => x.toLowerCase() !== clean.toLowerCase())].slice(0, 6);
-      try {
-        localStorage.setItem(RECENT_SEARCHES_KEY, JSON.stringify(recentSearches));
-      } catch (e) {}
-    }
-
     document.addEventListener('dblclick', (e) => {
       const target = e.target;
-      if (target && target.closest && target.closest('button, .pl-tab, .track-item, .global-result-item, .recent-chip, .pl-cover-box, .heart-btn, .row-heart-btn, header, .spotify-transport, .skip-controls')) {
+      if (target && target.closest && target.closest('button, .pl-tab, .track-item, .global-result-item, .pl-cover-box, .heart-btn, .row-heart-btn, header, .spotify-transport, .skip-controls')) {
         e.preventDefault();
       }
     }, { passive: false });
@@ -2607,66 +2491,39 @@
       return track.meta;
     }
 
-    // Advanced Global Smart Search
-    function renderRecentSearchesChips() {
-      recentSearchesRow.innerHTML = '';
-      if (!recentSearches.length) return;
-      recentSearches.forEach(term => {
-        const chip = document.createElement('button');
-        chip.type = 'button';
-        chip.className = 'recent-chip';
-        chip.textContent = `↺ ${term}`;
-        chip.addEventListener('click', () => {
-          globalSearchQuery = term;
-          globalSearchInput.value = term;
-          renderGlobalSearchResults();
-        });
-        recentSearchesRow.appendChild(chip);
-      });
-    }
-
+    // Global Smart Search
     function renderGlobalSearchResults() {
       const L = t();
-      const rawQ = globalSearchQuery.trim();
-      const normQ = normalizeSearchText(rawQ);
-      globalSearchClearBtn.classList.toggle('visible', rawQ.length > 0);
-      renderRecentSearchesChips();
+      const q = globalSearchQuery.trim().toLowerCase();
+      globalSearchClearBtn.classList.toggle('visible', q.length > 0);
 
-      const shouldOpen = normQ.length > 0 || globalFilterType !== 'all';
-      if (!shouldOpen) {
+      if (!q) {
         globalResultsPanel.classList.remove('open');
         globalResultsList.innerHTML = '';
         return;
       }
 
-      const tokens = normQ.split(/\s+/).filter(Boolean);
+      const tokens = q.split(/\s+/).filter(Boolean);
       const matches = [];
 
       allTracks.forEach(item => {
-        if (globalFilterType === 'audio' && item.kind !== 'audio') return;
-        if (globalFilterType === 'video' && item.kind !== 'video') return;
-        if (globalFilterType === 'liked' && !isTrackLiked(item)) return;
-
         const plObj = playlists.find(p => p.id === item.playlistId);
         const plName = getPlaylistDisplayName(plObj);
         const m = item.meta || {};
-        const normHaystack = normalizeSearchText([
+        const haystack = [
           item.name || '',
           m.title || '',
           m.artist || '',
           m.album || '',
           m.genre || '',
           plName
-        ].join(' '));
+        ].join(' ').toLowerCase();
 
-        const isMatch = tokens.every(tok => normHaystack.includes(tok));
+        const isMatch = tokens.every(tok => haystack.includes(tok));
         if (isMatch) {
           let score = 0;
-          const normTitle = normalizeSearchText(m.title || item.name);
-          const normArtist = normalizeSearchText(m.artist || '');
-          if (normQ && normTitle.startsWith(normQ)) score += 4;
-          else if (tokens.length && tokens.every(tok => normTitle.includes(tok))) score += 2;
-          if (tokens.length && tokens.every(tok => normArtist.includes(tok))) score += 2;
+          if ((m.title || item.name).toLowerCase().startsWith(q)) score += 3;
+          if ((m.artist || '').toLowerCase().includes(q)) score += 2;
           matches.push({ item, plName, score });
         }
       });
@@ -2685,7 +2542,6 @@
         const row = document.createElement('div');
         row.className = `global-result-item ${item.uid === playingTrackUid ? 'playing' : ''}`;
         row.addEventListener('click', async () => {
-          if (rawQ.length >= 2) recordRecentSearch(rawQ);
           activePlaylistId = item.playlistId;
           savePlaylistsMeta();
           await playTrackByUid(item.uid, true);
@@ -2706,21 +2562,20 @@
         const titleEl = document.createElement('div');
         titleEl.className = 'track-name';
         titleEl.style.fontSize = '0.86rem';
-        titleEl.innerHTML = highlightMatches((item.meta && item.meta.title) || item.name, tokens);
+        titleEl.textContent = (item.meta && item.meta.title) || item.name;
 
         const subEl = document.createElement('div');
         subEl.className = 'track-type';
         const artistTxt = (item.meta && item.meta.artist && item.meta.artist !== L.noArtist) ? item.meta.artist : '';
         const albumTxt = (item.meta && item.meta.album) ? ` • ${item.meta.album}` : '';
-        const baseSub = `${artistTxt}${albumTxt}` || (item.kind === 'video' ? L.kindVideo : L.kindAudio);
-        subEl.innerHTML = highlightMatches(baseSub, tokens);
+        subEl.textContent = `${artistTxt}${albumTxt}` || (item.kind === 'video' ? L.kindVideo : L.kindAudio);
 
         info.appendChild(titleEl);
         info.appendChild(subEl);
 
         const plBadge = document.createElement('span');
         plBadge.className = 'pl-badge-pill';
-        plBadge.innerHTML = highlightMatches(plName, tokens);
+        plBadge.textContent = plName;
 
         row.appendChild(thumb);
         row.appendChild(info);
@@ -2731,10 +2586,9 @@
       globalResultsPanel.classList.add('open');
     }
 
-    // Foreground-Only Isolated Web Audio Visualizer
+    // Interactive Frequency Visualizer
     function ensureAudioAnalyser() {
-      if (document.hidden || settings.vizMode === 'off' || !audioPlayer) return;
-      if (mediaSourceConnected) return;
+      if (mediaSourceConnected || !audioPlayer) return;
       try {
         const AudioContextCls = window.AudioContext || window.webkitAudioContext;
         if (!AudioContextCls) return;
@@ -2749,24 +2603,6 @@
       } catch (e) {
         console.warn('Visualizer AudioContext fallback:', e);
       }
-    }
-
-    function suspendVisualizerForBackground() {
-      stopVisualizerLoop();
-      vizCanvas.classList.remove('visible');
-      if (audioCtx && audioCtx.state === 'running') {
-        audioCtx.suspend().catch(() => {});
-      }
-    }
-
-    function resumeVisualizerIfForeground() {
-      if (document.hidden || settings.vizMode === 'off' || activeMedia === videoPlayer || !playingTrackUid) return;
-      if (!activeMedia || activeMedia.paused) return;
-      ensureAudioAnalyser();
-      if (audioCtx && audioCtx.state === 'suspended') {
-        audioCtx.resume().catch(() => {});
-      }
-      startVisualizerLoop();
     }
 
     function getAccentColorHex() {
@@ -2784,7 +2620,7 @@
     }
 
     function startVisualizerLoop() {
-      if (document.hidden || settings.vizMode === 'off' || activeMedia === videoPlayer) {
+      if (settings.vizMode === 'off' || activeMedia === videoPlayer) {
         vizCanvas.classList.remove('visible');
         stopVisualizerLoop();
         return;
@@ -2799,7 +2635,7 @@
       const timeData = new Uint8Array(bufferLength);
 
       const renderFrame = () => {
-        if (document.hidden || settings.vizMode === 'off' || activeMedia === videoPlayer) {
+        if (settings.vizMode === 'off' || activeMedia === videoPlayer) {
           vizCanvas.classList.remove('visible');
           vizRafId = null;
           return;
@@ -2939,11 +2775,6 @@
       globalSearchInput.placeholder = L.globalSearchPlaceholder;
       globalSearchClearBtn.textContent = L.globalClearBtn;
       closeGlobalResultsBtn.textContent = L.closeBtn;
-      document.getElementById('gFilterAll').textContent = L.gFilterAll;
-      document.getElementById('gFilterAudio').textContent = L.gFilterAudio;
-      document.getElementById('gFilterVideo').textContent = L.gFilterVideo;
-      document.getElementById('gFilterLiked').textContent = L.gFilterLiked;
-
       fsBtn.textContent = L.fullscreenBtn;
       fsSecondaryBtn.textContent = L.fullscreenBtn;
       pipSecondaryBtn.textContent = L.pipSecondary;
@@ -3086,14 +2917,11 @@
       document.querySelectorAll('[data-viz-color]').forEach(btn => {
         btn.classList.toggle('active-mode', btn.dataset.vizColor === settings.vizColor);
       });
-      document.querySelectorAll('[data-gfilter]').forEach(btn => {
-        btn.classList.toggle('active-mode', btn.dataset.gfilter === globalFilterType);
-      });
 
-      if (settings.vizMode === 'off' || document.hidden) {
+      if (settings.vizMode === 'off') {
         vizCanvas.classList.remove('visible');
         stopVisualizerLoop();
-      } else if (activeMedia && !activeMedia.paused && activeMedia !== videoPlayer) {
+      } else {
         startVisualizerLoop();
       }
 
@@ -3258,7 +3086,6 @@
       triggerAutoBackupIfEnabled();
       syncNowLikeButton();
       renderAllPlaylistsUI();
-      renderGlobalSearchResults();
     }
 
     function resizeImageFileToDataUrl(file, maxDim = 256) {
@@ -3788,15 +3615,14 @@
         return;
       }
 
-      const q = normalizeSearchText(searchQuery);
+      const q = searchQuery.trim().toLowerCase();
       playlistEl.innerHTML = '';
       let shownCount = 0;
 
       currentList.forEach((item) => {
         const mTitle = (item.meta && item.meta.title) || '';
         const mArtist = (item.meta && item.meta.artist) || '';
-        const rowNorm = normalizeSearchText(`${item.name} ${mTitle} ${mArtist}`);
-        if (q && !rowNorm.includes(q)) {
+        if (q && !item.name.toLowerCase().includes(q) && !mTitle.toLowerCase().includes(q) && !mArtist.toLowerCase().includes(q)) {
           return;
         }
         shownCount++;
@@ -3887,7 +3713,7 @@
       }
     }
 
-    // Crossfade Logic (foreground only)
+    // Crossfade Logic
     function getNextTrackCandidate(automatic = true) {
       const targetPlId = playingPlaylistId || activePlaylistId;
       const list = getTracksForPlaylist(targetPlId);
@@ -3929,7 +3755,7 @@
     }
 
     async function beginCrossfadeTo(nextTrack, durationSec) {
-      if (document.hidden || isCrossfading || !nextTrack || nextTrack.kind !== 'audio' || activeMedia !== audioPlayer) return;
+      if (isCrossfading || !nextTrack || nextTrack.kind !== 'audio' || activeMedia !== audioPlayer) return;
       isCrossfading = true;
       crossfadeTargetUid = nextTrack.uid;
 
@@ -3951,10 +3777,6 @@
 
       crossfadeTimer = setInterval(async () => {
         if (!isCrossfading) return;
-        if (document.hidden) {
-          cancelCrossfade();
-          return;
-        }
         if (audioPlayer.paused) {
           crossfadeAudio.pause();
           return;
@@ -3996,7 +3818,6 @@
     function resetPlayerUI() {
       const L = t();
       stopCurrentMedia();
-      stopVisualizerLoop();
       if (previousUrl) {
         try { URL.revokeObjectURL(previousUrl); } catch (e) {}
         previousUrl = null;
@@ -4012,7 +3833,6 @@
       mediaBox.classList.remove('video-mode');
       videoPlayer.classList.remove('visible');
       mediaOverlayBtns.classList.remove('visible');
-      vizCanvas.classList.remove('visible');
       audioVisual.classList.remove('hidden');
       artPreview.classList.remove('visible');
       artPreview.removeAttribute('src');
@@ -4028,7 +3848,7 @@
     async function forcePlayElement(el) {
       if (!el) return false;
       try {
-        if (!document.hidden && el === audioPlayer && settings.vizMode !== 'off') {
+        if (el === audioPlayer && settings.vizMode !== 'off') {
           ensureAudioAnalyser();
           if (audioCtx && audioCtx.state === 'suspended') {
             audioCtx.resume().catch(() => {});
@@ -4045,9 +3865,6 @@
         }
         syncMediaSessionPosition(true);
         syncPlayButton();
-        if (!document.hidden && el === audioPlayer && settings.vizMode !== 'off') {
-          startVisualizerLoop();
-        }
         return !el.paused;
       } catch (err) {
         await new Promise((r) => setTimeout(r, 120));
@@ -4093,7 +3910,6 @@
         audioVisual.classList.add('hidden');
         mediaOverlayBtns.classList.add('visible');
         vizCanvas.classList.remove('visible');
-        stopVisualizerLoop();
         audioPlayer.removeAttribute('src');
         videoPlayer.src = currentUrl;
         videoPlayer.load();
@@ -4110,7 +3926,7 @@
         artPreview.src = activeCover;
         artPreview.classList.add('visible');
         artFallback.classList.add('hidden');
-        if (!document.hidden && settings.vizMode !== 'off' && autoPlay) {
+        if (settings.vizMode !== 'off') {
           startVisualizerLoop();
         }
       }
@@ -4265,13 +4081,15 @@
           }
           syncMediaSessionPosition(true);
           syncPlayButton();
-          if (!document.hidden && el === audioPlayer && settings.vizMode !== 'off') {
-            resumeVisualizerIfForeground();
-          }
         }
       });
       el.addEventListener('pause', () => {
         if (el === activeMedia) {
+          const nearEnd = isFinite(el.duration) && el.duration > 0 && (el.duration - el.currentTime) <= 0.45;
+          if (nearEnd && !isAdvancingTrack && playingTrackUid) {
+            playNext(true);
+            return;
+          }
           if ('mediaSession' in navigator) {
             try { navigator.mediaSession.playbackState = 'paused'; } catch (e) {}
           }
@@ -4302,9 +4120,9 @@
           currentTimeEl.textContent = formatTime(el.currentTime);
           syncMediaSessionPosition(false);
 
-          // Foreground-only Crossfade trigger
+          // Trigger Crossfade if enabled and near track end
           const cfSec = Number(settings.crossfadeSec) || 0;
-          if (!document.hidden && cfSec > 0 && !isCrossfading && el === audioPlayer && !el.paused && isFinite(el.duration) && el.duration > cfSec + 2) {
+          if (cfSec > 0 && !isCrossfading && el === audioPlayer && !el.paused && isFinite(el.duration) && el.duration > cfSec + 2) {
             const remaining = el.duration - el.currentTime;
             if (remaining <= cfSec && remaining > 0.35) {
               const candidate = getNextTrackCandidate(true);
@@ -4322,14 +4140,13 @@
       });
       el.addEventListener('ended', () => {
         if (el === activeMedia) {
-          if (!document.hidden && isCrossfading && crossfadeTargetUid) {
+          if (isCrossfading && crossfadeTargetUid) {
             const carryTime = crossfadeAudio.currentTime || 0;
             const targetUid = crossfadeTargetUid;
             cancelCrossfade();
             playTrackByUid(targetUid, true, carryTime);
             return;
           }
-          cancelCrossfade();
           playNext(true);
         }
       });
@@ -4339,19 +4156,12 @@
     attachMediaEvents(videoPlayer);
 
     document.addEventListener('visibilitychange', async () => {
-      if (document.hidden) {
-        cancelCrossfade();
-        suspendVisualizerForBackground();
-      } else {
-        if (playingTrackUid && activeMedia && activeMedia.paused) {
-          const currentTime = activeMedia.currentTime || 0;
-          const duration = activeMedia.duration || 0;
-          if (duration > 0 && currentTime >= duration - 0.35) {
-            await playNext(true);
-            return;
-          }
+      if (!document.hidden && playingTrackUid && activeMedia && activeMedia.paused) {
+        const currentTime = activeMedia.currentTime || 0;
+        const duration = activeMedia.duration || 0;
+        if (duration > 0 && currentTime >= duration - 0.35) {
+          await playNext(true);
         }
-        resumeVisualizerIfForeground();
       }
     });
 
@@ -4418,36 +4228,15 @@
       renderGlobalSearchResults();
     });
 
-    globalSearchInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' && globalSearchQuery.trim().length >= 2) {
-        recordRecentSearch(globalSearchQuery.trim());
-        renderRecentSearchesChips();
-      }
-    });
-
     globalSearchInput.addEventListener('focus', () => {
-      if (globalSearchQuery.trim() || globalFilterType !== 'all' || recentSearches.length) {
+      if (globalSearchQuery.trim()) {
         renderGlobalSearchResults();
       }
-    });
-
-    document.querySelectorAll('[data-gfilter]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        globalFilterType = btn.dataset.gfilter;
-        document.querySelectorAll('[data-gfilter]').forEach(b => {
-          b.classList.toggle('active-mode', b.dataset.gfilter === globalFilterType);
-        });
-        renderGlobalSearchResults();
-      });
     });
 
     globalSearchClearBtn.addEventListener('click', () => {
       globalSearchQuery = '';
       globalSearchInput.value = '';
-      globalFilterType = 'all';
-      document.querySelectorAll('[data-gfilter]').forEach(b => {
-        b.classList.toggle('active-mode', b.dataset.gfilter === 'all');
-      });
       renderGlobalSearchResults();
     });
 
@@ -4683,7 +4472,7 @@
     document.querySelectorAll('[data-viz-mode]').forEach(btn => {
       btn.addEventListener('click', () => {
         settings.vizMode = btn.dataset.vizMode;
-        if (settings.vizMode !== 'off' && !document.hidden && activeMedia === audioPlayer && !audioPlayer.paused) {
+        if (settings.vizMode !== 'off' && activeMedia === audioPlayer && !audioPlayer.paused) {
           ensureAudioAnalyser();
         }
         saveSettings();
@@ -4706,7 +4495,6 @@
     }
 
     (async function init() {
-      loadRecentSearches();
       loadSettings();
       loadPlaylistsMeta();
       db = await openDB();
