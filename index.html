@@ -6,8 +6,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#121212" id="metaThemeColor" />
-  <link rel="manifest" href="manifest.json?v=10" />
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=10" />
+  <link rel="manifest" href="manifest.json?v=11" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=11" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
@@ -96,6 +96,12 @@
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    html, body {
+      touch-action: manipulation;
+      -webkit-text-size-adjust: 100%;
     }
 
     body {
@@ -176,12 +182,17 @@
       font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
       transition: background 0.18s ease, transform 0.12s ease, border-color 0.18s ease;
     }
 
     input[type="search"], input[type="text"] {
       border-radius: 10px;
       cursor: text;
+      user-select: text;
+      -webkit-user-select: text;
     }
 
     button:hover {
@@ -357,7 +368,7 @@
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 12px;
     }
 
@@ -392,6 +403,53 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    .now-right-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .heart-btn {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      line-height: 1;
+      color: var(--muted);
+      background: var(--card-2);
+      border: 1px solid var(--border);
+    }
+
+    .heart-btn.liked {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .row-heart-btn {
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.98rem;
+      line-height: 1;
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid transparent;
+    }
+
+    .row-heart-btn.liked {
+      color: var(--accent);
     }
 
     .info-pill-btn {
@@ -581,7 +639,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 7px 13px;
+      padding: 5px 11px;
       border-radius: 999px;
       font-size: 0.8rem;
       white-space: nowrap;
@@ -599,6 +657,19 @@
 
     [data-theme="light"] .pl-tab.active {
       color: #ffffff;
+    }
+
+    .pl-tab-cover {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: rgba(0, 0, 0, 0.25);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.68rem;
     }
 
     .pl-tab .tab-count {
@@ -623,15 +694,40 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 10px;
-      gap: 6px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
     .playlist-title-wrap {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       min-width: 0;
+    }
+
+    .pl-cover-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      color: var(--accent);
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .pl-cover-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .playlist-header h2 {
@@ -641,18 +737,19 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 180px;
+      max-width: 150px;
     }
 
     .pl-actions-mini {
       display: flex;
       align-items: center;
       gap: 5px;
+      flex-wrap: wrap;
     }
 
     .mini-btn {
-      padding: 5px 10px;
-      font-size: 0.74rem;
+      padding: 5px 9px;
+      font-size: 0.73rem;
       border-radius: 999px;
     }
 
@@ -685,10 +782,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 8px 10px;
+      gap: 8px;
+      padding: 8px 9px;
       border-radius: 12px;
       cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
       transition: background 0.15s ease;
     }
 
@@ -751,13 +851,13 @@
     .track-row-actions {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       flex-shrink: 0;
     }
 
     .remove-btn {
-      padding: 6px 9px;
-      font-size: 0.73rem;
+      padding: 6px 8px;
+      font-size: 0.72rem;
       border-radius: 999px;
     }
 
@@ -978,7 +1078,7 @@
         <span class="brand-dot"></span>
         <div class="brand-text">
           <h1 id="appTitle">مشغل الوسائط</h1>
-          <span class="mode-badge" id="storageModeBadge">الوضع: تشغيل مباشر (بدون استهلاك ذاكرة)</span>
+          <span class="mode-badge" id="storageModeBadge">الوضع: حفظ في ذاكرة المتصفح</span>
         </div>
       </div>
       <div class="actions-top">
@@ -986,6 +1086,7 @@
         <button type="button" id="settingsBtn" title="الإعدادات والثيمات">الإعدادات</button>
         <button type="button" class="primary" id="pickBtn">+ إضافة</button>
         <input id="fileInput" type="file" accept="audio/*,video/*,.mp3,.wav,.m4a,.flac,.ogg,.opus,.mp4,.mov,.m4v" multiple />
+        <input id="plCoverInput" type="file" accept="image/*" />
       </div>
     </header>
 
@@ -1012,7 +1113,10 @@
           <div class="track-artist" id="nowArtist">—</div>
           <div class="track-meta" id="nowMeta">الوضع: متوقف</div>
         </div>
-        <button type="button" id="trackInfoBtn" class="info-pill-btn">معلومات الملف</button>
+        <div class="now-right-actions">
+          <button type="button" id="nowLikeBtn" class="heart-btn" title="إضافة للمفضلة">♡</button>
+          <button type="button" id="trackInfoBtn" class="info-pill-btn">معلومات الملف</button>
+        </div>
       </div>
 
       <div class="seek-row">
@@ -1099,11 +1203,13 @@
 
       <div class="playlist-header">
         <div class="playlist-title-wrap">
+          <div class="pl-cover-box" id="activePlCoverBox" title="تغيير صورة القائمة">♪</div>
           <h2 id="activePlaylistTitle">القائمة الرئيسية</h2>
           <span class="storage-pill" id="countLabel">0</span>
           <span class="storage-pill" id="sizeLabel">0 MB</span>
         </div>
         <div class="pl-actions-mini">
+          <button type="button" id="plCoverBtn" class="mini-btn">صورة</button>
           <button type="button" id="renamePlBtn" class="mini-btn">تسمية</button>
           <button type="button" id="deletePlBtn" class="mini-btn danger">حذف القائمة</button>
           <button type="button" id="clearBtn" class="mini-btn danger">تفريغ</button>
@@ -1138,7 +1244,7 @@
         <div class="toggle-row">
           <div>
             <div style="font-size:0.88rem; font-weight:700;" id="persistToggleTitle">حفظ القوائم والملفات في المتصفح</div>
-            <div class="setting-desc" style="margin:0;" id="persistToggleDesc">إيقاف = تشغيل مباشر بدون دوبلة المساحة (مُوصى به للفيديو)</div>
+            <div class="setting-desc" style="margin:0;" id="persistToggleDesc">مُفعّل تلقائياً لحفظ قوائمك وصورك ومفضلتك عند تحديث التطبيق</div>
           </div>
           <label class="switch">
             <input type="checkbox" id="persistStorageToggle" />
@@ -1214,6 +1320,7 @@
     const STORE_TRACKS = 'tracks';
     const SETTINGS_KEY = 'iphone_player_settings_multi_v3';
     const META_PL_KEY = 'iphone_player_playlists_meta_v2';
+    const LIKED_PL_ID = 'liked_favorites';
 
     const I18N = {
       ar: {
@@ -1230,6 +1337,8 @@
         noArtist: 'فنان غير محدد',
         statusStopped: 'الوضع: متوقف',
         trackInfoBtn: 'معلومات الملف',
+        likeTitle: 'إضافة إلى المفضلة',
+        unlikeTitle: 'إزالة من المفضلة',
         shuffleBtn: 'عشوائي',
         nextBtn: 'التالي',
         prevBtn: 'السابق',
@@ -1248,17 +1357,23 @@
         sleepStoppedMeta: 'توقف التشغيل تلقائياً (انتهى مؤقت النوم)',
         sleepCountdown: (t) => `سيتوقف التشغيل تلقائياً خلال ${t}`,
         defaultPlaylistName: 'القائمة الرئيسية',
+        likedPlaylistName: 'المفضلة ♥',
         newPlaylistBtn: '+ قائمة جديدة',
         newPlaylistPrompt: 'اكتب اسم قائمة التشغيل الجديدة:',
         newPlaylistDefault: (n) => `قائمة ${n}`,
         renamePlaylistPrompt: 'تعديل اسم القائمة:',
         cannotDeleteLastPl: 'لا يمكن حذف القائمة الوحيدة. يمكنك تفريغها بدلاً من ذلك.',
+        cannotDeleteLikedPl: 'قائمة المفضلة ثابتة ولا يمكن حذفها، يمكنك تفريغها بدلاً من ذلك.',
         confirmDeletePl: (name, count) => `هل تريد حذف "${name}" (${count} ملف)؟`,
+        plCoverBtn: 'صورة',
+        plCoverRemoveConfirm: 'توجد صورة حالياً لهذه القائمة. اضغط "موافق" لاختيار صورة جديدة، أو "إلغاء" ثم اختر حذف الصورة.',
+        removeCoverBtn: 'إزالة الصورة',
         renameBtn: 'تسمية',
         deletePlBtn: 'حذف القائمة',
         clearBtn: 'تفريغ',
         searchPlaceholder: 'ابحث في هذه القائمة...',
         playlistEmpty: 'هذه القائمة فارغة حالياً. اضغط "+ إضافة" لإضافة صوت أو فيديو.',
+        likedPlaylistEmpty: 'قائمة المفضلة فارغة. اضغط على القلب ♡ بجانب أي أغنية لإضافتها هنا.',
         noSearchResults: 'لا توجد نتائج مطابقة للبحث في هذه القائمة.',
         fileCount: (n) => `${n} ملف`,
         kindVideo: 'فيديو',
@@ -1270,7 +1385,7 @@
         closeBtn: 'إغلاق',
         storageSection: 'إدارة التخزين والذاكرة',
         persistTitle: 'حفظ القوائم والملفات في المتصفح',
-        persistDesc: 'إيقاف = تشغيل مباشر بدون دوبلة المساحة (مُوصى به للفيديو)',
+        persistDesc: 'مُفعّل تلقائياً لحفظ قوائمك وصورك ومفضلتك عند تحديث التطبيق',
         themeSection: 'الثيم (المظهر اللوني)',
         themeSpotify: 'سبوتيفاي أخضر',
         themeOled: 'أسود OLED',
@@ -1318,6 +1433,8 @@
         noArtist: 'Unknown Artist',
         statusStopped: 'Status: Stopped',
         trackInfoBtn: 'Track Info',
+        likeTitle: 'Add to Liked Songs',
+        unlikeTitle: 'Remove from Liked Songs',
         shuffleBtn: 'Shuffle',
         nextBtn: 'Next',
         prevBtn: 'Previous',
@@ -1336,17 +1453,22 @@
         sleepStoppedMeta: 'Playback stopped automatically (Sleep timer ended)',
         sleepCountdown: (t) => `Playback will stop in ${t}`,
         defaultPlaylistName: 'Main Playlist',
+        likedPlaylistName: 'Liked Songs ♥',
         newPlaylistBtn: '+ New List',
         newPlaylistPrompt: 'Enter new playlist name:',
         newPlaylistDefault: (n) => `Playlist ${n}`,
         renamePlaylistPrompt: 'Rename playlist:',
         cannotDeleteLastPl: 'Cannot delete the only playlist. You can clear it instead.',
+        cannotDeleteLikedPl: 'Liked Songs playlist is pinned and cannot be deleted. You can clear it instead.',
         confirmDeletePl: (name, count) => `Delete "${name}" (${count} files)?`,
+        plCoverBtn: 'Cover',
+        removeCoverBtn: 'Remove Cover',
         renameBtn: 'Rename',
         deletePlBtn: 'Delete List',
         clearBtn: 'Clear',
         searchPlaceholder: 'Search in this playlist...',
         playlistEmpty: 'This playlist is empty. Tap "+ Add" to add audio or video.',
+        likedPlaylistEmpty: 'No liked songs yet. Tap the heart ♡ on any track to add it here.',
         noSearchResults: 'No matching results in this playlist.',
         fileCount: (n) => `${n} files`,
         kindVideo: 'Video',
@@ -1358,7 +1480,7 @@
         closeBtn: 'Close',
         storageSection: 'Storage & Memory Management',
         persistTitle: 'Save playlists & files in browser',
-        persistDesc: 'Off = Direct play without duplicating disk space (recommended for video)',
+        persistDesc: 'Enabled by default to keep playlists, covers, and liked songs across updates',
         themeSection: 'Theme',
         themeSpotify: 'Spotify Green',
         themeOled: 'OLED Black',
@@ -1406,6 +1528,8 @@
         noArtist: 'Artiste inconnu',
         statusStopped: 'État : Arrêté',
         trackInfoBtn: 'Infos piste',
+        likeTitle: 'Ajouter aux favoris',
+        unlikeTitle: 'Retirer des favoris',
         shuffleBtn: 'Aléatoire',
         nextBtn: 'Suivant',
         prevBtn: 'Précédent',
@@ -1424,17 +1548,22 @@
         sleepStoppedMeta: 'Lecture arrêtée automatiquement (Minuterie terminée)',
         sleepCountdown: (t) => `Arrêt automatique dans ${t}`,
         defaultPlaylistName: 'Liste principale',
+        likedPlaylistName: 'Favoris ♥',
         newPlaylistBtn: '+ Nouvelle liste',
         newPlaylistPrompt: 'Nom de la nouvelle liste de lecture :',
         newPlaylistDefault: (n) => `Liste ${n}`,
         renamePlaylistPrompt: 'Renommer la liste :',
         cannotDeleteLastPl: 'Impossible de supprimer la seule liste. Vous pouvez la vider.',
+        cannotDeleteLikedPl: 'La liste Favoris est fixe et ne peut pas être supprimée.',
         confirmDeletePl: (name, count) => `Supprimer "${name}" (${count} fichiers) ?`,
+        plCoverBtn: 'Image',
+        removeCoverBtn: 'Retirer image',
         renameBtn: 'Renommer',
         deletePlBtn: 'Supprimer',
         clearBtn: 'Vider',
         searchPlaceholder: 'Rechercher dans cette liste...',
         playlistEmpty: 'Cette liste est vide. Appuyez sur "+ Ajouter" pour importer.',
+        likedPlaylistEmpty: 'Aucun favori. Appuyez sur le cœur ♡ sur une piste pour l’ajouter ici.',
         noSearchResults: 'Aucun résultat correspondant dans cette liste.',
         fileCount: (n) => `${n} fichiers`,
         kindVideo: 'Vidéo',
@@ -1446,7 +1575,7 @@
         closeBtn: 'Fermer',
         storageSection: 'Gestion du stockage',
         persistTitle: 'Enregistrer les listes dans le navigateur',
-        persistDesc: 'Désactivé = Lecture directe sans doubler l’espace (recommandé pour la vidéo)',
+        persistDesc: 'Activé par défaut pour conserver vos listes, images et favoris lors des mises à jour',
         themeSection: 'Thème',
         themeSpotify: 'Vert Spotify',
         themeOled: 'Noir OLED',
@@ -1483,6 +1612,7 @@
     };
 
     const fileInput = document.getElementById('fileInput');
+    const plCoverInput = document.getElementById('plCoverInput');
     const pickBtn = document.getElementById('pickBtn');
     const quickLangBtn = document.getElementById('quickLangBtn');
     const mediaBox = document.getElementById('mediaBox');
@@ -1500,6 +1630,7 @@
     const nowTitle = document.getElementById('nowTitle');
     const nowArtist = document.getElementById('nowArtist');
     const nowMeta = document.getElementById('nowMeta');
+    const nowLikeBtn = document.getElementById('nowLikeBtn');
     const trackInfoBtn = document.getElementById('trackInfoBtn');
     const seekBar = document.getElementById('seekBar');
     const currentTimeEl = document.getElementById('currentTime');
@@ -1516,7 +1647,9 @@
     const clearBtn = document.getElementById('clearBtn');
     const playlistEl = document.getElementById('playlist');
     const playlistsTabsRow = document.getElementById('playlistsTabsRow');
+    const activePlCoverBox = document.getElementById('activePlCoverBox');
     const activePlaylistTitle = document.getElementById('activePlaylistTitle');
+    const plCoverBtn = document.getElementById('plCoverBtn');
     const renamePlBtn = document.getElementById('renamePlBtn');
     const deletePlBtn = document.getElementById('deletePlBtn');
     const countLabel = document.getElementById('countLabel');
@@ -1560,10 +1693,11 @@
     let searchQuery = '';
     let isAdvancingTrack = false;
     let bgAdvancementWatchdog = null;
+    let lastPosStateUpdate = 0;
 
     let settings = {
       lang: 'ar',
-      persistStorage: false,
+      persistStorage: true,
       theme: 'spotify',
       font: 'system',
       listFontSize: '0.94rem'
@@ -1576,6 +1710,17 @@
     function genId(prefix = 'id') {
       return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
     }
+
+    function getTrackFingerprint(track) {
+      return `${track.name}__${track.size || 0}__${track.kind || ''}`;
+    }
+
+    document.addEventListener('dblclick', (e) => {
+      const target = e.target;
+      if (target && target.closest && target.closest('button, .pl-tab, .track-item, .pl-cover-box, .heart-btn, .row-heart-btn, header, .spotify-transport, .skip-controls')) {
+        e.preventDefault();
+      }
+    }, { passive: false });
 
     function loadSettings() {
       try {
@@ -1593,7 +1738,28 @@
       applySettingsUI();
     }
 
+    function ensureLikedPlaylistExists() {
+      const likedIdx = playlists.findIndex(p => p.id === LIKED_PL_ID);
+      if (likedIdx === -1) {
+        const likedObj = {
+          id: LIKED_PL_ID,
+          name: t().likedPlaylistName,
+          isDefaultName: false,
+          isLikedPlaylist: true,
+          coverDataUrl: null
+        };
+        if (playlists.length > 0) {
+          playlists.splice(1, 0, likedObj);
+        } else {
+          playlists.push(likedObj);
+        }
+      } else {
+        playlists[likedIdx].isLikedPlaylist = true;
+      }
+    }
+
     function savePlaylistsMeta() {
+      ensureLikedPlaylistExists();
       localStorage.setItem(META_PL_KEY, JSON.stringify({
         playlists,
         activePlaylistId
@@ -1604,15 +1770,23 @@
       try {
         const saved = JSON.parse(localStorage.getItem(META_PL_KEY));
         if (saved && Array.isArray(saved.playlists) && saved.playlists.length > 0) {
-          playlists = saved.playlists;
+          playlists = saved.playlists.map(p => ({
+            coverDataUrl: null,
+            ...p
+          }));
+          ensureLikedPlaylistExists();
           activePlaylistId = saved.activePlaylistId || playlists[0].id;
           if (!playlists.some(p => p.id === activePlaylistId)) {
             activePlaylistId = playlists[0].id;
           }
+          savePlaylistsMeta();
           return;
         }
       } catch (e) {}
-      playlists = [{ id: 'default', name: t().defaultPlaylistName, isDefaultName: true }];
+      playlists = [
+        { id: 'default', name: t().defaultPlaylistName, isDefaultName: true, coverDataUrl: null },
+        { id: LIKED_PL_ID, name: t().likedPlaylistName, isDefaultName: false, isLikedPlaylist: true, coverDataUrl: null }
+      ];
       activePlaylistId = 'default';
       savePlaylistsMeta();
     }
@@ -1869,6 +2043,7 @@
         if (el) el.textContent = L.sleepMin(m);
       });
 
+      plCoverBtn.textContent = L.plCoverBtn;
       renamePlBtn.textContent = L.renameBtn;
       deletePlBtn.textContent = L.deletePlBtn;
       clearBtn.textContent = L.clearBtn;
@@ -1910,7 +2085,7 @@
           const plList = getTracksForPlaylist(track.playlistId);
           const idxInPl = plList.findIndex(item => item.uid === track.uid);
           const plObj = playlists.find(p => p.id === track.playlistId);
-          const plDisplayName = plObj && plObj.isDefaultName ? L.defaultPlaylistName : (plObj ? plObj.name : '');
+          const plDisplayName = getPlaylistDisplayName(plObj);
           const m = track.meta || {};
           nowTitle.textContent = m.title || track.name;
           nowArtist.textContent = m.artist || L.noArtist;
@@ -1919,6 +2094,7 @@
         }
       }
 
+      syncNowLikeButton();
       syncPlayButton();
     }
 
@@ -2051,7 +2227,91 @@
 
     function getPlaylistDisplayName(pl) {
       if (!pl) return t().defaultPlaylistName;
+      if (pl.id === LIKED_PL_ID) return t().likedPlaylistName;
       return pl.isDefaultName ? t().defaultPlaylistName : pl.name;
+    }
+
+    function isTrackLiked(track) {
+      if (!track) return false;
+      const fp = getTrackFingerprint(track);
+      return allTracks.some(item => item.playlistId === LIKED_PL_ID && getTrackFingerprint(item) === fp);
+    }
+
+    function syncNowLikeButton() {
+      const L = t();
+      const track = allTracks.find(item => item.uid === playingTrackUid);
+      const liked = isTrackLiked(track);
+      nowLikeBtn.textContent = liked ? '♥' : '♡';
+      nowLikeBtn.classList.toggle('liked', liked);
+      nowLikeBtn.title = liked ? L.unlikeTitle : L.likeTitle;
+    }
+
+    async function toggleLikeTrack(track) {
+      if (!track) return;
+      const fp = getTrackFingerprint(track);
+      const existingLiked = allTracks.filter(
+        item => item.playlistId === LIKED_PL_ID && getTrackFingerprint(item) === fp
+      );
+
+      if (existingLiked.length > 0) {
+        for (const likedItem of existingLiked) {
+          const idx = allTracks.findIndex(x => x.uid === likedItem.uid);
+          if (idx !== -1) {
+            if (likedItem.savedInDB && likedItem.dbId != null && db) {
+              await deleteTrackFromDB(likedItem.dbId);
+            }
+            if (likedItem.uid === playingTrackUid) {
+              resetPlayerUI();
+            }
+            allTracks.splice(idx, 1);
+          }
+        }
+      } else {
+        const likedClone = {
+          uid: genId('trk'),
+          playlistId: LIKED_PL_ID,
+          name: track.name,
+          type: track.type,
+          size: track.size,
+          kind: track.kind,
+          blob: track.blob,
+          savedInDB: false,
+          metaExtracted: track.metaExtracted,
+          meta: track.meta ? { ...track.meta } : null
+        };
+        if (settings.persistStorage && db) {
+          likedClone.dbId = await addTrackToDB(likedClone);
+          likedClone.savedInDB = true;
+        }
+        allTracks.push(likedClone);
+      }
+
+      syncNowLikeButton();
+      renderAllPlaylistsUI();
+    }
+
+    function resizeImageFileToDataUrl(file, maxDim = 256) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+            const w = Math.max(1, Math.round(img.width * scale));
+            const h = Math.max(1, Math.round(img.height * scale));
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', 0.82));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
     }
 
     function formatTime(sec) {
@@ -2124,6 +2384,21 @@
       return artCanvas.toDataURL('image/png');
     }
 
+    function syncMediaSessionPosition(force = false) {
+      if (!('mediaSession' in navigator) || typeof navigator.mediaSession.setPositionState !== 'function') return;
+      if (!activeMedia || !isFinite(activeMedia.duration) || activeMedia.duration <= 0) return;
+      const now = Date.now();
+      if (!force && now - lastPosStateUpdate < 900) return;
+      lastPosStateUpdate = now;
+      try {
+        navigator.mediaSession.setPositionState({
+          duration: activeMedia.duration,
+          playbackRate: activeMedia.playbackRate || 1,
+          position: Math.max(0, Math.min(activeMedia.duration, activeMedia.currentTime || 0))
+        });
+      } catch (e) {}
+    }
+
     function updateMediaSession(track, meta, artUrl) {
       if ('mediaSession' in navigator && track) {
         const L = t();
@@ -2152,18 +2427,46 @@
               await activeMedia.play();
               applyPlaybackRate();
               navigator.mediaSession.playbackState = 'playing';
+              syncMediaSessionPosition(true);
               syncPlayButton();
             } catch (e) {}
           });
           navigator.mediaSession.setActionHandler('pause', () => {
             activeMedia.pause();
             navigator.mediaSession.playbackState = 'paused';
+            syncMediaSessionPosition(true);
             syncPlayButton();
           });
           navigator.mediaSession.setActionHandler('previoustrack', () => playPrev());
           navigator.mediaSession.setActionHandler('nexttrack', () => playNext(false));
-          navigator.mediaSession.setActionHandler('seekbackward', null);
-          navigator.mediaSession.setActionHandler('seekforward', null);
+          navigator.mediaSession.setActionHandler('seekto', (details) => {
+            if (!activeMedia || !isFinite(activeMedia.duration) || activeMedia.duration <= 0) return;
+            const targetTime = typeof details.seekTime === 'number'
+              ? details.seekTime
+              : activeMedia.currentTime;
+            if (details.fastSeek && typeof activeMedia.fastSeek === 'function') {
+              activeMedia.fastSeek(Math.max(0, Math.min(activeMedia.duration, targetTime)));
+            } else {
+              activeMedia.currentTime = Math.max(0, Math.min(activeMedia.duration, targetTime));
+            }
+            if (!isSeeking) {
+              seekBar.value = activeMedia.currentTime;
+              currentTimeEl.textContent = formatTime(activeMedia.currentTime);
+            }
+            syncMediaSessionPosition(true);
+          });
+          navigator.mediaSession.setActionHandler('seekbackward', (details) => {
+            if (!activeMedia) return;
+            const offset = (details && details.seekOffset) || 10;
+            activeMedia.currentTime = Math.max(0, (activeMedia.currentTime || 0) - offset);
+            syncMediaSessionPosition(true);
+          });
+          navigator.mediaSession.setActionHandler('seekforward', (details) => {
+            if (!activeMedia || !isFinite(activeMedia.duration)) return;
+            const offset = (details && details.seekOffset) || 10;
+            activeMedia.currentTime = Math.min(activeMedia.duration, (activeMedia.currentTime || 0) + offset);
+            syncMediaSessionPosition(true);
+          });
           navigator.mediaSession.playbackState = 'playing';
         } catch (e) {}
       }
@@ -2221,6 +2524,7 @@
       audioPlayer.playbackRate = playbackRate;
       videoPlayer.playbackRate = playbackRate;
       speedGroup.classList.toggle('active-timer', playbackRate !== 1);
+      syncMediaSessionPosition(true);
     }
 
     function clearSleepTimer() {
@@ -2281,7 +2585,12 @@
         btn.className = `pl-tab ${pl.id === activePlaylistId ? 'active' : ''}`;
         const isPlayingThisPl = playingPlaylistId === pl.id && playingTrackUid !== null;
         const label = getPlaylistDisplayName(pl);
-        btn.innerHTML = `${isPlayingThisPl ? '▶ ' : ''}${escapeHtml(label)} <span class="tab-count">${count}</span>`;
+
+        const coverHtml = pl.coverDataUrl
+          ? `<img class="pl-tab-cover" src="${escapeHtml(pl.coverDataUrl)}" alt="" />`
+          : `<span class="pl-tab-cover">${pl.id === LIKED_PL_ID ? '♥' : '♪'}</span>`;
+
+        btn.innerHTML = `${coverHtml}${isPlayingThisPl ? '▶ ' : ''}${escapeHtml(label)} <span class="tab-count">${count}</span>`;
         btn.addEventListener('click', () => {
           activePlaylistId = pl.id;
           savePlaylistsMeta();
@@ -2310,7 +2619,7 @@
       const L = t();
       const name = prompt(L.newPlaylistPrompt, L.newPlaylistDefault(playlists.length + 1));
       if (!name || !name.trim()) return;
-      const newPl = { id: genId('pl'), name: name.trim(), isDefaultName: false };
+      const newPl = { id: genId('pl'), name: name.trim(), isDefaultName: false, coverDataUrl: null };
       playlists.push(newPl);
       activePlaylistId = newPl.id;
       savePlaylistsMeta();
@@ -2331,11 +2640,17 @@
 
     async function deleteActivePlaylist() {
       const L = t();
-      if (playlists.length <= 1) {
+      const currentPl = getActivePlaylistObj();
+      if (!currentPl) return;
+      if (currentPl.id === LIKED_PL_ID) {
+        alert(L.cannotDeleteLikedPl);
+        return;
+      }
+      const nonLikedCount = playlists.filter(p => p.id !== LIKED_PL_ID).length;
+      if (nonLikedCount <= 1) {
         alert(L.cannotDeleteLastPl);
         return;
       }
-      const currentPl = getActivePlaylistObj();
       const plTracks = getTracksForPlaylist(currentPl.id);
       if (!confirm(L.confirmDeletePl(getPlaylistDisplayName(currentPl), plTracks.length))) return;
 
@@ -2361,7 +2676,7 @@
       targetPlList.innerHTML = '';
 
       playlists.forEach(pl => {
-        if (pl.id === track.playlistId) return;
+        if (pl.id === track.playlistId || pl.id === LIKED_PL_ID) return;
         const row = document.createElement('div');
         row.className = 'target-pl-item';
 
@@ -2401,7 +2716,9 @@
             size: track.size,
             kind: track.kind,
             blob: track.blob,
-            savedInDB: false
+            savedInDB: false,
+            metaExtracted: track.metaExtracted,
+            meta: track.meta ? { ...track.meta } : null
           };
           if (settings.persistStorage && db) {
             cloned.dbId = await addTrackToDB(cloned);
@@ -2482,7 +2799,17 @@
       renderPlaylistTabs();
       const currentPl = getActivePlaylistObj();
       activePlaylistTitle.textContent = getPlaylistDisplayName(currentPl);
-      deletePlBtn.style.display = playlists.length > 1 ? 'inline-block' : 'none';
+
+      if (currentPl && currentPl.coverDataUrl) {
+        activePlCoverBox.innerHTML = `<img src="${escapeHtml(currentPl.coverDataUrl)}" alt="" />`;
+      } else {
+        activePlCoverBox.textContent = currentPl && currentPl.id === LIKED_PL_ID ? '♥' : '♪';
+      }
+
+      const isLikedPl = currentPl && currentPl.id === LIKED_PL_ID;
+      const nonLikedCount = playlists.filter(p => p.id !== LIKED_PL_ID).length;
+      deletePlBtn.style.display = (!isLikedPl && nonLikedCount > 1) ? 'inline-block' : 'none';
+      renamePlBtn.style.display = !isLikedPl ? 'inline-block' : 'none';
 
       const currentList = getTracksForPlaylist(activePlaylistId);
       countLabel.textContent = L.fileCount(currentList.length);
@@ -2490,7 +2817,8 @@
       sizeLabel.textContent = formatBytes(totalBytes);
 
       if (!currentList.length) {
-        playlistEl.innerHTML = `<li class="empty">${escapeHtml(L.playlistEmpty)}</li>`;
+        const emptyMsg = isLikedPl ? L.likedPlaylistEmpty : L.playlistEmpty;
+        playlistEl.innerHTML = `<li class="empty">${escapeHtml(emptyMsg)}</li>`;
         return;
       }
 
@@ -2539,7 +2867,20 @@
         const rowActions = document.createElement('div');
         rowActions.className = 'track-row-actions';
 
-        if (playlists.length > 1) {
+        const liked = isTrackLiked(item);
+        const likeBtn = document.createElement('button');
+        likeBtn.type = 'button';
+        likeBtn.className = `row-heart-btn ${liked ? 'liked' : ''}`;
+        likeBtn.textContent = liked ? '♥' : '♡';
+        likeBtn.title = liked ? L.unlikeTitle : L.likeTitle;
+        likeBtn.addEventListener('click', async (e) => {
+          e.stopPropagation();
+          await toggleLikeTrack(item);
+        });
+        rowActions.appendChild(likeBtn);
+
+        const otherRegularLists = playlists.filter(p => p.id !== item.playlistId && p.id !== LIKED_PL_ID);
+        if (otherRegularLists.length > 0 && item.playlistId !== LIKED_PL_ID) {
           const moveBtn = document.createElement('button');
           moveBtn.type = 'button';
           moveBtn.className = 'remove-btn';
@@ -2619,6 +2960,7 @@
       if ('mediaSession' in navigator) {
         try { navigator.mediaSession.playbackState = 'none'; } catch (e) {}
       }
+      syncNowLikeButton();
       syncPlayButton();
     }
 
@@ -2634,6 +2976,7 @@
         if ('mediaSession' in navigator) {
           try { navigator.mediaSession.playbackState = 'playing'; } catch (e) {}
         }
+        syncMediaSessionPosition(true);
         syncPlayButton();
         return !el.paused;
       } catch (err) {
@@ -2645,6 +2988,7 @@
           if ('mediaSession' in navigator) {
             try { navigator.mediaSession.playbackState = 'playing'; } catch (e) {}
           }
+          syncMediaSessionPosition(true);
           syncPlayButton();
           return !el.paused;
         } catch (err2) {
@@ -2668,8 +3012,9 @@
       currentUrl = URL.createObjectURL(freshBlob);
 
       const meta = await extractTrackMetadata(track);
+      const plObj = playlists.find(p => p.id === track.playlistId);
       const generatedArt = generateArtworkDataUrl(meta.title || track.name, track.kind, null);
-      const activeCover = meta.coverUrl || generatedArt;
+      const activeCover = meta.coverUrl || (plObj && plObj.coverDataUrl) || generatedArt;
 
       if (track.kind === 'video') {
         activeMedia = videoPlayer;
@@ -2697,7 +3042,6 @@
 
       const plList = getTracksForPlaylist(track.playlistId);
       const idxInPl = plList.findIndex(item => item.uid === track.uid);
-      const plObj = playlists.find(p => p.id === track.playlistId);
       const plDisplayName = getPlaylistDisplayName(plObj);
       const albumPart = meta.album ? `${meta.album} • ` : '';
 
@@ -2706,6 +3050,7 @@
       nowArtist.textContent = meta.artist || L.noArtist;
       nowMeta.textContent = `${albumPart}${plDisplayName} • ${idxInPl + 1} ${L.ofWord} ${plList.length}`;
       updateMediaSession(track, meta, activeCover);
+      syncNowLikeButton();
       renderAllPlaylistsUI();
 
       if (autoPlay) {
@@ -2836,6 +3181,7 @@
         }
       }
 
+      syncNowLikeButton();
       renderAllPlaylistsUI();
     }
 
@@ -2847,6 +3193,7 @@
           if ('mediaSession' in navigator) {
             try { navigator.mediaSession.playbackState = 'playing'; } catch (e) {}
           }
+          syncMediaSessionPosition(true);
           syncPlayButton();
         }
       });
@@ -2860,6 +3207,7 @@
           if ('mediaSession' in navigator) {
             try { navigator.mediaSession.playbackState = 'paused'; } catch (e) {}
           }
+          syncMediaSessionPosition(true);
           syncPlayButton();
         }
       });
@@ -2868,6 +3216,7 @@
           applyPlaybackRate();
           seekBar.max = el.duration || 100;
           durationTimeEl.textContent = formatTime(el.duration);
+          syncMediaSessionPosition(true);
         }
       });
       if (el === videoPlayer) {
@@ -2883,6 +3232,12 @@
         if (el === activeMedia && !isSeeking) {
           seekBar.value = el.currentTime || 0;
           currentTimeEl.textContent = formatTime(el.currentTime);
+          syncMediaSessionPosition(false);
+        }
+      });
+      el.addEventListener('seeked', () => {
+        if (el === activeMedia) {
+          syncMediaSessionPosition(true);
         }
       });
       el.addEventListener('ended', () => {
@@ -2913,6 +3268,7 @@
     seekBar.addEventListener('change', () => {
       if (activeMedia && isFinite(activeMedia.duration)) {
         activeMedia.currentTime = Number(seekBar.value);
+        syncMediaSessionPosition(true);
       }
       isSeeking = false;
     });
@@ -2920,12 +3276,14 @@
     rewind10Btn.addEventListener('click', () => {
       if (activeMedia) {
         activeMedia.currentTime = Math.max(0, activeMedia.currentTime - 10);
+        syncMediaSessionPosition(true);
       }
     });
 
     forward10Btn.addEventListener('click', () => {
       if (activeMedia && isFinite(activeMedia.duration)) {
         activeMedia.currentTime = Math.min(activeMedia.duration, activeMedia.currentTime + 10);
+        syncMediaSessionPosition(true);
       }
     });
 
@@ -2934,6 +3292,13 @@
     fsBtn.addEventListener('click', toggleFullScreen);
     fsSecondaryBtn.addEventListener('click', toggleFullScreen);
     trackInfoBtn.addEventListener('click', openTrackInfoModal);
+
+    nowLikeBtn.addEventListener('click', async () => {
+      const track = allTracks.find(item => item.uid === playingTrackUid);
+      if (track) {
+        await toggleLikeTrack(track);
+      }
+    });
 
     speedSelect.addEventListener('change', () => {
       playbackRate = parseFloat(speedSelect.value) || 1;
@@ -2951,6 +3316,25 @@
     });
 
     pickBtn.addEventListener('click', () => fileInput.click());
+    plCoverBtn.addEventListener('click', () => plCoverInput.click());
+    activePlCoverBox.addEventListener('click', () => plCoverInput.click());
+
+    plCoverInput.addEventListener('change', async (e) => {
+      const file = (e.target.files || [])[0];
+      if (!file) return;
+      try {
+        const dataUrl = await resizeImageFileToDataUrl(file, 256);
+        const currentPl = getActivePlaylistObj();
+        if (currentPl) {
+          currentPl.coverDataUrl = dataUrl;
+          savePlaylistsMeta();
+          renderAllPlaylistsUI();
+        }
+      } catch (err) {
+        console.warn('Cover upload error:', err);
+      }
+      plCoverInput.value = '';
+    });
 
     fileInput.addEventListener('change', async (e) => {
       const files = Array.from(e.target.files || []);
@@ -3032,6 +3416,7 @@
         resetPlayerUI();
       }
       allTracks = allTracks.filter(item => item.playlistId !== activePlaylistId);
+      syncNowLikeButton();
       renderAllPlaylistsUI();
     });
 
@@ -3105,7 +3490,7 @@
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=10', { scope: './' }).catch((err) => {
+        navigator.serviceWorker.register('./sw.js?v=11', { scope: './' }).catch((err) => {
           console.warn('SW registration failed:', err);
         });
       });
