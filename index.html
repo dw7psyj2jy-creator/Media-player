@@ -6,8 +6,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#0f1117" id="metaThemeColor" />
-  <link rel="manifest" href="manifest.json" />
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json?v=9" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=9" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -378,7 +378,6 @@
       display: block;
     }
 
-    /* Multi-Playlist Bar & Card */
     .playlist-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -557,7 +556,6 @@
       font-size: 0.86rem;
     }
 
-    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -739,7 +737,7 @@
           <button type="button" id="fsBtn" class="overlay-btn">ملء الشاشة</button>
         </div>
         <video id="videoPlayer" playsinline webkit-playsinline controls crossorigin="anonymous"></video>
-        <audio id="audioPlayer" preload="metadata"></audio>
+        <audio id="audioPlayer" preload="auto"></audio>
         <div id="audioVisual" class="audio-visual">
           <img id="artPreview" class="art-preview" alt="Artwork" />
           <div id="placeholderText">اختر ملفات صوت أو فيديو من جهازك للبدء</div>
@@ -1187,6 +1185,7 @@
 
     let allTracks = [];
     let currentUrl = null;
+    let previousUrl = null;
     let activeMedia = audioPlayer;
     let isShuffle = false;
     let repeatMode = 0;
@@ -1195,6 +1194,8 @@
     let sleepEndTime = null;
     let sleepInterval = null;
     let searchQuery = '';
+    let isAdvancingTrack = false;
+    let bgAdvancementWatchdog = null;
 
     let settings = {
       lang: 'ar',
@@ -1536,24 +1537,36 @@
         const L = t();
         const plObj = playlists.find(p => p.id === track.playlistId);
         const plName = getPlaylistDisplayName(plObj);
-        navigator.mediaSession.metadata = new MediaMetadata({
-          title: track.name,
-          artist: `${track.kind === 'video' ? L.kindVideo : L.kindAudio} • ${plName}`,
-          album: plName,
-          artwork: artUrl ? [
-            { src: artUrl, sizes: '512x512', type: 'image/png' }
-          ] : []
-        });
-        navigator.mediaSession.setActionHandler('play', () => {
-          activeMedia.play();
-          applyPlaybackRate();
-        });
-        navigator.mediaSession.setActionHandler('pause', () => activeMedia.pause());
-        navigator.mediaSession.setActionHandler('previoustrack', playPrev);
-        navigator.mediaSession.setActionHandler('nexttrack', () => playNext(false));
         try {
+          navigator.mediaSession.metadata = new MediaMetadata({
+            title: track.name,
+            artist: `${track.kind === 'video' ? L.kindVideo : L.kindAudio} • ${plName}`,
+            album: plName,
+            artwork: artUrl ? [
+              { src: artUrl, sizes: '512x512', type: 'image/png' }
+            ] : []
+          });
+        } catch (e) {}
+
+        try {
+          navigator.mediaSession.setActionHandler('play', async () => {
+            try {
+              await activeMedia.play();
+              applyPlaybackRate();
+              navigator.mediaSession.playbackState = 'playing';
+              syncPlayButton();
+            } catch (e) {}
+          });
+          navigator.mediaSession.setActionHandler('pause', () => {
+            activeMedia.pause();
+            navigator.mediaSession.playbackState = 'paused';
+            syncPlayButton();
+          });
+          navigator.mediaSession.setActionHandler('previoustrack', () => playPrev());
+          navigator.mediaSession.setActionHandler('nexttrack', () => playNext(false));
           navigator.mediaSession.setActionHandler('seekbackward', null);
           navigator.mediaSession.setActionHandler('seekforward', null);
+          navigator.mediaSession.playbackState = 'playing';
         } catch (e) {}
       }
     }
@@ -1897,11 +1910,23 @@
       }
     }
 
+    function clearWatchdog() {
+      if (bgAdvancementWatchdog) {
+        clearTimeout(bgAdvancementWatchdog);
+        bgAdvancementWatchdog = null;
+      }
+    }
+
     function stopCurrentMedia() {
+      clearWatchdog();
       audioPlayer.pause();
       videoPlayer.pause();
+      if (previousUrl && previousUrl !== currentUrl) {
+        try { URL.revokeObjectURL(previousUrl); } catch (e) {}
+        previousUrl = null;
+      }
       if (currentUrl) {
-        URL.revokeObjectURL(currentUrl);
+        previousUrl = currentUrl;
         currentUrl = null;
       }
     }
@@ -1909,6 +1934,10 @@
     function resetPlayerUI() {
       const L = t();
       stopCurrentMedia();
+      if (previousUrl) {
+        try { URL.revokeObjectURL(previousUrl); } catch (e) {}
+        previousUrl = null;
+      }
       playingTrackUid = null;
       playingPlaylistId = null;
       nowTitle.textContent = L.noTrackTitle;
@@ -1921,7 +1950,42 @@
       audioVisual.classList.remove('hidden');
       artPreview.classList.remove('visible');
       placeholderText.textContent = L.placeholderEmpty;
+      if ('mediaSession' in navigator) {
+        try { navigator.mediaSession.playbackState = 'none'; } catch (e) {}
+      }
       syncPlayButton();
+    }
+
+    async function forcePlayElement(el) {
+      if (!el) return false;
+      try {
+        applyPlaybackRate();
+        const playPromise = el.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+          await playPromise;
+        }
+        applyPlaybackRate();
+        if ('mediaSession' in navigator) {
+          try { navigator.mediaSession.playbackState = 'playing'; } catch (e) {}
+        }
+        syncPlayButton();
+        return !el.paused;
+      } catch (err) {
+        await new Promise((r) => setTimeout(r, 120));
+        try {
+          applyPlaybackRate();
+          await el.play();
+          applyPlaybackRate();
+          if ('mediaSession' in navigator) {
+            try { navigator.mediaSession.playbackState = 'playing'; } catch (e) {}
+          }
+          syncPlayButton();
+          return !el.paused;
+        } catch (err2) {
+          syncPlayButton();
+          return false;
+        }
+      }
     }
 
     async function playTrackByUid(uid, autoPlay = true) {
@@ -1932,7 +1996,10 @@
       stopCurrentMedia();
       playingTrackUid = track.uid;
       playingPlaylistId = track.playlistId;
-      currentUrl = URL.createObjectURL(track.blob);
+
+      const freshBlob = track.blob instanceof Blob ? track.blob : new Blob([track.blob], { type: track.type || '' });
+      track.blob = freshBlob;
+      currentUrl = URL.createObjectURL(freshBlob);
 
       const initialArt = generateArtworkDataUrl(track.name, track.kind, null);
 
@@ -1943,6 +2010,7 @@
         mediaOverlayBtns.classList.add('visible');
         audioPlayer.removeAttribute('src');
         videoPlayer.src = currentUrl;
+        videoPlayer.load();
       } else {
         activeMedia = audioPlayer;
         videoPlayer.classList.remove('visible');
@@ -1950,6 +2018,7 @@
         mediaOverlayBtns.classList.remove('visible');
         videoPlayer.removeAttribute('src');
         audioPlayer.src = currentUrl;
+        audioPlayer.load();
         artPreview.src = initialArt;
         artPreview.classList.add('visible');
         placeholderText.textContent = track.name;
@@ -1966,11 +2035,14 @@
       renderAllPlaylistsUI();
 
       if (autoPlay) {
-        try {
-          await activeMedia.play();
-          applyPlaybackRate();
-        } catch (err) {
-          console.warn('Autoplay blocked:', err);
+        const started = await forcePlayElement(activeMedia);
+        if (!started && document.hidden) {
+          clearWatchdog();
+          bgAdvancementWatchdog = setTimeout(async () => {
+            if (playingTrackUid === track.uid && activeMedia && activeMedia.paused) {
+              await forcePlayElement(activeMedia);
+            }
+          }, 450);
         }
       }
       syncPlayButton();
@@ -1982,61 +2054,86 @@
       playPauseBtn.textContent = playing ? L.pauseBtn : L.playBtn;
     }
 
-    function togglePlayPause() {
+    async function togglePlayPause() {
       if (!playingTrackUid) {
         const currentList = getTracksForPlaylist(activePlaylistId);
         if (currentList.length > 0) {
-          playTrackByUid(currentList[0].uid, true);
+          await playTrackByUid(currentList[0].uid, true);
         }
         return;
       }
       if (activeMedia.paused) {
-        activeMedia.play();
-        applyPlaybackRate();
+        await forcePlayElement(activeMedia);
       } else {
         activeMedia.pause();
+        if ('mediaSession' in navigator) {
+          try { navigator.mediaSession.playbackState = 'paused'; } catch (e) {}
+        }
+        syncPlayButton();
       }
     }
 
-    function playNext(automatic = false) {
-      const targetPlId = playingPlaylistId || activePlaylistId;
-      const list = getTracksForPlaylist(targetPlId);
-      if (!list.length) return;
+    async function playNext(automatic = false) {
+      if (isAdvancingTrack) return;
+      isAdvancingTrack = true;
 
-      const curIdx = list.findIndex(item => item.uid === playingTrackUid);
-      if (automatic && repeatMode === 2 && curIdx !== -1) {
-        playTrackByUid(list[curIdx].uid, true);
-        return;
+      try {
+        const targetPlId = playingPlaylistId || activePlaylistId;
+        const list = getTracksForPlaylist(targetPlId);
+        if (!list.length) return;
+
+        const curIdx = list.findIndex(item => item.uid === playingTrackUid);
+        if (automatic && repeatMode === 2 && curIdx !== -1) {
+          await playTrackByUid(list[curIdx].uid, true);
+          return;
+        }
+        if (isShuffle && list.length > 1) {
+          let next = Math.floor(Math.random() * list.length);
+          if (next === curIdx) next = (curIdx + 1) % list.length;
+          await playTrackByUid(list[next].uid, true);
+          return;
+        }
+        if (curIdx + 1 < list.length) {
+          await playTrackByUid(list[curIdx + 1].uid, true);
+          return;
+        }
+        if (repeatMode === 1 || !automatic) {
+          await playTrackByUid(list[0].uid, true);
+          return;
+        }
+        if ('mediaSession' in navigator) {
+          try { navigator.mediaSession.playbackState = 'paused'; } catch (e) {}
+        }
+        syncPlayButton();
+      } finally {
+        setTimeout(() => {
+          isAdvancingTrack = false;
+        }, 180);
       }
-      if (isShuffle && list.length > 1) {
-        let next = Math.floor(Math.random() * list.length);
-        if (next === curIdx) next = (curIdx + 1) % list.length;
-        playTrackByUid(list[next].uid, true);
-        return;
-      }
-      if (curIdx + 1 < list.length) {
-        playTrackByUid(list[curIdx + 1].uid, true);
-        return;
-      }
-      if (repeatMode === 1 || !automatic) {
-        playTrackByUid(list[0].uid, true);
-        return;
-      }
-      syncPlayButton();
     }
 
-    function playPrev() {
-      const targetPlId = playingPlaylistId || activePlaylistId;
-      const list = getTracksForPlaylist(targetPlId);
-      if (!list.length) return;
+    async function playPrev() {
+      if (isAdvancingTrack) return;
+      isAdvancingTrack = true;
 
-      if (activeMedia && activeMedia.currentTime > 3) {
-        activeMedia.currentTime = 0;
-        return;
+      try {
+        const targetPlId = playingPlaylistId || activePlaylistId;
+        const list = getTracksForPlaylist(targetPlId);
+        if (!list.length) return;
+
+        if (activeMedia && activeMedia.currentTime > 3) {
+          activeMedia.currentTime = 0;
+          await forcePlayElement(activeMedia);
+          return;
+        }
+        const curIdx = list.findIndex(item => item.uid === playingTrackUid);
+        const prevIdx = curIdx > 0 ? curIdx - 1 : list.length - 1;
+        await playTrackByUid(list[prevIdx].uid, true);
+      } finally {
+        setTimeout(() => {
+          isAdvancingTrack = false;
+        }, 180);
       }
-      const curIdx = list.findIndex(item => item.uid === playingTrackUid);
-      const prevIdx = curIdx > 0 ? curIdx - 1 : list.length - 1;
-      playTrackByUid(list[prevIdx].uid, true);
     }
 
     async function removeTrackByUid(uid) {
@@ -2054,7 +2151,7 @@
         resetPlayerUI();
         const remainingInPl = getTracksForPlaylist(plId);
         if (remainingInPl.length > 0) {
-          playTrackByUid(remainingInPl[0].uid, false);
+          await playTrackByUid(remainingInPl[0].uid, false);
         }
       }
 
@@ -2063,10 +2160,28 @@
 
     function attachMediaEvents(el) {
       el.addEventListener('play', () => {
-        applyPlaybackRate();
-        syncPlayButton();
+        if (el === activeMedia) {
+          clearWatchdog();
+          applyPlaybackRate();
+          if ('mediaSession' in navigator) {
+            try { navigator.mediaSession.playbackState = 'playing'; } catch (e) {}
+          }
+          syncPlayButton();
+        }
       });
-      el.addEventListener('pause', syncPlayButton);
+      el.addEventListener('pause', () => {
+        if (el === activeMedia) {
+          const nearEnd = isFinite(el.duration) && el.duration > 0 && (el.duration - el.currentTime) <= 0.45;
+          if (nearEnd && !isAdvancingTrack && playingTrackUid) {
+            playNext(true);
+            return;
+          }
+          if ('mediaSession' in navigator) {
+            try { navigator.mediaSession.playbackState = 'paused'; } catch (e) {}
+          }
+          syncPlayButton();
+        }
+      });
       el.addEventListener('loadedmetadata', () => {
         if (el === activeMedia) {
           applyPlaybackRate();
@@ -2098,6 +2213,16 @@
 
     attachMediaEvents(audioPlayer);
     attachMediaEvents(videoPlayer);
+
+    document.addEventListener('visibilitychange', async () => {
+      if (!document.hidden && playingTrackUid && activeMedia && activeMedia.paused) {
+        const currentTime = activeMedia.currentTime || 0;
+        const duration = activeMedia.duration || 0;
+        if (duration > 0 && currentTime >= duration - 0.35) {
+          await playNext(true);
+        }
+      }
+    });
 
     seekBar.addEventListener('input', () => {
       isSeeking = true;
@@ -2175,16 +2300,16 @@
       fileInput.value = '';
       renderAllPlaylistsUI();
       if (!playingTrackUid && firstNewUid) {
-        playTrackByUid(firstNewUid, true);
+        await playTrackByUid(firstNewUid, true);
       } else if (wasActivePlEmpty && firstNewUid && (!activeMedia || activeMedia.paused)) {
-        playTrackByUid(firstNewUid, true);
+        await playTrackByUid(firstNewUid, true);
       }
     });
 
     playPauseBtn.addEventListener('click', togglePlayPause);
     // Original commands kept intact: nextBtn -> playNext, prevBtn -> playPrev
     nextBtn.addEventListener('click', () => playNext(false));
-    prevBtn.addEventListener('click', playPrev);
+    prevBtn.addEventListener('click', () => playPrev());
 
     shuffleBtn.addEventListener('click', () => {
       isShuffle = !isShuffle;
@@ -2223,7 +2348,6 @@
       renderAllPlaylistsUI();
     });
 
-    // Quick language cycle AR -> EN -> FR -> AR
     quickLangBtn.addEventListener('click', () => {
       const order = ['ar', 'en', 'fr'];
       const nextIdx = (order.indexOf(settings.lang) + 1) % order.length;
@@ -2231,7 +2355,6 @@
       saveSettings();
     });
 
-    // Settings modal interactions
     settingsBtn.addEventListener('click', () => settingsModal.classList.add('open'));
     closeSettingsBtn.addEventListener('click', () => settingsModal.classList.remove('open'));
     settingsModal.addEventListener('click', (e) => {
@@ -2290,7 +2413,7 @@
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js').catch((err) => {
+        navigator.serviceWorker.register('./sw.js?v=9', { scope: './' }).catch((err) => {
           console.warn('SW registration failed:', err);
         });
       });
@@ -2315,7 +2438,7 @@
       applySettingsUI();
       const initialList = getTracksForPlaylist(activePlaylistId);
       if (initialList.length > 0) {
-        playTrackByUid(initialList[0].uid, false);
+        await playTrackByUid(initialList[0].uid, false);
       }
     })();
   </script>
