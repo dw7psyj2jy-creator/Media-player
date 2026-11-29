@@ -6,8 +6,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#121212" id="metaThemeColor" />
-  <link rel="manifest" href="manifest.json?v=12" />
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=12" />
+  <link rel="manifest" href="manifest.json?v=11" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=11" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
@@ -124,7 +124,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 0 12px;
+      padding: 12px 0 14px;
       gap: 8px;
     }
 
@@ -189,7 +189,7 @@
     }
 
     input[type="search"], input[type="text"] {
-      border-radius: 12px;
+      border-radius: 10px;
       cursor: text;
       user-select: text;
       -webkit-user-select: text;
@@ -235,121 +235,6 @@
       display: none;
     }
 
-    /* Global Smart Search Bar */
-    .global-search-wrap {
-      position: relative;
-      margin-bottom: 12px;
-    }
-
-    .global-search-input-row {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .global-search-input {
-      width: 100%;
-      padding: 10px 38px 10px 36px;
-      font-size: 0.86rem;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
-    }
-
-    .global-search-input:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
-    .global-search-icon {
-      position: absolute;
-      right: 12px;
-      color: var(--muted);
-      font-size: 0.9rem;
-      pointer-events: none;
-    }
-
-    [dir="ltr"] .global-search-icon {
-      right: auto;
-      left: 12px;
-    }
-
-    .global-search-clear {
-      position: absolute;
-      left: 8px;
-      padding: 3px 8px;
-      font-size: 0.72rem;
-      border-radius: 999px;
-      display: none;
-      background: var(--card-2);
-    }
-
-    [dir="ltr"] .global-search-clear {
-      left: auto;
-      right: 8px;
-    }
-
-    .global-search-clear.visible {
-      display: inline-block;
-    }
-
-    .global-results-panel {
-      display: none;
-      margin-top: 8px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 10px;
-      max-height: 290px;
-      overflow-y: auto;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
-    }
-
-    .global-results-panel.open {
-      display: block;
-    }
-
-    .global-results-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.74rem;
-      color: var(--muted);
-      padding: 0 4px 6px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 6px;
-    }
-
-    .global-result-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 7px 8px;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-
-    .global-result-item:hover {
-      background: var(--card-2);
-    }
-
-    .global-result-item.playing {
-      background: var(--accent-soft);
-    }
-
-    .pl-badge-pill {
-      font-size: 0.68rem;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      color: var(--accent);
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
     .player-card {
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, var(--card) 100%);
       border: 1px solid var(--border);
@@ -363,7 +248,7 @@
       width: 100%;
       max-width: 290px;
       aspect-ratio: 1 / 1;
-      margin: 0 auto 14px;
+      margin: 0 auto 16px;
       background: #090909;
       border-radius: 16px;
       overflow: hidden;
@@ -452,21 +337,6 @@
       font-size: 0.84rem;
       color: var(--muted);
       max-width: 220px;
-    }
-
-    /* Interactive Visualizer Overlay Canvas */
-    .viz-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 3;
-      display: none;
-    }
-
-    .viz-canvas.visible {
-      display: block;
     }
 
     .media-overlay-btns {
@@ -994,8 +864,8 @@
     .empty {
       text-align: center;
       color: var(--muted);
-      padding: 20px 10px;
-      font-size: 0.85rem;
+      padding: 24px 10px;
+      font-size: 0.86rem;
     }
 
     .modal-backdrop {
@@ -1044,19 +914,11 @@
 
     .setting-section {
       margin-bottom: 16px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .setting-section:last-child {
-      border-bottom: none;
-      margin-bottom: 4px;
-      padding-bottom: 0;
     }
 
     .setting-title {
-      font-size: 0.86rem;
-      font-weight: 800;
+      font-size: 0.84rem;
+      font-weight: 700;
       margin-bottom: 8px;
       color: var(--text);
     }
@@ -1096,16 +958,8 @@
       gap: 8px;
     }
 
-    .viz-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-    }
-
-    .font-grid button, .viz-grid button {
+    .font-grid button {
       border-radius: 12px;
-      padding: 8px 6px;
-      font-size: 0.78rem;
     }
 
     .toggle-row {
@@ -1117,42 +971,6 @@
       border-radius: 12px;
       padding: 10px 12px;
       gap: 10px;
-      margin-bottom: 8px;
-    }
-
-    .backup-btn-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .backup-btn-row button {
-      border-radius: 12px;
-      padding: 9px 10px;
-    }
-
-    .backup-status-msg {
-      font-size: 0.75rem;
-      color: var(--accent);
-      margin-top: 6px;
-      font-weight: 700;
-    }
-
-    .crossfade-slider-box {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-    }
-
-    .crossfade-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.84rem;
-      font-weight: 700;
-      margin-bottom: 6px;
     }
 
     .switch {
@@ -1269,25 +1087,8 @@
         <button type="button" class="primary" id="pickBtn">+ إضافة</button>
         <input id="fileInput" type="file" accept="audio/*,video/*,.mp3,.wav,.m4a,.flac,.ogg,.opus,.mp4,.mov,.m4v" multiple />
         <input id="plCoverInput" type="file" accept="image/*" />
-        <input id="backupImportInput" type="file" accept="application/json,.json" />
       </div>
     </header>
-
-    <!-- Global Smart Search Bar -->
-    <div class="global-search-wrap" id="globalSearchWrap">
-      <div class="global-search-input-row">
-        <span class="global-search-icon">⌕</span>
-        <input type="search" id="globalSearchInput" class="global-search-input" placeholder="بحث عام ذكي في جميع القوائم والفنانين والألبومات..." autocomplete="off" />
-        <button type="button" id="globalSearchClearBtn" class="global-search-clear">مسح</button>
-      </div>
-      <div class="global-results-panel" id="globalResultsPanel">
-        <div class="global-results-header">
-          <span id="globalResultsCount">0 نتيجة</span>
-          <button type="button" id="closeGlobalResultsBtn" class="mini-btn">إغلاق</button>
-        </div>
-        <div id="globalResultsList"></div>
-      </div>
-    </div>
 
     <section class="player-card">
       <div class="media-box" id="mediaBox">
@@ -1297,7 +1098,6 @@
         </div>
         <video id="videoPlayer" playsinline webkit-playsinline controls crossorigin="anonymous"></video>
         <audio id="audioPlayer" preload="auto"></audio>
-        <audio id="crossfadeAudio" preload="auto"></audio>
         <div id="audioVisual" class="audio-visual">
           <img id="artPreview" class="art-preview" alt="Cover Art" />
           <div id="artFallback" class="art-fallback">
@@ -1305,7 +1105,6 @@
             <div class="placeholder-text" id="placeholderText">اختر ملفات صوت أو فيديو من جهازك للبدء</div>
           </div>
         </div>
-        <canvas id="vizCanvas" class="viz-canvas"></canvas>
       </div>
 
       <div class="now-header-row">
@@ -1417,14 +1216,13 @@
         </div>
       </div>
 
-      <input type="search" id="searchInput" class="search-box" placeholder="تصفية داخل هذه القائمة..." />
+      <input type="search" id="searchInput" class="search-box" placeholder="ابحث في هذه القائمة..." />
       <ul id="playlist" class="playlist">
         <li class="empty">هذه القائمة فارغة. اضغط "+ إضافة" لإضافة مقاطع إليها.</li>
       </ul>
     </section>
   </div>
 
-  <!-- Settings Modal -->
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal-sheet">
       <div class="modal-header">
@@ -1441,66 +1239,11 @@
         </div>
       </div>
 
-      <!-- Crossfade Settings -->
-      <div class="setting-section">
-        <div class="setting-title" id="crossfadeSectionTitle">الانتقال المتداخل (Crossfade)</div>
-        <div class="crossfade-slider-box">
-          <div class="crossfade-top">
-            <span id="crossfadeDescLabel">مدة التداخل بين الأغنية والتالية</span>
-            <span id="crossfadeValueLabel" style="color:var(--accent); direction:ltr;">0s (Off)</span>
-          </div>
-          <input type="range" id="crossfadeRange" min="0" max="12" step="1" value="0" style="width:100%;" />
-          <div class="setting-desc" id="crossfadeHint">يمزج صوت نهاية الأغنية الحالية مع بداية الأغنية التالية تدريجياً (يعمل للمقاطع الصوتية).</div>
-        </div>
-      </div>
-
-      <!-- Interactive Frequency Visualizer Settings -->
-      <div class="setting-section">
-        <div class="setting-title" id="vizSectionTitle">الإيكولايزر البصري التفاعلي</div>
-        <div class="setting-desc" style="margin-bottom:6px;" id="vizModeLabel">النمط البصري</div>
-        <div class="viz-grid" style="margin-bottom:10px;">
-          <button type="button" data-viz-mode="bars" id="vizModeBars">أعمدة</button>
-          <button type="button" data-viz-mode="wave" id="vizModeWave">موجة</button>
-          <button type="button" data-viz-mode="circle" id="vizModeCircle">حلقة</button>
-          <button type="button" data-viz-mode="off" id="vizModeOff">إيقاف</button>
-        </div>
-        <div class="setting-desc" style="margin-bottom:6px;" id="vizColorLabel">نظام الألوان</div>
-        <div class="viz-grid">
-          <button type="button" data-viz-color="theme" id="vizColorTheme">لون الثيم</button>
-          <button type="button" data-viz-color="neon" id="vizColorNeon">نيون</button>
-          <button type="button" data-viz-color="rainbow" id="vizColorRainbow">طيف ملون</button>
-          <button type="button" data-viz-color="white" id="vizColorWhite">أبيض</button>
-        </div>
-      </div>
-
-      <!-- Backup & Auto-Save Section -->
-      <div class="setting-section">
-        <div class="setting-title" id="backupSectionTitle">النسخ الاحتياطي والحفظ التلقائي</div>
-        <div class="toggle-row">
-          <div>
-            <div style="font-size:0.86rem; font-weight:700;" id="autoBackupTitle">حفظ نسخة احتياطية تلقائياً</div>
-            <div class="setting-desc" style="margin:0;" id="autoBackupDesc">يحفظ تلقائياً الإعدادات والقوائم وصورها والمفضلة عند كل تعديل</div>
-          </div>
-          <label class="switch">
-            <input type="checkbox" id="autoBackupToggle" />
-            <span class="slider"></span>
-          </label>
-        </div>
-        <div class="backup-btn-row">
-          <button type="button" class="primary" id="exportBackupBtn">تصدير نسخة احتياطية</button>
-          <button type="button" id="importBackupBtn">استيراد نسخة احتياطية</button>
-        </div>
-        <div class="backup-btn-row" style="grid-template-columns: 1fr;">
-          <button type="button" id="restoreAutoBackupBtn">استعادة آخر حفظ تلقائي</button>
-        </div>
-        <div class="backup-status-msg" id="backupStatusMsg"></div>
-      </div>
-
       <div class="setting-section">
         <div class="setting-title" id="storageSectionTitle">إدارة التخزين والذاكرة</div>
-        <div class="toggle-row" style="margin-bottom:0;">
+        <div class="toggle-row">
           <div>
-            <div style="font-size:0.86rem; font-weight:700;" id="persistToggleTitle">حفظ القوائم والملفات في المتصفح</div>
+            <div style="font-size:0.88rem; font-weight:700;" id="persistToggleTitle">حفظ القوائم والملفات في المتصفح</div>
             <div class="setting-desc" style="margin:0;" id="persistToggleDesc">مُفعّل تلقائياً لحفظ قوائمك وصورك ومفضلتك عند تحديث التطبيق</div>
           </div>
           <label class="switch">
@@ -1537,7 +1280,7 @@
         </div>
       </div>
 
-      <div class="setting-section">
+      <div class="setting-section" style="margin-bottom:4px;">
         <div class="setting-title" id="sizeSectionTitle">حجم خط القائمة</div>
         <div class="font-grid">
           <button type="button" data-size-choice="0.84rem" id="sizeSmallLabel">صغير</button>
@@ -1548,7 +1291,6 @@
     </div>
   </div>
 
-  <!-- Move / Copy Modal -->
   <div class="modal-backdrop" id="moveTrackModal">
     <div class="modal-sheet">
       <div class="modal-header">
@@ -1560,7 +1302,6 @@
     </div>
   </div>
 
-  <!-- Track Info Modal -->
   <div class="modal-backdrop" id="trackInfoModal">
     <div class="modal-sheet">
       <div class="modal-header">
@@ -1579,7 +1320,6 @@
     const STORE_TRACKS = 'tracks';
     const SETTINGS_KEY = 'iphone_player_settings_multi_v3';
     const META_PL_KEY = 'iphone_player_playlists_meta_v2';
-    const AUTO_BACKUP_KEY = 'iphone_player_auto_backup_snapshot_v1';
     const LIKED_PL_ID = 'liked_favorites';
 
     const I18N = {
@@ -1591,10 +1331,6 @@
         modeDirect: 'الوضع: تشغيل مباشر (بدون استهلاك ذاكرة)',
         settingsBtn: 'الإعدادات',
         pickBtn: '+ إضافة',
-        globalSearchPlaceholder: 'بحث عام ذكي في جميع القوائم والفنانين والألبومات...',
-        globalClearBtn: 'مسح',
-        globalResultsCount: (n) => `${n} نتيجة في كل القوائم`,
-        globalNoResults: 'لا توجد نتائج مطابقة في أي قائمة تشغيل.',
         fullscreenBtn: 'ملء الشاشة',
         placeholderEmpty: 'اختر ملفات صوت أو فيديو من جهازك للبدء',
         noTrackTitle: 'لا يوجد ملف قيد التشغيل',
@@ -1630,10 +1366,12 @@
         cannotDeleteLikedPl: 'قائمة المفضلة ثابتة ولا يمكن حذفها، يمكنك تفريغها بدلاً من ذلك.',
         confirmDeletePl: (name, count) => `هل تريد حذف "${name}" (${count} ملف)؟`,
         plCoverBtn: 'صورة',
+        plCoverRemoveConfirm: 'توجد صورة حالياً لهذه القائمة. اضغط "موافق" لاختيار صورة جديدة، أو "إلغاء" ثم اختر حذف الصورة.',
+        removeCoverBtn: 'إزالة الصورة',
         renameBtn: 'تسمية',
         deletePlBtn: 'حذف القائمة',
         clearBtn: 'تفريغ',
-        searchPlaceholder: 'تصفية داخل هذه القائمة...',
+        searchPlaceholder: 'ابحث في هذه القائمة...',
         playlistEmpty: 'هذه القائمة فارغة حالياً. اضغط "+ إضافة" لإضافة صوت أو فيديو.',
         likedPlaylistEmpty: 'قائمة المفضلة فارغة. اضغط على القلب ♡ بجانب أي أغنية لإضافتها هنا.',
         noSearchResults: 'لا توجد نتائج مطابقة للبحث في هذه القائمة.',
@@ -1645,34 +1383,6 @@
         deleteBtn: 'حذف',
         settingsTitle: 'الإعدادات والمظهر',
         closeBtn: 'إغلاق',
-        crossfadeSection: 'الانتقال المتداخل (Crossfade)',
-        crossfadeDesc: 'مدة التداخل بين الأغنية والتالية',
-        crossfadeOff: '0 ثانية (إيقاف)',
-        crossfadeSec: (s) => `${s} ثوانٍ`,
-        crossfadeHint: 'يمزج صوت نهاية الأغنية الحالية مع بداية الأغنية التالية تدريجياً (للمقاطع الصوتية).',
-        vizSection: 'الإيكولايزر البصري التفاعلي',
-        vizModeLabel: 'النمط البصري',
-        vizModeBars: 'أعمدة',
-        vizModeWave: 'موجة',
-        vizModeCircle: 'حلقة',
-        vizModeOff: 'إيقاف',
-        vizColorLabel: 'نظام الألوان',
-        vizColorTheme: 'لون الثيم',
-        vizColorNeon: 'نيون',
-        vizColorRainbow: 'طيف ملون',
-        vizColorWhite: 'أبيض',
-        backupSection: 'النسخ الاحتياطي والحفظ التلقائي',
-        autoBackupTitle: 'حفظ نسخة احتياطية تلقائياً',
-        autoBackupDesc: 'يحفظ تلقائياً الإعدادات والقوائم وصورها والمفضلة عند كل تعديل',
-        exportBackupBtn: 'تصدير نسخة احتياطية',
-        importBackupBtn: 'استيراد نسخة احتياطية',
-        restoreAutoBackupBtn: 'استعادة آخر حفظ تلقائي',
-        backupExportedMsg: 'تم تصدير ملف النسخة الاحتياطية بنجاح.',
-        backupImportedMsg: 'تم استيراد النسخة الاحتياطية وتطبيق الإعدادات والقوائم بنجاح.',
-        backupRestoredMsg: 'تمت استعادة آخر نسخة محفوظة تلقائياً.',
-        backupNoSnapshotMsg: 'لا توجد نسخة محفوظة تلقائياً بعد.',
-        backupInvalidMsg: 'ملف النسخة الاحتياطية غير صالح.',
-        autoBackupSavedAt: (t) => `آخر حفظ تلقائي: ${t}`,
         storageSection: 'إدارة التخزين والذاكرة',
         persistTitle: 'حفظ القوائم والملفات في المتصفح',
         persistDesc: 'مُفعّل تلقائياً لحفظ قوائمك وصورك ومفضلتك عند تحديث التطبيق',
@@ -1717,10 +1427,6 @@
         modeDirect: 'Mode: Direct Play (no extra storage)',
         settingsBtn: 'Settings',
         pickBtn: '+ Add',
-        globalSearchPlaceholder: 'Smart global search across all playlists, artists, albums...',
-        globalClearBtn: 'Clear',
-        globalResultsCount: (n) => `${n} results across all playlists`,
-        globalNoResults: 'No matching tracks found in any playlist.',
         fullscreenBtn: 'Full Screen',
         placeholderEmpty: 'Select audio or video files from your device to start',
         noTrackTitle: 'No file playing',
@@ -1756,10 +1462,11 @@
         cannotDeleteLikedPl: 'Liked Songs playlist is pinned and cannot be deleted. You can clear it instead.',
         confirmDeletePl: (name, count) => `Delete "${name}" (${count} files)?`,
         plCoverBtn: 'Cover',
+        removeCoverBtn: 'Remove Cover',
         renameBtn: 'Rename',
         deletePlBtn: 'Delete List',
         clearBtn: 'Clear',
-        searchPlaceholder: 'Filter in this playlist...',
+        searchPlaceholder: 'Search in this playlist...',
         playlistEmpty: 'This playlist is empty. Tap "+ Add" to add audio or video.',
         likedPlaylistEmpty: 'No liked songs yet. Tap the heart ♡ on any track to add it here.',
         noSearchResults: 'No matching results in this playlist.',
@@ -1771,34 +1478,6 @@
         deleteBtn: 'Delete',
         settingsTitle: 'Settings & Appearance',
         closeBtn: 'Close',
-        crossfadeSection: 'Crossfade Transition',
-        crossfadeDesc: 'Overlap duration between current and next track',
-        crossfadeOff: '0s (Off)',
-        crossfadeSec: (s) => `${s}s`,
-        crossfadeHint: 'Smoothly fades out current audio while fading in the next audio track.',
-        vizSection: 'Interactive Frequency Visualizer',
-        vizModeLabel: 'Visualizer Style',
-        vizModeBars: 'Bars',
-        vizModeWave: 'Wave',
-        vizModeCircle: 'Circle',
-        vizModeOff: 'Off',
-        vizColorLabel: 'Color Palette',
-        vizColorTheme: 'Theme',
-        vizColorNeon: 'Neon',
-        vizColorRainbow: 'Rainbow',
-        vizColorWhite: 'White',
-        backupSection: 'Backup & Auto-Save',
-        autoBackupTitle: 'Auto-save backup snapshot',
-        autoBackupDesc: 'Automatically saves settings, playlists, custom covers, and favorites on every change',
-        exportBackupBtn: 'Export Backup (JSON)',
-        importBackupBtn: 'Import Backup (JSON)',
-        restoreAutoBackupBtn: 'Restore Last Auto-Save',
-        backupExportedMsg: 'Backup file exported successfully.',
-        backupImportedMsg: 'Backup imported and applied successfully.',
-        backupRestoredMsg: 'Last auto-saved snapshot restored.',
-        backupNoSnapshotMsg: 'No auto-saved snapshot found yet.',
-        backupInvalidMsg: 'Invalid backup JSON file.',
-        autoBackupSavedAt: (t) => `Last auto-save: ${t}`,
         storageSection: 'Storage & Memory Management',
         persistTitle: 'Save playlists & files in browser',
         persistDesc: 'Enabled by default to keep playlists, covers, and liked songs across updates',
@@ -1843,10 +1522,6 @@
         modeDirect: 'Mode : Lecture directe (sans stockage)',
         settingsBtn: 'Paramètres',
         pickBtn: '+ Ajouter',
-        globalSearchPlaceholder: 'Recherche globale intelligente dans toutes les listes...',
-        globalClearBtn: 'Effacer',
-        globalResultsCount: (n) => `${n} résultats dans toutes les listes`,
-        globalNoResults: 'Aucun résultat correspondant dans aucune liste.',
         fullscreenBtn: 'Plein écran',
         placeholderEmpty: 'Sélectionnez des fichiers audio ou vidéo pour commencer',
         noTrackTitle: 'Aucun fichier en lecture',
@@ -1882,10 +1557,11 @@
         cannotDeleteLikedPl: 'La liste Favoris est fixe et ne peut pas être supprimée.',
         confirmDeletePl: (name, count) => `Supprimer "${name}" (${count} fichiers) ?`,
         plCoverBtn: 'Image',
+        removeCoverBtn: 'Retirer image',
         renameBtn: 'Renommer',
         deletePlBtn: 'Supprimer',
         clearBtn: 'Vider',
-        searchPlaceholder: 'Filtrer dans cette liste...',
+        searchPlaceholder: 'Rechercher dans cette liste...',
         playlistEmpty: 'Cette liste est vide. Appuyez sur "+ Ajouter" pour importer.',
         likedPlaylistEmpty: 'Aucun favori. Appuyez sur le cœur ♡ sur une piste pour l’ajouter ici.',
         noSearchResults: 'Aucun résultat correspondant dans cette liste.',
@@ -1897,34 +1573,6 @@
         deleteBtn: 'Supprimer',
         settingsTitle: 'Paramètres et Apparence',
         closeBtn: 'Fermer',
-        crossfadeSection: 'Fondu enchaîné (Crossfade)',
-        crossfadeDesc: 'Durée de transition entre deux pistes',
-        crossfadeOff: '0s (Désactivé)',
-        crossfadeSec: (s) => `${s}s`,
-        crossfadeHint: 'Enchaîne progressivement la fin de la piste audio avec la suivante.',
-        vizSection: 'Égaliseur Visuel Interactif',
-        vizModeLabel: 'Style visuel',
-        vizModeBars: 'Barres',
-        vizModeWave: 'Onde',
-        vizModeCircle: 'Cercle',
-        vizModeOff: 'Arrêt',
-        vizColorLabel: 'Palette de couleurs',
-        vizColorTheme: 'Thème',
-        vizColorNeon: 'Néon',
-        vizColorRainbow: 'Arc-en-ciel',
-        vizColorWhite: 'Blanc',
-        backupSection: 'Sauvegarde & Enregistrement Auto',
-        autoBackupTitle: 'Sauvegarde automatique',
-        autoBackupDesc: 'Sauvegarde automatiquement paramètres, listes, images et favoris',
-        exportBackupBtn: 'Exporter sauvegarde',
-        importBackupBtn: 'Importer sauvegarde',
-        restoreAutoBackupBtn: 'Restaurer dernière auto-sauvegarde',
-        backupExportedMsg: 'Fichier de sauvegarde exporté avec succès.',
-        backupImportedMsg: 'Sauvegarde importée et appliquée.',
-        backupRestoredMsg: 'Dernière sauvegarde automatique restaurée.',
-        backupNoSnapshotMsg: 'Aucune sauvegarde automatique trouvée.',
-        backupInvalidMsg: 'Fichier de sauvegarde invalide.',
-        autoBackupSavedAt: (t) => `Dernière auto-sauvegarde : ${t}`,
         storageSection: 'Gestion du stockage',
         persistTitle: 'Enregistrer les listes dans le navigateur',
         persistDesc: 'Activé par défaut pour conserver vos listes, images et favoris lors des mises à jour',
@@ -1965,24 +1613,15 @@
 
     const fileInput = document.getElementById('fileInput');
     const plCoverInput = document.getElementById('plCoverInput');
-    const backupImportInput = document.getElementById('backupImportInput');
     const pickBtn = document.getElementById('pickBtn');
     const quickLangBtn = document.getElementById('quickLangBtn');
-    const globalSearchInput = document.getElementById('globalSearchInput');
-    const globalSearchClearBtn = document.getElementById('globalSearchClearBtn');
-    const globalResultsPanel = document.getElementById('globalResultsPanel');
-    const globalResultsCount = document.getElementById('globalResultsCount');
-    const globalResultsList = document.getElementById('globalResultsList');
-    const closeGlobalResultsBtn = document.getElementById('closeGlobalResultsBtn');
     const mediaBox = document.getElementById('mediaBox');
     const videoPlayer = document.getElementById('videoPlayer');
     const audioPlayer = document.getElementById('audioPlayer');
-    const crossfadeAudio = document.getElementById('crossfadeAudio');
     const audioVisual = document.getElementById('audioVisual');
     const artPreview = document.getElementById('artPreview');
     const artFallback = document.getElementById('artFallback');
     const placeholderText = document.getElementById('placeholderText');
-    const vizCanvas = document.getElementById('vizCanvas');
     const mediaOverlayBtns = document.getElementById('mediaOverlayBtns');
     const pipBtn = document.getElementById('pipBtn');
     const pipSecondaryBtn = document.getElementById('pipSecondaryBtn');
@@ -2026,13 +1665,6 @@
     const settingsModal = document.getElementById('settingsModal');
     const closeSettingsBtn = document.getElementById('closeSettingsBtn');
     const persistStorageToggle = document.getElementById('persistStorageToggle');
-    const crossfadeRange = document.getElementById('crossfadeRange');
-    const crossfadeValueLabel = document.getElementById('crossfadeValueLabel');
-    const autoBackupToggle = document.getElementById('autoBackupToggle');
-    const exportBackupBtn = document.getElementById('exportBackupBtn');
-    const importBackupBtn = document.getElementById('importBackupBtn');
-    const restoreAutoBackupBtn = document.getElementById('restoreAutoBackupBtn');
-    const backupStatusMsg = document.getElementById('backupStatusMsg');
     const moveTrackModal = document.getElementById('moveTrackModal');
     const closeMoveModalBtn = document.getElementById('closeMoveModalBtn');
     const targetPlList = document.getElementById('targetPlList');
@@ -2051,7 +1683,6 @@
     let allTracks = [];
     let currentUrl = null;
     let previousUrl = null;
-    let crossfadeUrl = null;
     let activeMedia = audioPlayer;
     let isShuffle = false;
     let repeatMode = 0;
@@ -2060,32 +1691,16 @@
     let sleepEndTime = null;
     let sleepInterval = null;
     let searchQuery = '';
-    let globalSearchQuery = '';
     let isAdvancingTrack = false;
     let bgAdvancementWatchdog = null;
     let lastPosStateUpdate = 0;
 
-    // Crossfade State
-    let isCrossfading = false;
-    let crossfadeTimer = null;
-    let crossfadeTargetUid = null;
-
-    // Web Audio Visualizer State
-    let audioCtx = null;
-    let analyserNode = null;
-    let mediaSourceConnected = false;
-    let vizRafId = null;
-
     let settings = {
       lang: 'ar',
       persistStorage: true,
-      autoBackup: true,
       theme: 'spotify',
       font: 'system',
-      listFontSize: '0.94rem',
-      crossfadeSec: 0,
-      vizMode: 'bars',
-      vizColor: 'theme'
+      listFontSize: '0.94rem'
     };
 
     function t() {
@@ -2102,7 +1717,7 @@
 
     document.addEventListener('dblclick', (e) => {
       const target = e.target;
-      if (target && target.closest && target.closest('button, .pl-tab, .track-item, .global-result-item, .pl-cover-box, .heart-btn, .row-heart-btn, header, .spotify-transport, .skip-controls')) {
+      if (target && target.closest && target.closest('button, .pl-tab, .track-item, .pl-cover-box, .heart-btn, .row-heart-btn, header, .spotify-transport, .skip-controls')) {
         e.preventDefault();
       }
     }, { passive: false });
@@ -2120,129 +1735,7 @@
 
     function saveSettings() {
       localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
-      triggerAutoBackupIfEnabled();
       applySettingsUI();
-    }
-
-    function buildBackupPayload() {
-      return {
-        version: 'v12',
-        exportedAt: new Date().toISOString(),
-        settings: { ...settings },
-        activePlaylistId,
-        playlists: playlists.map(p => ({
-          id: p.id,
-          name: p.name,
-          isDefaultName: !!p.isDefaultName,
-          isLikedPlaylist: !!p.isLikedPlaylist,
-          coverDataUrl: p.coverDataUrl || null
-        })),
-        tracksManifest: allTracks.map(tr => ({
-          uid: tr.uid,
-          playlistId: tr.playlistId,
-          name: tr.name,
-          type: tr.type,
-          size: tr.size,
-          kind: tr.kind,
-          meta: tr.meta ? {
-            title: tr.meta.title || '',
-            artist: tr.meta.artist || '',
-            album: tr.meta.album || '',
-            year: tr.meta.year || '',
-            genre: tr.meta.genre || ''
-          } : null
-        }))
-      };
-    }
-
-    function triggerAutoBackupIfEnabled() {
-      if (!settings.autoBackup) return;
-      try {
-        const payload = buildBackupPayload();
-        localStorage.setItem(AUTO_BACKUP_KEY, JSON.stringify(payload));
-        const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-        if (backupStatusMsg) {
-          backupStatusMsg.textContent = t().autoBackupSavedAt(timeStr);
-        }
-      } catch (e) {}
-    }
-
-    function exportBackupJsonFile() {
-      const payload = buildBackupPayload();
-      const jsonStr = JSON.stringify(payload, null, 2);
-      const blob = new Blob([jsonStr], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      const dateTag = new Date().toISOString().slice(0, 10);
-      a.href = url;
-      a.download = `media-player-backup-${dateTag}.json`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1500);
-      backupStatusMsg.textContent = t().backupExportedMsg;
-    }
-
-    async function applyBackupObject(data) {
-      if (!data || typeof data !== 'object' || !Array.isArray(data.playlists)) {
-        throw new Error('Invalid backup structure');
-      }
-      if (data.settings && typeof data.settings === 'object') {
-        settings = { ...settings, ...data.settings };
-        localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
-      }
-      playlists = data.playlists.map(p => ({
-        id: p.id || genId('pl'),
-        name: p.name || t().defaultPlaylistName,
-        isDefaultName: !!p.isDefaultName,
-        isLikedPlaylist: !!p.isLikedPlaylist,
-        coverDataUrl: p.coverDataUrl || null
-      }));
-      ensureLikedPlaylistExists();
-      if (data.activePlaylistId && playlists.some(p => p.id === data.activePlaylistId)) {
-        activePlaylistId = data.activePlaylistId;
-      } else {
-        activePlaylistId = playlists[0].id;
-      }
-
-      if (Array.isArray(data.tracksManifest) && allTracks.length > 0) {
-        const byFp = new Map();
-        allTracks.forEach(tr => {
-          const fp = getTrackFingerprint(tr);
-          if (!byFp.has(fp)) byFp.set(fp, tr);
-        });
-
-        for (const item of data.tracksManifest) {
-          if (item.playlistId === LIKED_PL_ID) {
-            const fp = `${item.name}__${item.size || 0}__${item.kind || ''}`;
-            const sourceTrack = byFp.get(fp);
-            const alreadyLiked = allTracks.some(x => x.playlistId === LIKED_PL_ID && getTrackFingerprint(x) === fp);
-            if (sourceTrack && !alreadyLiked) {
-              const likedClone = {
-                uid: genId('trk'),
-                playlistId: LIKED_PL_ID,
-                name: sourceTrack.name,
-                type: sourceTrack.type,
-                size: sourceTrack.size,
-                kind: sourceTrack.kind,
-                blob: sourceTrack.blob,
-                savedInDB: false,
-                metaExtracted: sourceTrack.metaExtracted,
-                meta: sourceTrack.meta ? { ...sourceTrack.meta } : null
-              };
-              if (settings.persistStorage && db) {
-                likedClone.dbId = await addTrackToDB(likedClone);
-                likedClone.savedInDB = true;
-              }
-              allTracks.push(likedClone);
-            }
-          }
-        }
-      }
-
-      savePlaylistsMeta();
-      applySettingsUI();
-      renderAllPlaylistsUI();
     }
 
     function ensureLikedPlaylistExists() {
@@ -2271,7 +1764,6 @@
         playlists,
         activePlaylistId
       }));
-      triggerAutoBackupIfEnabled();
     }
 
     function loadPlaylistsMeta() {
@@ -2287,7 +1779,7 @@
           if (!playlists.some(p => p.id === activePlaylistId)) {
             activePlaylistId = playlists[0].id;
           }
-          localStorage.setItem(META_PL_KEY, JSON.stringify({ playlists, activePlaylistId }));
+          savePlaylistsMeta();
           return;
         }
       } catch (e) {}
@@ -2296,10 +1788,9 @@
         { id: LIKED_PL_ID, name: t().likedPlaylistName, isDefaultName: false, isLikedPlaylist: true, coverDataUrl: null }
       ];
       activePlaylistId = 'default';
-      localStorage.setItem(META_PL_KEY, JSON.stringify({ playlists, activePlaylistId }));
+      savePlaylistsMeta();
     }
 
-    // ID3v2 & MP4 Parser
     function readSynchsafeInt(b0, b1, b2, b3) {
       return ((b0 & 0x7f) << 21) | ((b1 & 0x7f) << 14) | ((b2 & 0x7f) << 7) | (b3 & 0x7f);
     }
@@ -2313,11 +1804,17 @@
       const enc = bytes[0];
       let text = '';
       try {
-        if (enc === 0) text = new TextDecoder('iso-8859-1').decode(bytes.slice(1));
-        else if (enc === 1) text = new TextDecoder('utf-16').decode(bytes.slice(1));
-        else if (enc === 2) text = new TextDecoder('utf-16be').decode(bytes.slice(1));
-        else if (enc === 3) text = new TextDecoder('utf-8').decode(bytes.slice(1));
-        else text = new TextDecoder('utf-8', { fatal: false }).decode(bytes);
+        if (enc === 0) {
+          text = new TextDecoder('iso-8859-1').decode(bytes.slice(1));
+        } else if (enc === 1) {
+          text = new TextDecoder('utf-16').decode(bytes.slice(1));
+        } else if (enc === 2) {
+          text = new TextDecoder('utf-16be').decode(bytes.slice(1));
+        } else if (enc === 3) {
+          text = new TextDecoder('utf-8').decode(bytes.slice(1));
+        } else {
+          text = new TextDecoder('utf-8', { fatal: false }).decode(bytes);
+        }
       } catch (e) {
         text = '';
       }
@@ -2334,15 +1831,21 @@
         const endMime = bytes.indexOf(0, pos);
         if (endMime === -1) return null;
         mime = new TextDecoder('iso-8859-1').decode(bytes.slice(pos, endMime)) || 'image/jpeg';
-        pos = endMime + 2;
+        pos = endMime + 1;
+        pos += 1;
         const endDesc = bytes.indexOf(0, pos);
         if (endDesc === -1) return null;
         pos = endDesc + 1;
       } else {
-        while (pos + 1 < bytes.length && !(bytes[pos] === 0 && bytes[pos + 1] === 0)) pos += 2;
+        while (pos + 1 < bytes.length && !(bytes[pos] === 0 && bytes[pos + 1] === 0)) {
+          pos += 2;
+        }
         mime = 'image/jpeg';
-        pos += 3;
-        while (pos + 1 < bytes.length && !(bytes[pos] === 0 && bytes[pos + 1] === 0)) pos += 2;
+        pos += 2;
+        pos += 1;
+        while (pos + 1 < bytes.length && !(bytes[pos] === 0 && bytes[pos + 1] === 0)) {
+          pos += 2;
+        }
         pos += 2;
       }
 
@@ -2357,24 +1860,32 @@
       const meta = { title: '', artist: '', album: '', year: '', genre: '', coverUrl: null };
       const view = new DataView(arrayBuffer);
       if (view.byteLength < 10) return meta;
-      if (view.getUint8(0) !== 0x49 || view.getUint8(1) !== 0x44 || view.getUint8(2) !== 0x33) return meta;
+      if (view.getUint8(0) !== 0x49 || view.getUint8(1) !== 0x44 || view.getUint8(2) !== 0x33) {
+        return meta;
+      }
       const major = view.getUint8(3);
       const flags = view.getUint8(5);
       const tagSize = readSynchsafeInt(view.getUint8(6), view.getUint8(7), view.getUint8(8), view.getUint8(9));
       let offset = 10;
       const limit = Math.min(view.byteLength, 10 + tagSize);
 
-      if ((flags & 0x40) && offset + 4 <= limit) {
-        const extSize = major === 4
-          ? readSynchsafeInt(view.getUint8(offset), view.getUint8(offset + 1), view.getUint8(offset + 2), view.getUint8(offset + 3))
-          : readUint32BE(view, offset);
-        offset += extSize;
+      if (flags & 0x40) {
+        if (offset + 4 <= limit) {
+          const extSize = major === 4
+            ? readSynchsafeInt(view.getUint8(offset), view.getUint8(offset + 1), view.getUint8(offset + 2), view.getUint8(offset + 3))
+            : readUint32BE(view, offset);
+          offset += extSize;
+        }
       }
 
       const bytesAll = new Uint8Array(arrayBuffer);
+
       while (offset + 10 <= limit) {
         const frameId = String.fromCharCode(
-          view.getUint8(offset), view.getUint8(offset + 1), view.getUint8(offset + 2), view.getUint8(offset + 3)
+          view.getUint8(offset),
+          view.getUint8(offset + 1),
+          view.getUint8(offset + 2),
+          view.getUint8(offset + 3)
         );
         if (frameId === '    ') break;
         const frameSize = major === 4
@@ -2389,10 +1900,13 @@
         else if (frameId === 'TALB' && !meta.album) meta.album = decodeTextFrame(frameBytes);
         else if ((frameId === 'TYER' || frameId === 'TDRC') && !meta.year) meta.year = decodeTextFrame(frameBytes).slice(0, 4);
         else if (frameId === 'TCON' && !meta.genre) meta.genre = decodeTextFrame(frameBytes);
-        else if (frameId === 'APIC' && !meta.coverUrl) meta.coverUrl = parseAPICFrame(frameBytes);
+        else if (frameId === 'APIC' && !meta.coverUrl) {
+          meta.coverUrl = parseAPICFrame(frameBytes);
+        }
 
         offset += frameSize;
       }
+
       return meta;
     }
 
@@ -2409,11 +1923,15 @@
           const type = String.fromCharCode(view.getUint8(p + 4), view.getUint8(p + 5), view.getUint8(p + 6), view.getUint8(p + 7));
           let headerSize = 8;
           if (size === 1 && p + 16 <= end) {
-            size = readUint32BE(view, p + 8) * 4294967296 + readUint32BE(view, p + 12);
+            const hi = readUint32BE(view, p + 8);
+            const lo = readUint32BE(view, p + 12);
+            size = hi * 4294967296 + lo;
             headerSize = 16;
           }
           if (size < headerSize || p + size > end) break;
-          if (type === targetName) return { start: p + headerSize, end: p + size };
+          if (type === targetName) {
+            return { start: p + headerSize, end: p + size };
+          }
           p += size;
         }
         return null;
@@ -2454,6 +1972,7 @@
         }
         p += size;
       }
+
       return meta;
     }
 
@@ -2491,277 +2010,6 @@
       return track.meta;
     }
 
-    // Global Smart Search
-    function renderGlobalSearchResults() {
-      const L = t();
-      const q = globalSearchQuery.trim().toLowerCase();
-      globalSearchClearBtn.classList.toggle('visible', q.length > 0);
-
-      if (!q) {
-        globalResultsPanel.classList.remove('open');
-        globalResultsList.innerHTML = '';
-        return;
-      }
-
-      const tokens = q.split(/\s+/).filter(Boolean);
-      const matches = [];
-
-      allTracks.forEach(item => {
-        const plObj = playlists.find(p => p.id === item.playlistId);
-        const plName = getPlaylistDisplayName(plObj);
-        const m = item.meta || {};
-        const haystack = [
-          item.name || '',
-          m.title || '',
-          m.artist || '',
-          m.album || '',
-          m.genre || '',
-          plName
-        ].join(' ').toLowerCase();
-
-        const isMatch = tokens.every(tok => haystack.includes(tok));
-        if (isMatch) {
-          let score = 0;
-          if ((m.title || item.name).toLowerCase().startsWith(q)) score += 3;
-          if ((m.artist || '').toLowerCase().includes(q)) score += 2;
-          matches.push({ item, plName, score });
-        }
-      });
-
-      matches.sort((a, b) => b.score - a.score);
-      globalResultsCount.textContent = L.globalResultsCount(matches.length);
-      globalResultsList.innerHTML = '';
-
-      if (!matches.length) {
-        globalResultsList.innerHTML = `<div class="empty">${escapeHtml(L.globalNoResults)}</div>`;
-        globalResultsPanel.classList.add('open');
-        return;
-      }
-
-      matches.forEach(({ item, plName }) => {
-        const row = document.createElement('div');
-        row.className = `global-result-item ${item.uid === playingTrackUid ? 'playing' : ''}`;
-        row.addEventListener('click', async () => {
-          activePlaylistId = item.playlistId;
-          savePlaylistsMeta();
-          await playTrackByUid(item.uid, true);
-        });
-
-        const thumb = document.createElement('div');
-        thumb.className = 'row-thumb';
-        thumb.style.width = '38px';
-        thumb.style.height = '38px';
-        if (item.meta && item.meta.coverUrl) {
-          thumb.innerHTML = `<img src="${escapeHtml(item.meta.coverUrl)}" alt="" />`;
-        } else {
-          thumb.textContent = item.kind === 'video' ? '▶' : '♪';
-        }
-
-        const info = document.createElement('div');
-        info.className = 'track-info';
-        const titleEl = document.createElement('div');
-        titleEl.className = 'track-name';
-        titleEl.style.fontSize = '0.86rem';
-        titleEl.textContent = (item.meta && item.meta.title) || item.name;
-
-        const subEl = document.createElement('div');
-        subEl.className = 'track-type';
-        const artistTxt = (item.meta && item.meta.artist && item.meta.artist !== L.noArtist) ? item.meta.artist : '';
-        const albumTxt = (item.meta && item.meta.album) ? ` • ${item.meta.album}` : '';
-        subEl.textContent = `${artistTxt}${albumTxt}` || (item.kind === 'video' ? L.kindVideo : L.kindAudio);
-
-        info.appendChild(titleEl);
-        info.appendChild(subEl);
-
-        const plBadge = document.createElement('span');
-        plBadge.className = 'pl-badge-pill';
-        plBadge.textContent = plName;
-
-        row.appendChild(thumb);
-        row.appendChild(info);
-        row.appendChild(plBadge);
-        globalResultsList.appendChild(row);
-      });
-
-      globalResultsPanel.classList.add('open');
-    }
-
-    // Interactive Frequency Visualizer
-    function ensureAudioAnalyser() {
-      if (mediaSourceConnected || !audioPlayer) return;
-      try {
-        const AudioContextCls = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextCls) return;
-        if (!audioCtx) audioCtx = new AudioContextCls();
-        analyserNode = audioCtx.createAnalyser();
-        analyserNode.fftSize = 128;
-        analyserNode.smoothingTimeConstant = 0.82;
-        const srcNode = audioCtx.createMediaElementSource(audioPlayer);
-        srcNode.connect(analyserNode);
-        analyserNode.connect(audioCtx.destination);
-        mediaSourceConnected = true;
-      } catch (e) {
-        console.warn('Visualizer AudioContext fallback:', e);
-      }
-    }
-
-    function getAccentColorHex() {
-      const style = getComputedStyle(document.documentElement);
-      return (style.getPropertyValue('--accent') || '#1db954').trim();
-    }
-
-    function stopVisualizerLoop() {
-      if (vizRafId) {
-        cancelAnimationFrame(vizRafId);
-        vizRafId = null;
-      }
-      const ctx = vizCanvas.getContext('2d');
-      ctx.clearRect(0, 0, vizCanvas.width, vizCanvas.height);
-    }
-
-    function startVisualizerLoop() {
-      if (settings.vizMode === 'off' || activeMedia === videoPlayer) {
-        vizCanvas.classList.remove('visible');
-        stopVisualizerLoop();
-        return;
-      }
-
-      vizCanvas.classList.add('visible');
-      if (vizRafId) return;
-
-      const ctx = vizCanvas.getContext('2d');
-      const bufferLength = analyserNode ? analyserNode.frequencyBinCount : 48;
-      const freqData = new Uint8Array(bufferLength);
-      const timeData = new Uint8Array(bufferLength);
-
-      const renderFrame = () => {
-        if (settings.vizMode === 'off' || activeMedia === videoPlayer) {
-          vizCanvas.classList.remove('visible');
-          vizRafId = null;
-          return;
-        }
-
-        const rect = vizCanvas.getBoundingClientRect();
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const w = Math.max(100, Math.round(rect.width * dpr));
-        const h = Math.max(100, Math.round(rect.height * dpr));
-        if (vizCanvas.width !== w || vizCanvas.height !== h) {
-          vizCanvas.width = w;
-          vizCanvas.height = h;
-        }
-
-        ctx.clearRect(0, 0, w, h);
-
-        const isPlaying = activeMedia && !activeMedia.paused;
-        if (analyserNode && isPlaying) {
-          analyserNode.getByteFrequencyData(freqData);
-          analyserNode.getByteTimeDomainData(timeData);
-        } else {
-          for (let i = 0; i < bufferLength; i++) {
-            freqData[i] = Math.max(0, freqData[i] - 8);
-            timeData[i] = 128;
-          }
-        }
-
-        const accentHex = getAccentColorHex();
-
-        if (settings.vizMode === 'bars') {
-          const barsCount = 36;
-          const gap = 4 * dpr;
-          const totalGap = gap * (barsCount - 1);
-          const barW = Math.max(2 * dpr, (w - 24 * dpr - totalGap) / barsCount);
-          const startX = 12 * dpr;
-          const maxBarH = h * 0.34;
-
-          for (let i = 0; i < barsCount; i++) {
-            const binIdx = Math.min(bufferLength - 1, Math.floor((i / barsCount) * (bufferLength * 0.78)));
-            const val = freqData[binIdx] / 255;
-            const barH = Math.max(3 * dpr, val * maxBarH);
-            const x = startX + i * (barW + gap);
-            const y = h - barH - 8 * dpr;
-
-            if (settings.vizColor === 'rainbow') {
-              ctx.fillStyle = `hsla(${Math.round((i / barsCount) * 320)}, 90%, 60%, 0.88)`;
-            } else if (settings.vizColor === 'neon') {
-              ctx.fillStyle = i % 2 === 0 ? 'rgba(0, 255, 198, 0.88)' : 'rgba(56, 189, 248, 0.88)';
-            } else if (settings.vizColor === 'white') {
-              ctx.fillStyle = 'rgba(255, 255, 255, 0.86)';
-            } else {
-              ctx.fillStyle = accentHex;
-              ctx.globalAlpha = 0.88;
-            }
-
-            ctx.beginPath();
-            ctx.roundRect(x, y, barW, barH, barW / 2);
-            ctx.fill();
-            ctx.globalAlpha = 1;
-          }
-        } else if (settings.vizMode === 'wave') {
-          ctx.lineWidth = 3 * dpr;
-          if (settings.vizColor === 'rainbow') {
-            const grad = ctx.createLinearGradient(0, 0, w, 0);
-            grad.addColorStop(0, '#ff5a5f');
-            grad.addColorStop(0.5, '#1ed760');
-            grad.addColorStop(1, '#38bdf8');
-            ctx.strokeStyle = grad;
-          } else if (settings.vizColor === 'neon') {
-            ctx.strokeStyle = '#00ffc6';
-          } else if (settings.vizColor === 'white') {
-            ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
-          } else {
-            ctx.strokeStyle = accentHex;
-          }
-
-          ctx.beginPath();
-          const sliceW = w / bufferLength;
-          let x = 0;
-          const baseLine = h * 0.82;
-          for (let i = 0; i < bufferLength; i++) {
-            const v = (timeData[i] - 128) / 128;
-            const y = baseLine + v * (h * 0.16);
-            if (i === 0) ctx.moveTo(x, y);
-            else ctx.lineTo(x, y);
-            x += sliceW;
-          }
-          ctx.stroke();
-        } else if (settings.vizMode === 'circle') {
-          const cx = w / 2;
-          const cy = h / 2;
-          const baseRadius = Math.min(w, h) * 0.25;
-          const rays = 48;
-
-          for (let i = 0; i < rays; i++) {
-            const binIdx = Math.min(bufferLength - 1, Math.floor((i / rays) * (bufferLength * 0.75)));
-            const amp = (freqData[binIdx] / 255) * (Math.min(w, h) * 0.14);
-            const angle = (i / rays) * Math.PI * 2 - Math.PI / 2;
-            const x1 = cx + Math.cos(angle) * baseRadius;
-            const y1 = cy + Math.sin(angle) * baseRadius;
-            const x2 = cx + Math.cos(angle) * (baseRadius + amp + 3 * dpr);
-            const y2 = cy + Math.sin(angle) * (baseRadius + amp + 3 * dpr);
-
-            if (settings.vizColor === 'rainbow') {
-              ctx.strokeStyle = `hsla(${Math.round((i / rays) * 360)}, 90%, 60%, 0.9)`;
-            } else if (settings.vizColor === 'neon') {
-              ctx.strokeStyle = 'rgba(0, 255, 198, 0.9)';
-            } else if (settings.vizColor === 'white') {
-              ctx.strokeStyle = 'rgba(255, 255, 255, 0.88)';
-            } else {
-              ctx.strokeStyle = accentHex;
-            }
-            ctx.lineWidth = 2.5 * dpr;
-            ctx.beginPath();
-            ctx.moveTo(x1, y1);
-            ctx.lineTo(x2, y2);
-            ctx.stroke();
-          }
-        }
-
-        vizRafId = requestAnimationFrame(renderFrame);
-      };
-
-      vizRafId = requestAnimationFrame(renderFrame);
-    }
-
     function applyLanguageTexts() {
       const L = t();
       document.documentElement.lang = settings.lang;
@@ -2772,9 +2020,6 @@
       quickLangBtn.textContent = L.code;
       settingsBtn.textContent = L.settingsBtn;
       pickBtn.textContent = L.pickBtn;
-      globalSearchInput.placeholder = L.globalSearchPlaceholder;
-      globalSearchClearBtn.textContent = L.globalClearBtn;
-      closeGlobalResultsBtn.textContent = L.closeBtn;
       fsBtn.textContent = L.fullscreenBtn;
       fsSecondaryBtn.textContent = L.fullscreenBtn;
       pipSecondaryBtn.textContent = L.pipSecondary;
@@ -2806,31 +2051,6 @@
 
       document.getElementById('settingsModalTitle').textContent = L.settingsTitle;
       closeSettingsBtn.textContent = L.closeBtn;
-
-      document.getElementById('crossfadeSectionTitle').textContent = L.crossfadeSection;
-      document.getElementById('crossfadeDescLabel').textContent = L.crossfadeDesc;
-      document.getElementById('crossfadeHint').textContent = L.crossfadeHint;
-      crossfadeValueLabel.textContent = settings.crossfadeSec > 0 ? L.crossfadeSec(settings.crossfadeSec) : L.crossfadeOff;
-
-      document.getElementById('vizSectionTitle').textContent = L.vizSection;
-      document.getElementById('vizModeLabel').textContent = L.vizModeLabel;
-      document.getElementById('vizModeBars').textContent = L.vizModeBars;
-      document.getElementById('vizModeWave').textContent = L.vizModeWave;
-      document.getElementById('vizModeCircle').textContent = L.vizModeCircle;
-      document.getElementById('vizModeOff').textContent = L.vizModeOff;
-      document.getElementById('vizColorLabel').textContent = L.vizColorLabel;
-      document.getElementById('vizColorTheme').textContent = L.vizColorTheme;
-      document.getElementById('vizColorNeon').textContent = L.vizColorNeon;
-      document.getElementById('vizColorRainbow').textContent = L.vizColorRainbow;
-      document.getElementById('vizColorWhite').textContent = L.vizColorWhite;
-
-      document.getElementById('backupSectionTitle').textContent = L.backupSection;
-      document.getElementById('autoBackupTitle').textContent = L.autoBackupTitle;
-      document.getElementById('autoBackupDesc').textContent = L.autoBackupDesc;
-      exportBackupBtn.textContent = L.exportBackupBtn;
-      importBackupBtn.textContent = L.importBackupBtn;
-      restoreAutoBackupBtn.textContent = L.restoreAutoBackupBtn;
-
       document.getElementById('storageSectionTitle').textContent = L.storageSection;
       document.getElementById('persistToggleTitle').textContent = L.persistTitle;
       document.getElementById('persistToggleDesc').textContent = L.persistDesc;
@@ -2876,7 +2096,6 @@
 
       syncNowLikeButton();
       syncPlayButton();
-      renderGlobalSearchResults();
     }
 
     function applySettingsUI() {
@@ -2885,8 +2104,6 @@
       document.documentElement.setAttribute('data-font', settings.font);
       document.documentElement.style.setProperty('--list-font-size', settings.listFontSize);
       persistStorageToggle.checked = settings.persistStorage;
-      autoBackupToggle.checked = settings.autoBackup;
-      crossfadeRange.value = String(settings.crossfadeSec || 0);
 
       const themeColors = {
         spotify: '#121212',
@@ -2911,25 +2128,11 @@
       document.querySelectorAll('[data-size-choice]').forEach(btn => {
         btn.classList.toggle('active-mode', btn.dataset.sizeChoice === settings.listFontSize);
       });
-      document.querySelectorAll('[data-viz-mode]').forEach(btn => {
-        btn.classList.toggle('active-mode', btn.dataset.vizMode === settings.vizMode);
-      });
-      document.querySelectorAll('[data-viz-color]').forEach(btn => {
-        btn.classList.toggle('active-mode', btn.dataset.vizColor === settings.vizColor);
-      });
-
-      if (settings.vizMode === 'off') {
-        vizCanvas.classList.remove('visible');
-        stopVisualizerLoop();
-      } else {
-        startVisualizerLoop();
-      }
 
       applyLanguageTexts();
       renderAllPlaylistsUI();
     }
 
-    // IndexedDB
     function openDB() {
       return new Promise((resolve, reject) => {
         const req = indexedDB.open(DB_NAME, 1);
@@ -3083,7 +2286,6 @@
         allTracks.push(likedClone);
       }
 
-      triggerAutoBackupIfEnabled();
       syncNowLikeButton();
       renderAllPlaylistsUI();
     }
@@ -3273,13 +2475,20 @@
     async function togglePictureInPicture() {
       if (activeMedia !== videoPlayer || !videoPlayer.src) return;
       try {
-        if (videoPlayer.paused) await videoPlayer.play();
+        if (videoPlayer.paused) {
+          await videoPlayer.play();
+        }
         if (typeof videoPlayer.webkitSetPresentationMode === 'function') {
-          const nextMode = videoPlayer.webkitPresentationMode === 'picture-in-picture' ? 'inline' : 'picture-in-picture';
+          const nextMode = videoPlayer.webkitPresentationMode === 'picture-in-picture'
+            ? 'inline'
+            : 'picture-in-picture';
           videoPlayer.webkitSetPresentationMode(nextMode);
         } else if (document.pictureInPictureEnabled) {
-          if (document.pictureInPictureElement) await document.exitPictureInPicture();
-          else await videoPlayer.requestPictureInPicture();
+          if (document.pictureInPictureElement) {
+            await document.exitPictureInPicture();
+          } else {
+            await videoPlayer.requestPictureInPicture();
+          }
         }
       } catch (err) {
         console.warn('PiP error:', err);
@@ -3289,7 +2498,9 @@
     async function toggleFullScreen() {
       if (activeMedia !== videoPlayer || !videoPlayer.src) return;
       try {
-        if (videoPlayer.paused) await videoPlayer.play();
+        if (videoPlayer.paused) {
+          await videoPlayer.play();
+        }
         if (typeof videoPlayer.webkitEnterFullscreen === 'function') {
           videoPlayer.webkitEnterFullscreen();
           return;
@@ -3312,7 +2523,6 @@
     function applyPlaybackRate() {
       audioPlayer.playbackRate = playbackRate;
       videoPlayer.playbackRate = playbackRate;
-      crossfadeAudio.playbackRate = playbackRate;
       speedGroup.classList.toggle('active-timer', playbackRate !== 1);
       syncMediaSessionPosition(true);
     }
@@ -3347,7 +2557,6 @@
         const L = t();
         const remainingMs = sleepEndTime - Date.now();
         if (remainingMs <= 0) {
-          cancelCrossfade();
           audioPlayer.pause();
           videoPlayer.pause();
           syncPlayButton();
@@ -3490,7 +2699,6 @@
             playingPlaylistId = pl.id;
           }
           await updateTrackPlaylistInDB(track);
-          triggerAutoBackupIfEnabled();
           moveTrackModal.classList.remove('open');
           renderAllPlaylistsUI();
         });
@@ -3517,7 +2725,6 @@
             cloned.savedInDB = true;
           }
           allTracks.push(cloned);
-          triggerAutoBackupIfEnabled();
           moveTrackModal.classList.remove('open');
           renderAllPlaylistsUI();
         });
@@ -3713,98 +2920,10 @@
       }
     }
 
-    // Crossfade Logic
-    function getNextTrackCandidate(automatic = true) {
-      const targetPlId = playingPlaylistId || activePlaylistId;
-      const list = getTracksForPlaylist(targetPlId);
-      if (!list.length) return null;
-
-      const curIdx = list.findIndex(item => item.uid === playingTrackUid);
-      if (automatic && repeatMode === 2 && curIdx !== -1) {
-        return list[curIdx];
-      }
-      if (isShuffle && list.length > 1) {
-        let next = Math.floor(Math.random() * list.length);
-        if (next === curIdx) next = (curIdx + 1) % list.length;
-        return list[next];
-      }
-      if (curIdx + 1 < list.length) {
-        return list[curIdx + 1];
-      }
-      if (repeatMode === 1 || !automatic) {
-        return list[0];
-      }
-      return null;
-    }
-
-    function cancelCrossfade() {
-      if (crossfadeTimer) {
-        clearInterval(crossfadeTimer);
-        crossfadeTimer = null;
-      }
-      isCrossfading = false;
-      crossfadeTargetUid = null;
-      crossfadeAudio.pause();
-      crossfadeAudio.removeAttribute('src');
-      if (crossfadeUrl) {
-        try { URL.revokeObjectURL(crossfadeUrl); } catch (e) {}
-        crossfadeUrl = null;
-      }
-      audioPlayer.volume = 1;
-      videoPlayer.volume = 1;
-    }
-
-    async function beginCrossfadeTo(nextTrack, durationSec) {
-      if (isCrossfading || !nextTrack || nextTrack.kind !== 'audio' || activeMedia !== audioPlayer) return;
-      isCrossfading = true;
-      crossfadeTargetUid = nextTrack.uid;
-
-      const freshBlob = nextTrack.blob instanceof Blob ? nextTrack.blob : new Blob([nextTrack.blob], { type: nextTrack.type || '' });
-      crossfadeUrl = URL.createObjectURL(freshBlob);
-      crossfadeAudio.src = crossfadeUrl;
-      crossfadeAudio.volume = 0;
-      crossfadeAudio.playbackRate = playbackRate;
-
-      try {
-        await crossfadeAudio.play();
-      } catch (e) {
-        cancelCrossfade();
-        return;
-      }
-
-      const startTime = Date.now();
-      const totalMs = Math.max(1000, durationSec * 1000);
-
-      crossfadeTimer = setInterval(async () => {
-        if (!isCrossfading) return;
-        if (audioPlayer.paused) {
-          crossfadeAudio.pause();
-          return;
-        } else if (crossfadeAudio.paused) {
-          try { await crossfadeAudio.play(); } catch (e) {}
-        }
-
-        const elapsed = Date.now() - startTime;
-        const ratio = Math.min(1, elapsed / totalMs);
-        audioPlayer.volume = Math.max(0, 1 - ratio);
-        crossfadeAudio.volume = Math.min(1, ratio);
-
-        if (ratio >= 1) {
-          const carryTime = crossfadeAudio.currentTime || 0;
-          const targetUid = crossfadeTargetUid;
-          cancelCrossfade();
-          await playTrackByUid(targetUid, true, carryTime);
-        }
-      }, 80);
-    }
-
     function stopCurrentMedia() {
       clearWatchdog();
-      cancelCrossfade();
       audioPlayer.pause();
       videoPlayer.pause();
-      audioPlayer.volume = 1;
-      videoPlayer.volume = 1;
       if (previousUrl && previousUrl !== currentUrl) {
         try { URL.revokeObjectURL(previousUrl); } catch (e) {}
         previousUrl = null;
@@ -3848,12 +2967,6 @@
     async function forcePlayElement(el) {
       if (!el) return false;
       try {
-        if (el === audioPlayer && settings.vizMode !== 'off') {
-          ensureAudioAnalyser();
-          if (audioCtx && audioCtx.state === 'suspended') {
-            audioCtx.resume().catch(() => {});
-          }
-        }
         applyPlaybackRate();
         const playPromise = el.play();
         if (playPromise && typeof playPromise.then === 'function') {
@@ -3885,7 +2998,7 @@
       }
     }
 
-    async function playTrackByUid(uid, autoPlay = true, startOffsetSec = 0) {
+    async function playTrackByUid(uid, autoPlay = true) {
       const L = t();
       const track = allTracks.find(item => item.uid === uid);
       if (!track) return;
@@ -3909,7 +3022,6 @@
         videoPlayer.classList.add('visible');
         audioVisual.classList.add('hidden');
         mediaOverlayBtns.classList.add('visible');
-        vizCanvas.classList.remove('visible');
         audioPlayer.removeAttribute('src');
         videoPlayer.src = currentUrl;
         videoPlayer.load();
@@ -3926,17 +3038,6 @@
         artPreview.src = activeCover;
         artPreview.classList.add('visible');
         artFallback.classList.add('hidden');
-        if (settings.vizMode !== 'off') {
-          startVisualizerLoop();
-        }
-      }
-
-      if (startOffsetSec > 0) {
-        activeMedia.addEventListener('loadedmetadata', () => {
-          if (isFinite(activeMedia.duration) && startOffsetSec < activeMedia.duration) {
-            activeMedia.currentTime = startOffsetSec;
-          }
-        }, { once: true });
       }
 
       const plList = getTracksForPlaylist(track.playlistId);
@@ -3951,7 +3052,6 @@
       updateMediaSession(track, meta, activeCover);
       syncNowLikeButton();
       renderAllPlaylistsUI();
-      renderGlobalSearchResults();
 
       if (autoPlay) {
         const started = await forcePlayElement(activeMedia);
@@ -3988,7 +3088,6 @@
         await forcePlayElement(activeMedia);
       } else {
         activeMedia.pause();
-        if (isCrossfading) crossfadeAudio.pause();
         if ('mediaSession' in navigator) {
           try { navigator.mediaSession.playbackState = 'paused'; } catch (e) {}
         }
@@ -4001,9 +3100,27 @@
       isAdvancingTrack = true;
 
       try {
-        const candidate = getNextTrackCandidate(automatic);
-        if (candidate) {
-          await playTrackByUid(candidate.uid, true);
+        const targetPlId = playingPlaylistId || activePlaylistId;
+        const list = getTracksForPlaylist(targetPlId);
+        if (!list.length) return;
+
+        const curIdx = list.findIndex(item => item.uid === playingTrackUid);
+        if (automatic && repeatMode === 2 && curIdx !== -1) {
+          await playTrackByUid(list[curIdx].uid, true);
+          return;
+        }
+        if (isShuffle && list.length > 1) {
+          let next = Math.floor(Math.random() * list.length);
+          if (next === curIdx) next = (curIdx + 1) % list.length;
+          await playTrackByUid(list[next].uid, true);
+          return;
+        }
+        if (curIdx + 1 < list.length) {
+          await playTrackByUid(list[curIdx + 1].uid, true);
+          return;
+        }
+        if (repeatMode === 1 || !automatic) {
+          await playTrackByUid(list[0].uid, true);
           return;
         }
         if ('mediaSession' in navigator) {
@@ -4027,7 +3144,6 @@
         if (!list.length) return;
 
         if (activeMedia && activeMedia.currentTime > 3) {
-          cancelCrossfade();
           activeMedia.currentTime = 0;
           await forcePlayElement(activeMedia);
           return;
@@ -4065,10 +3181,8 @@
         }
       }
 
-      triggerAutoBackupIfEnabled();
       syncNowLikeButton();
       renderAllPlaylistsUI();
-      renderGlobalSearchResults();
     }
 
     function attachMediaEvents(el) {
@@ -4119,18 +3233,6 @@
           seekBar.value = el.currentTime || 0;
           currentTimeEl.textContent = formatTime(el.currentTime);
           syncMediaSessionPosition(false);
-
-          // Trigger Crossfade if enabled and near track end
-          const cfSec = Number(settings.crossfadeSec) || 0;
-          if (cfSec > 0 && !isCrossfading && el === audioPlayer && !el.paused && isFinite(el.duration) && el.duration > cfSec + 2) {
-            const remaining = el.duration - el.currentTime;
-            if (remaining <= cfSec && remaining > 0.35) {
-              const candidate = getNextTrackCandidate(true);
-              if (candidate && candidate.uid !== playingTrackUid && candidate.kind === 'audio') {
-                beginCrossfadeTo(candidate, Math.min(cfSec, remaining));
-              }
-            }
-          }
         }
       });
       el.addEventListener('seeked', () => {
@@ -4140,13 +3242,6 @@
       });
       el.addEventListener('ended', () => {
         if (el === activeMedia) {
-          if (isCrossfading && crossfadeTargetUid) {
-            const carryTime = crossfadeAudio.currentTime || 0;
-            const targetUid = crossfadeTargetUid;
-            cancelCrossfade();
-            playTrackByUid(targetUid, true, carryTime);
-            return;
-          }
           playNext(true);
         }
       });
@@ -4172,7 +3267,6 @@
 
     seekBar.addEventListener('change', () => {
       if (activeMedia && isFinite(activeMedia.duration)) {
-        cancelCrossfade();
         activeMedia.currentTime = Number(seekBar.value);
         syncMediaSessionPosition(true);
       }
@@ -4181,7 +3275,6 @@
 
     rewind10Btn.addEventListener('click', () => {
       if (activeMedia) {
-        cancelCrossfade();
         activeMedia.currentTime = Math.max(0, activeMedia.currentTime - 10);
         syncMediaSessionPosition(true);
       }
@@ -4189,7 +3282,6 @@
 
     forward10Btn.addEventListener('click', () => {
       if (activeMedia && isFinite(activeMedia.duration)) {
-        cancelCrossfade();
         activeMedia.currentTime = Math.min(activeMedia.duration, activeMedia.currentTime + 10);
         syncMediaSessionPosition(true);
       }
@@ -4221,27 +3313,6 @@
     searchInput.addEventListener('input', (e) => {
       searchQuery = e.target.value;
       renderAllPlaylistsUI();
-    });
-
-    globalSearchInput.addEventListener('input', (e) => {
-      globalSearchQuery = e.target.value;
-      renderGlobalSearchResults();
-    });
-
-    globalSearchInput.addEventListener('focus', () => {
-      if (globalSearchQuery.trim()) {
-        renderGlobalSearchResults();
-      }
-    });
-
-    globalSearchClearBtn.addEventListener('click', () => {
-      globalSearchQuery = '';
-      globalSearchInput.value = '';
-      renderGlobalSearchResults();
-    });
-
-    closeGlobalResultsBtn.addEventListener('click', () => {
-      globalResultsPanel.classList.remove('open');
     });
 
     pickBtn.addEventListener('click', () => fileInput.click());
@@ -4296,9 +3367,7 @@
       }
 
       fileInput.value = '';
-      triggerAutoBackupIfEnabled();
       renderAllPlaylistsUI();
-      renderGlobalSearchResults();
       if (!playingTrackUid && firstNewUid) {
         await playTrackByUid(firstNewUid, true);
       } else if (wasActivePlEmpty && firstNewUid && (!activeMedia || activeMedia.paused)) {
@@ -4347,10 +3416,8 @@
         resetPlayerUI();
       }
       allTracks = allTracks.filter(item => item.playlistId !== activePlaylistId);
-      triggerAutoBackupIfEnabled();
       syncNowLikeButton();
       renderAllPlaylistsUI();
-      renderGlobalSearchResults();
     });
 
     quickLangBtn.addEventListener('click', () => {
@@ -4374,54 +3441,6 @@
     closeInfoModalBtn.addEventListener('click', () => trackInfoModal.classList.remove('open'));
     trackInfoModal.addEventListener('click', (e) => {
       if (e.target === trackInfoModal) trackInfoModal.classList.remove('open');
-    });
-
-    crossfadeRange.addEventListener('input', () => {
-      settings.crossfadeSec = parseInt(crossfadeRange.value, 10) || 0;
-      const L = t();
-      crossfadeValueLabel.textContent = settings.crossfadeSec > 0 ? L.crossfadeSec(settings.crossfadeSec) : L.crossfadeOff;
-    });
-
-    crossfadeRange.addEventListener('change', () => {
-      settings.crossfadeSec = parseInt(crossfadeRange.value, 10) || 0;
-      saveSettings();
-    });
-
-    autoBackupToggle.addEventListener('change', () => {
-      settings.autoBackup = autoBackupToggle.checked;
-      saveSettings();
-    });
-
-    exportBackupBtn.addEventListener('click', exportBackupJsonFile);
-    importBackupBtn.addEventListener('click', () => backupImportInput.click());
-
-    backupImportInput.addEventListener('change', async (e) => {
-      const file = (e.target.files || [])[0];
-      if (!file) return;
-      try {
-        const text = await file.text();
-        const data = JSON.parse(text);
-        await applyBackupObject(data);
-        backupStatusMsg.textContent = t().backupImportedMsg;
-      } catch (err) {
-        backupStatusMsg.textContent = t().backupInvalidMsg;
-      }
-      backupImportInput.value = '';
-    });
-
-    restoreAutoBackupBtn.addEventListener('click', async () => {
-      try {
-        const raw = localStorage.getItem(AUTO_BACKUP_KEY);
-        if (!raw) {
-          backupStatusMsg.textContent = t().backupNoSnapshotMsg;
-          return;
-        }
-        const data = JSON.parse(raw);
-        await applyBackupObject(data);
-        backupStatusMsg.textContent = t().backupRestoredMsg;
-      } catch (err) {
-        backupStatusMsg.textContent = t().backupInvalidMsg;
-      }
     });
 
     persistStorageToggle.addEventListener('change', async () => {
@@ -4469,26 +3488,9 @@
       });
     });
 
-    document.querySelectorAll('[data-viz-mode]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        settings.vizMode = btn.dataset.vizMode;
-        if (settings.vizMode !== 'off' && activeMedia === audioPlayer && !audioPlayer.paused) {
-          ensureAudioAnalyser();
-        }
-        saveSettings();
-      });
-    });
-
-    document.querySelectorAll('[data-viz-color]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        settings.vizColor = btn.dataset.vizColor;
-        saveSettings();
-      });
-    });
-
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=12', { scope: './' }).catch((err) => {
+        navigator.serviceWorker.register('./sw.js?v=11', { scope: './' }).catch((err) => {
           console.warn('SW registration failed:', err);
         });
       });
@@ -4518,7 +3520,6 @@
         allTracks = [];
       }
       applySettingsUI();
-      triggerAutoBackupIfEnabled();
       const initialList = getTracksForPlaylist(activePlaylistId);
       if (initialList.length > 0) {
         await playTrackByUid(initialList[0].uid, false);
