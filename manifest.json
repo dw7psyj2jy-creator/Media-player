@@ -12,12 +12,12 @@
   "lang": "ar",
   "icons": [
     {
-      "src": "./apple-touch-icon.png?v=13",
+      "src": "./apple-touch-icon.png?v=14",
       "sizes": "180x180",
       "type": "image/png"
     },
     {
-      "src": "./icon-512.png?v=13",
+      "src": "./icon-512.png?v=14",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"

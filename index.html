@@ -6,8 +6,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#121212" id="metaThemeColor" />
-  <link rel="manifest" href="manifest.json?v=13" />
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=13" />
+  <link rel="manifest" href="manifest.json?v=14" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=14" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
@@ -235,7 +235,6 @@
       display: none;
     }
 
-    /* Smart Global Search */
     .global-search-wrap {
       position: relative;
       margin-bottom: 12px;
@@ -1300,7 +1299,6 @@
       </div>
     </header>
 
-    <!-- Smart Global Search Bar -->
     <div class="global-search-wrap" id="globalSearchWrap">
       <div class="global-search-input-row">
         <span class="global-search-icon">⌕</span>
@@ -1457,7 +1455,6 @@
     </section>
   </div>
 
-  <!-- Settings Modal -->
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal-sheet">
       <div class="modal-header">
@@ -1474,7 +1471,6 @@
         </div>
       </div>
 
-      <!-- Crossfade Settings -->
       <div class="setting-section">
         <div class="setting-title" id="crossfadeSectionTitle">الانتقال المتداخل (Crossfade)</div>
         <div class="crossfade-slider-box">
@@ -1487,7 +1483,6 @@
         </div>
       </div>
 
-      <!-- Backup & Auto-Save Section -->
       <div class="setting-section">
         <div class="setting-title" id="backupSectionTitle">النسخ الاحتياطي والحفظ التلقائي</div>
         <div class="toggle-row">
@@ -1562,7 +1557,6 @@
     </div>
   </div>
 
-  <!-- Move / Copy Modal -->
   <div class="modal-backdrop" id="moveTrackModal">
     <div class="modal-sheet">
       <div class="modal-header">
@@ -1574,7 +1568,6 @@
     </div>
   </div>
 
-  <!-- Track Info Modal -->
   <div class="modal-backdrop" id="trackInfoModal">
     <div class="modal-sheet">
       <div class="modal-header">
@@ -2061,7 +2054,6 @@
     let bgAdvancementWatchdog = null;
     let lastPosStateUpdate = 0;
 
-    // Crossfade State (pure HTMLAudioElement, zero Web Audio API interference)
     let isCrossfading = false;
     let crossfadeTimer = null;
     let crossfadeTargetUid = null;
@@ -2091,7 +2083,7 @@
     function normalizeSearchText(str) {
       return String(str || '')
         .toLowerCase()
-        .replace(/[ً-ٰٟ]/g, '')
+        .replace(/[\u064B-\u065F\u0670]/g, '')
         .replace(/[إأآا]/g, 'ا')
         .replace(/ى/g, 'ي')
         .replace(/ة/g, 'ه')
@@ -2111,7 +2103,7 @@
 
       const escapedTokens = tokens
         .filter(tok => tok.length >= 2)
-        .map(tok => tok.replace(/[.*+?^${}()|[\]\]/g, '\$&'));
+        .map(tok => tok.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
       if (!escapedTokens.length) return escapeHtml(raw);
 
       const re = new RegExp(`(${escapedTokens.join('|')})`, 'gi');
@@ -2149,18 +2141,19 @@
         }
       } catch (e) {}
       if (!I18N[settings.lang]) settings.lang = 'ar';
-      applySettingsUI();
     }
 
     function saveSettings() {
-      localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+      try {
+        localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+      } catch (e) {}
       triggerAutoBackupIfEnabled();
       applySettingsUI();
     }
 
     function buildBackupPayload() {
       return {
-        version: 'v13',
+        version: 'v14',
         exportedAt: new Date().toISOString(),
         settings: { ...settings },
         activePlaylistId,
@@ -2223,7 +2216,7 @@
       }
       if (data.settings && typeof data.settings === 'object') {
         settings = { ...settings, ...data.settings };
-        localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+        try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch (e) {}
       }
       playlists = data.playlists.map(p => ({
         id: p.id || genId('pl'),
@@ -2301,10 +2294,12 @@
 
     function savePlaylistsMeta() {
       ensureLikedPlaylistExists();
-      localStorage.setItem(META_PL_KEY, JSON.stringify({
-        playlists,
-        activePlaylistId
-      }));
+      try {
+        localStorage.setItem(META_PL_KEY, JSON.stringify({
+          playlists,
+          activePlaylistId
+        }));
+      } catch (e) {}
       triggerAutoBackupIfEnabled();
     }
 
@@ -2330,7 +2325,9 @@
         { id: LIKED_PL_ID, name: t().likedPlaylistName, isDefaultName: false, isLikedPlaylist: true, coverDataUrl: null }
       ];
       activePlaylistId = 'default';
-      localStorage.setItem(META_PL_KEY, JSON.stringify({ playlists, activePlaylistId }));
+      try {
+        localStorage.setItem(META_PL_KEY, JSON.stringify({ playlists, activePlaylistId }));
+      } catch (e) {}
     }
 
     // ID3v2 & MP4 Parser
@@ -2355,7 +2352,7 @@
       } catch (e) {
         text = '';
       }
-      return text.replace(/ /g, '').trim();
+      return text.replace(/\0/g, '').trim();
     }
 
     function parseAPICFrame(bytes) {
@@ -2410,7 +2407,7 @@
         const frameId = String.fromCharCode(
           view.getUint8(offset), view.getUint8(offset + 1), view.getUint8(offset + 2), view.getUint8(offset + 3)
         );
-        if (frameId === '    ') break;
+        if (frameId === '\0\0\0\0') break;
         const frameSize = major === 4
           ? readSynchsafeInt(view.getUint8(offset + 4), view.getUint8(offset + 5), view.getUint8(offset + 6), view.getUint8(offset + 7))
           : readUint32BE(view, offset + 4);
@@ -2478,12 +2475,12 @@
             const mime = (dataType === 14 || isPng) ? 'image/png' : 'image/jpeg';
             meta.coverUrl = URL.createObjectURL(new Blob([payload], { type: mime }));
           } else {
-            const val = new TextDecoder('utf-8', { fatal: false }).decode(payload).replace(/ /g, '').trim();
-            if (tag === '©nam' && !meta.title) meta.title = val;
-            else if (tag === '©ART' && !meta.artist) meta.artist = val;
-            else if (tag === '©alb' && !meta.album) meta.album = val;
-            else if (tag === '©day' && !meta.year) meta.year = val.slice(0, 4);
-            else if (tag === '©gen' && !meta.genre) meta.genre = val;
+            const val = new TextDecoder('utf-8', { fatal: false }).decode(payload).replace(/\0/g, '').trim();
+            if (tag === '\xa9nam' && !meta.title) meta.title = val;
+            else if (tag === '\xa9ART' && !meta.artist) meta.artist = val;
+            else if (tag === '\xa9alb' && !meta.album) meta.album = val;
+            else if (tag === '\xa9day' && !meta.year) meta.year = val.slice(0, 4);
+            else if (tag === '\xa9gen' && !meta.genre) meta.genre = val;
           }
         }
         p += size;
@@ -2525,7 +2522,6 @@
       return track.meta;
     }
 
-    // Smart Global Search
     function renderRecentSearchesChips() {
       recentSearchesRow.innerHTML = '';
       if (!recentSearches.length) return;
@@ -2799,88 +2795,115 @@
       renderAllPlaylistsUI();
     }
 
-    // IndexedDB
     function openDB() {
       return new Promise((resolve, reject) => {
-        const req = indexedDB.open(DB_NAME, 1);
-        req.onupgradeneeded = (e) => {
-          const database = e.target.result;
-          if (!database.objectStoreNames.contains(STORE_TRACKS)) {
-            database.createObjectStore(STORE_TRACKS, { keyPath: 'dbId', autoIncrement: true });
-          }
-        };
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
+        try {
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = (e) => {
+            const database = e.target.result;
+            if (!database.objectStoreNames.contains(STORE_TRACKS)) {
+              database.createObjectStore(STORE_TRACKS, { keyPath: 'dbId', autoIncrement: true });
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        } catch (err) {
+          reject(err);
+        }
       });
     }
 
     function getAllTracksFromDB() {
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_TRACKS, 'readonly');
-        const store = tx.objectStore(STORE_TRACKS);
-        const req = store.getAll();
-        req.onsuccess = () => resolve(req.result || []);
-        req.onerror = () => reject(req.error);
+      return new Promise((resolve) => {
+        if (!db) return resolve([]);
+        try {
+          const tx = db.transaction(STORE_TRACKS, 'readonly');
+          const store = tx.objectStore(STORE_TRACKS);
+          const req = store.getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => resolve([]);
+        } catch (err) {
+          resolve([]);
+        }
       });
     }
 
     function addTrackToDB(track) {
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_TRACKS, 'readwrite');
-        const store = tx.objectStore(STORE_TRACKS);
-        const payload = {
-          uid: track.uid,
-          playlistId: track.playlistId,
-          name: track.name,
-          type: track.type,
-          size: track.size,
-          kind: track.kind,
-          blob: track.blob
-        };
-        const req = store.add(payload);
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
+      return new Promise((resolve) => {
+        if (!db) return resolve(null);
+        try {
+          const tx = db.transaction(STORE_TRACKS, 'readwrite');
+          const store = tx.objectStore(STORE_TRACKS);
+          const payload = {
+            uid: track.uid,
+            playlistId: track.playlistId,
+            name: track.name,
+            type: track.type,
+            size: track.size,
+            kind: track.kind,
+            blob: track.blob
+          };
+          const req = store.add(payload);
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+        } catch (err) {
+          resolve(null);
+        }
       });
     }
 
     function updateTrackPlaylistInDB(track) {
-      return new Promise((resolve, reject) => {
-        if (!track.savedInDB || track.dbId == null) return resolve();
-        const tx = db.transaction(STORE_TRACKS, 'readwrite');
-        const store = tx.objectStore(STORE_TRACKS);
-        const payload = {
-          dbId: track.dbId,
-          uid: track.uid,
-          playlistId: track.playlistId,
-          name: track.name,
-          type: track.type,
-          size: track.size,
-          kind: track.kind,
-          blob: track.blob
-        };
-        const req = store.put(payload);
-        req.onsuccess = () => resolve();
-        req.onerror = () => reject(req.error);
+      return new Promise((resolve) => {
+        if (!db || !track.savedInDB || track.dbId == null) return resolve();
+        try {
+          const tx = db.transaction(STORE_TRACKS, 'readwrite');
+          const store = tx.objectStore(STORE_TRACKS);
+          const payload = {
+            dbId: track.dbId,
+            uid: track.uid,
+            playlistId: track.playlistId,
+            name: track.name,
+            type: track.type,
+            size: track.size,
+            kind: track.kind,
+            blob: track.blob
+          };
+          const req = store.put(payload);
+          req.onsuccess = () => resolve();
+          req.onerror = () => resolve();
+        } catch (err) {
+          resolve();
+        }
       });
     }
 
     function deleteTrackFromDB(dbId) {
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_TRACKS, 'readwrite');
-        const store = tx.objectStore(STORE_TRACKS);
-        const req = store.delete(dbId);
-        req.onsuccess = () => resolve();
-        req.onerror = () => reject(req.error);
+      return new Promise((resolve) => {
+        if (!db) return resolve();
+        try {
+          const tx = db.transaction(STORE_TRACKS, 'readwrite');
+          const store = tx.objectStore(STORE_TRACKS);
+          const req = store.delete(dbId);
+          req.onsuccess = () => resolve();
+          req.onerror = () => resolve();
+        } catch (err) {
+          resolve();
+        }
       });
     }
 
     function clearTracksInDB() {
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_TRACKS, 'readwrite');
-        const store = tx.objectStore(STORE_TRACKS);
-        const req = store.clear();
-        req.onsuccess = () => resolve();
-        req.onerror = () => reject(req.error);
+      return new Promise((resolve) => {
+        if (!db) return resolve();
+        try {
+          const tx = db.transaction(STORE_TRACKS, 'readwrite');
+          const store = tx.objectStore(STORE_TRACKS);
+          const req = store.clear();
+          req.onsuccess = () => resolve();
+          req.onerror = () => resolve();
+        } catch (err) {
+          resolve();
+        }
       });
     }
 
@@ -2948,7 +2971,7 @@
         };
         if (settings.persistStorage && db) {
           likedClone.dbId = await addTrackToDB(likedClone);
-          likedClone.savedInDB = true;
+          likedClone.savedInDB = likedClone.dbId != null;
         }
         allTracks.push(likedClone);
       }
@@ -3152,9 +3175,7 @@
           if (document.pictureInPictureElement) await document.exitPictureInPicture();
           else await videoPlayer.requestPictureInPicture();
         }
-      } catch (err) {
-        console.warn('PiP error:', err);
-      }
+      } catch (err) {}
     }
 
     async function toggleFullScreen() {
@@ -3175,9 +3196,7 @@
         } else if (mediaBox.requestFullscreen) {
           await mediaBox.requestFullscreen();
         }
-      } catch (err) {
-        console.warn('Fullscreen error:', err);
-      }
+      } catch (err) {}
     }
 
     function applyPlaybackRate() {
@@ -3385,7 +3404,7 @@
           };
           if (settings.persistStorage && db) {
             cloned.dbId = await addTrackToDB(cloned);
-            cloned.savedInDB = true;
+            cloned.savedInDB = cloned.dbId != null;
           }
           allTracks.push(cloned);
           triggerAutoBackupIfEnabled();
@@ -3585,7 +3604,6 @@
       }
     }
 
-    // Crossfade Logic (foreground only, pure HTMLAudioElement)
     function getNextTrackCandidate(automatic = true) {
       const targetPlId = playingPlaylistId || activePlaylistId;
       const list = getTracksForPlaylist(targetPlId);
@@ -3981,7 +3999,6 @@
           currentTimeEl.textContent = formatTime(el.currentTime);
           syncMediaSessionPosition(false);
 
-          // Foreground-only Crossfade trigger
           const cfSec = Number(settings.crossfadeSec) || 0;
           if (!document.hidden && cfSec > 0 && !isCrossfading && el === audioPlayer && !el.paused && isFinite(el.duration) && el.duration > cfSec + 2) {
             const remaining = el.duration - el.currentTime;
@@ -4146,9 +4163,7 @@
           savePlaylistsMeta();
           renderAllPlaylistsUI();
         }
-      } catch (err) {
-        console.warn('Cover upload error:', err);
-      }
+      } catch (err) {}
       plCoverInput.value = '';
     });
 
@@ -4176,7 +4191,7 @@
         await extractTrackMetadata(record);
         if (settings.persistStorage && db) {
           record.dbId = await addTrackToDB(record);
-          record.savedInDB = true;
+          record.savedInDB = record.dbId != null;
         }
         if (!firstNewUid) firstNewUid = record.uid;
         allTracks.push(record);
@@ -4321,7 +4336,7 @@
         for (const item of allTracks) {
           if (!item.savedInDB) {
             item.dbId = await addTrackToDB(item);
-            item.savedInDB = true;
+            item.savedInDB = item.dbId != null;
           }
         }
       }
@@ -4358,9 +4373,7 @@
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=13', { scope: './' }).catch((err) => {
-          console.warn('SW registration failed:', err);
-        });
+        navigator.serviceWorker.register('./sw.js?v=14', { scope: './' }).catch(() => {});
       });
     }
 
@@ -4368,8 +4381,15 @@
       loadRecentSearches();
       loadSettings();
       loadPlaylistsMeta();
-      db = await openDB();
-      if (settings.persistStorage) {
+      applySettingsUI();
+
+      try {
+        db = await openDB();
+      } catch (e) {
+        db = null;
+      }
+
+      if (settings.persistStorage && db) {
         const savedTracks = await getAllTracksFromDB();
         allTracks = [];
         for (const item of savedTracks) {
@@ -4384,10 +4404,11 @@
           await extractTrackMetadata(rec);
           allTracks.push(rec);
         }
-      } else {
+      } else if (db) {
         await clearTracksInDB();
         allTracks = [];
       }
+
       applySettingsUI();
       triggerAutoBackupIfEnabled();
       const initialList = getTracksForPlaylist(activePlaylistId);
